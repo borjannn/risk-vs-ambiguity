@@ -35,7 +35,7 @@ Owners and the reasoning behind the split are in [`PROJECT_PLAN.md`](PROJECT_PLA
 | # | Status | Task | Assigned | Link | Notes / Output |
 |---|---|---|---|---|---|
 | 14 | To Do | Run every trial through each model and cache the activations at the decision position | Borjan |  |  |
-| 15 | To Do | Behavioral baseline: test whether the model shows any ambiguity aversion, meaning a shift in choice rate toward the known option beyond what EV predicts | Andrej |  | Worth reporting on its own, because many papers skip ambiguity entirely. |
+| 15 | In Progress | Behavioral baseline: test whether the model shows any ambiguity aversion, meaning a shift in choice rate toward the known option beyond what EV predicts | Andrej |  | Worth reporting on its own, because many papers skip ambiguity entirely. **Output (hosted models):** all 2,513 choices13k ambiguous problems run on `gemma4-31b-it` and `qwen3.8-27b`, both orders. On the 1,961-problem analysis set, both choose the unknown option about 18 pt less than its uniform twin. The 452 human-comparison problems are answered but blind until task 5. See [`results/task15_behavioral_baseline.md`](results/task15_behavioral_baseline.md). |
 | 16 | To Do | Compare the model's aversion against the human target chosen above | Andrej |  |  |
 | 17 | To Do | Repeat the behavioral baseline on the Centaur adapter, after a contamination check | Andrej |  | If a model fitted to human data shows aversion that the base model lacks, the claim gets much stronger. Compare Psych-101's task list against our evaluation problems first. |
 | 18 | To Do | Extract the candidate ambiguity direction with diff-of-means between risk and ambiguity trials, matched on EV, at every layer | Borjan |  |  |
