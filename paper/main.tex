@@ -1,0 +1,37 @@
+% Overleaf entry point. Set the compiler to pdfLaTeX (the Overleaf default).
+% Project layout:
+%   main.tex                  this file
+%   references.bib            bibliography
+%   sections/related_work.tex the Related Work section
+% Add further sections (Introduction, Methods, ...) as files in sections/
+% and \input them below.
+
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{microtype}
+% Numeric citations: [1], [2], [3--5]. Numbers follow the order of first citation.
+% For author-year citations instead, use [round,authoryear] here and plainnat below.
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{Dissociating Risk from Ambiguity in Large Language Models:\\
+Evidence for a Genuine Ambiguity-Aversion Mechanism versus a Uniform-Prior Default}
+\author{Andrej Petkovski \and Borjan Dimeski}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+% \input{sections/introduction}
+\input{sections/related_work}
+% \input{sections/methods}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

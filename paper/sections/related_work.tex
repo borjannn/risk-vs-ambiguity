@@ -1,0 +1,127 @@
+% Related Work
+% Uses natbib (\citet / \citep). Bibliography entries are in references.bib.
+
+\section{Related Work}
+\label{sec:related-work}
+
+Economists have long separated risk from ambiguity. Under risk the
+probabilities of the outcomes are known, and under ambiguity they are not
+\citep{knight1921risk}. Subjective expected utility theory
+\citep{savage1954foundations} treats the two cases the same way: a rational
+agent assigns a probability to every event, so an urn with an unknown mix of
+balls is just another lottery. \citet{ellsberg1961risk} showed that people do
+not behave like this. Most prefer to bet on an urn with a known 50/50 mix of red
+and black balls rather than on an urn with an unknown mix, and they do so
+whether the bet is on red or on black. No single belief about the unknown urn
+explains both choices. Models of ambiguity aversion capture this pattern by
+letting the decision maker consider several probability distributions instead of
+one \citep{gilboa1989maxmin, klibanoff2005smooth}. \citet{halevy2007ellsberg}
+found that people who correctly reduce compound lotteries tend to be ambiguity
+neutral. This points to the two accounts we test. A model that spreads probability
+evenly over outcomes it cannot weigh behaves like an agent with a uniform prior
+(H3B). A model that treats an unknown probability differently from a known one
+needs a separate internal representation of it (H3A).
+
+The human effect is not a single number. Ambiguity aversion is the usual result
+for gains of moderate likelihood, but for unlikely gains and for losses many
+people are neutral or even ambiguity seeking
+\citep{trautmann2015ambiguity, kocher2018ambiguity}. The design matters as well.
+Averaged over earlier studies, about 66\% of responses were ambiguity averse in
+Ellsberg's two-urn problem but only 27\% in his single-urn problem
+\citep[Table~1]{chew2013recognize}, as summarised by
+\citet{voorhoeve2016ambiguity}.
+One explanation is comparative ignorance: aversion is strongest when a
+known and an unknown option are judged side by side \citep{fox1995ambiguity}.
+Consistency matters too. \citet{voorhoeve2016ambiguity} found that the most
+consistent choosers were mostly ambiguity neutral, and that a loss frame did not
+remove aversion in their design. Experience changes the picture again: when
+people learn about an option by sampling it, the usual preference against
+ambiguity reverses \citep{ert2014sampling}. For our study this means that the
+human target for H3C must come from a design that matches our stimuli, and that
+human data must come from trials without feedback.
+
+A similar question has been asked about the human brain. \citet{hsu2005neural}
+found that the amygdala and orbitofrontal cortex responded more to ambiguous than
+to risky choices, while \citet{levy2010neural} found a single valuation system
+that tracked the value of both. H3A and H3B ask the same question about a
+language model.
+
+Most work on LLMs and human risky choice relies on two datasets. choices13k
+contains more than 13{,}000 problems, each a choice between two gambles
+\citep{bourgin2019cognitive, peterson2021using}. In some of them the
+probabilities of one gamble are hidden, but \citet{peterson2021using} removed
+these problems before fitting their models. The choice prediction competitions
+CPC15 and CPC18 were designed with an explicit ambiguity condition
+\citep{erev2017anomalies, plonsky2025predicting}. By our count, choices13k has
+2{,}513 ambiguous problems and CPC18 has 40 ambiguous games, so these data have
+been public for years but have rarely been analysed. BEAST, the behavioural
+model developed for these competitions \citep{erev2017anomalies}, handles
+ambiguity in a simple way. Before any feedback, it values an ambiguous option by
+averaging the option's expected value under equal probabilities with the
+expected value of the other option, and then shifts this estimate slightly
+toward the worst outcome. In other words, it treats ambiguity as roughly a
+uniform prior with a little pessimism added. \citet{thomas2024modelling} add a
+warning about choices13k: its online participants are noisier than lab
+participants, so their choice rates sit closer to 50\%. We therefore read any
+match with choices13k participants as a result about that dataset, not about
+people in general.
+
+LLMs are now widely used to model human decisions. \citet{binz2023using} found
+that GPT-3 made reasonable decisions from descriptions of gambles.
+\citet{liu2025large} showed that LLMs predicting human choices on choices13k
+follow expected value much more closely than people do.
+\citet{zhu2025arithmetic} found that a small model pretrained on arithmetic
+predicts human risky choice well, and \citet{zhu2026using} used reinforcement
+learning to train a model that explains human risky choices. Centaur, a
+Llama~3.1~70B model fine-tuned on 160 psychology experiments, makes the
+strongest claim to be a model of human cognition \citep{binz2025foundation},
+although \citet{xie2025centaur} argue that much of its success comes from a
+shortcut. All of these studies use gambles with stated probabilities. Ambiguity
+has been tested only with small sets of hand-written prompts.
+\citet{tak2026sparks} found strong ambiguity aversion in several open models on
+a known versus an unknown urn, much stronger than in humans, and
+\citet{wang2025rethinking} found that the fitted prospect-theory parameters of
+LLMs become unstable when probabilities are given in words such as ``likely''.
+Because these studies look only at choices, they cannot tell whether a model
+avoids an ambiguous option because it represents ambiguity, or because it fills
+in a default probability and then reacts to something else in the prompt.
+
+Interpretability research on uncertainty has mostly studied a model's
+uncertainty about its own answer. Models can often tell when they know an answer
+\citep{kadavath2022language}, linear probes can separate epistemic from
+aleatoric uncertainty \citep{ahdritz2024distinguishing}, and steering an
+internal confidence signal changes how often a model abstains
+\citep{kumaran2026causal}. We ask a different question: how does the model
+represent uncertainty that is described in the prompt? Numeric quantities are
+often linearly decodable from activations
+\citep{gurnee2024language, heinzerling2024monotonic}, which supports our probe
+of stated probability for H3B. Models also map words such as ``probably'' onto
+numbers in a fairly human-like way \citep{belem2024perceptions}, and hedging
+words in a prompt change their answers \citep{zhou2023navigating}. This is why
+H3D checks that an ambiguity direction does not simply respond to any vague
+wording.
+
+Our methods follow work that treats a concept as a direction in activation
+space \citep{park2024linear}. A probe shows what can be decoded, not what the
+model actually uses, so we add a control task \citep{hewitt2019designing}. For
+the causal test we follow \citet{arditi2024refusal}, who showed that refusal in
+chat models is controlled by a single direction: find a difference-in-means
+direction, remove it from the activations, and check that general ability is not
+harmed. Difference-in-means is well suited to this kind of editing
+\citep{belrose2023diffinmeans}, but later work found that refusal is better
+described by several directions than by one \citep{wollschlager2025geometry}, so
+we also test small subspaces. Steering by adding a vector to the activations
+\citep{turner2023activation, rimsky2024steering} is simple, but it often fails
+on prompts unlike those used to build the vector \citep{tan2024analysing}. The
+closest work to ours is \citet{zhu2026steering}. They measured the risk
+preferences of Gemma-2-9B from its own choices, regressed these measures on its
+activations, and used the result as a steering vector, which worked better than
+a contrastive vector built from risk-related words. Their gambles all had stated
+probabilities, so ambiguity was not studied, but their result means that our
+difference-in-means direction should be treated as a baseline.
+
+In short, work on LLMs as cognitive models has the right data but has left out
+the ambiguous trials, and interpretability has the right tools but has not used
+them on probabilities that are missing from the prompt. We combine the two to ask
+whether a model keeps a separate representation for missing probabilities or
+simply fills them in with a uniform prior.

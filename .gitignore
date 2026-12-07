@@ -13,3 +13,8 @@ data/
 
 # Local credentials
 .env
+
+# LaTeX build files
+*.aux
+*.log
+*.out
