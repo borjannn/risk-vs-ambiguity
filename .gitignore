@@ -18,3 +18,7 @@ data/
 *.aux
 *.log
 *.out
+
+# Local model runs (activation caches live on the cluster) and SLURM logs
+outputs/
+logs/

@@ -7,3 +7,24 @@ dependencies = [
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
 ]
+
+[dependency-groups]
+# Local model runs (activations, ablation, steering). The GPU server installs it with
+# `uv sync --group ml`. On Linux torch is a CUDA 12.6 build; on the Windows laptop, CPU-only.
+ml = [
+    "torch>=2.14,<2.15",   # newest torch with CUDA 12.6 builds, which the cluster driver needs
+    "transformers>=5.27",  # Gemma 4 and Qwen3.5-family (Qwen3.8) architectures
+    "accelerate>=1.0",
+    "safetensors>=0.5",
+]
+
+# The cluster's driver (560.35.05) supports CUDA <= 12.6, but PyPI's Linux torch wheels from 2.15
+# on are CUDA 13 builds (need driver >= 580). On Linux, torch therefore comes from PyTorch's
+# CUDA 12.6 index; 2.14.x is the newest release built for it. Windows gets PyPI's CPU build.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux'" }]
