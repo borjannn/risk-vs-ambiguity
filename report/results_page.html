@@ -1,0 +1,612 @@
+<title>Ambiguity Aversion in LLMs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with wide figure blocks; a sticky contents rail on wide screens. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #12151a;
+  --ink-2: #464d5a;
+  --muted: #6a7180;
+  --rule: #dde1e8;
+  --soft: #eef1f6;
+  --qwen: #2a78d6;
+  --gemma: #eb6834;
+  --good: #1a7f37;
+  --bad: #c0392b;
+  --warn: #a86200;
+  --ball-red: #d64545;
+  --ball-dark: #2a2e35;
+  --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121418; --surface: #1a1d22; --ink: #eceef2; --ink-2: #b9bfca; --muted: #8b929e;
+    --rule: #2d323a; --soft: #22262d; --qwen: #3987e5; --gemma: #d95926;
+    --good: #3fb950; --bad: #f07067; --warn: #e2a33a; --ball-red: #e06262; --ball-dark: #c9ced8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121418; --surface: #1a1d22; --ink: #eceef2; --ink-2: #b9bfca; --muted: #8b929e;
+  --rule: #2d323a; --soft: #22262d; --qwen: #3987e5; --gemma: #d95926;
+  --good: #3fb950; --bad: #f07067; --warn: #e2a33a; --ball-red: #e06262; --ball-dark: #c9ced8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16.5px; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding-block: 48px 96px; }
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 28px 64px; } nav.toc { display: none; } }
+
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 13.5px; }
+nav.toc p { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+nav.toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; counter-reset: s; }
+nav.toc a { color: var(--ink-2); text-decoration: none; display: flex; gap: 8px; }
+nav.toc a::before { counter-increment: s; content: counter(s, decimal-leading-zero); font-family: var(--font-mono); color: var(--muted); font-size: 12px; padding-top: 1px; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--qwen); }
+
+main { min-width: 0; }
+main > section { max-width: 70ch; }
+main > section.wide { max-width: none; }
+section { padding-block: 8px 28px; border-top: 1px solid var(--rule); margin-top: 28px; }
+section:first-of-type { border-top: 0; margin-top: 0; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 4.6vw, 2.9rem); margin: 6px 0 14px; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; margin: 22px 0 10px; }
+h3 { font-size: 1.15rem; margin: 26px 0 6px; }
+p { margin: 0 0 14px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 62ch; }
+.meta { font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; }
+a { color: var(--qwen); }
+code, .mono { font-family: var(--font-mono); font-size: .88em; }
+code { background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+strong { font-weight: 600; }
+ul, ol { padding-left: 1.25em; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+
+/* Hero: the two urns */
+.urns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 26px 0 8px; max-width: 620px; }
+.urn { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px 12px; display: grid; gap: 6px; justify-items: center; text-align: center; }
+.urn svg { width: 100%; max-width: 180px; height: auto; }
+.urn b { font-weight: 600; font-size: 14.5px; }
+.urn span { font-size: 13px; color: var(--muted); }
+
+/* Prompt specimen */
+.prompts { display: grid; gap: 10px; margin: 16px 0 18px; }
+.prompt { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; overflow-x: auto; }
+.prompt .tag { display: inline-block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.prompt mark { background: color-mix(in srgb, var(--qwen) 18%, transparent); color: inherit; padding: 0 2px; border-radius: 3px; }
+
+/* Callouts */
+.key { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--qwen); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.key p:last-child { margin: 0; }
+.caveat { border-left-color: var(--warn); }
+
+/* Tables */
+.tablewrap { overflow-x: auto; margin: 12px 0 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Verdict chips: status color + icon + word, never color alone */
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; padding: 2px 8px 2px 6px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.chip.pass { color: var(--good); }
+.chip.fail { color: var(--bad); }
+.chip.open { color: var(--warn); }
+.chip.na { color: var(--muted); }
+
+/* Figures */
+figure { margin: 18px 0 22px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 16px 10px; }
+figure h4 { margin: 0 0 2px; font-family: var(--font-body); font-size: 15px; font-weight: 600; }
+figure .sub { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin: 2px 0 6px; }
+.legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.legend i.dash { background: repeating-linear-gradient(90deg, var(--muted) 0 5px, transparent 5px 9px) !important; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--font-body); font-size: 11.5px; fill: var(--muted); }
+.chart .axis line, .chart .grid line { stroke: var(--rule); }
+.chart .zero { stroke: var(--ink-2); stroke-width: 1; }
+.chart .lbl { font-size: 12px; font-weight: 600; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 10px; font-size: 12.5px; color: var(--ink); box-shadow: 0 4px 14px rgb(0 0 0 / .12); white-space: nowrap; z-index: 2; }
+.tip[hidden] { display: none; }
+.tip .row { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.tip .sw { width: 9px; height: 9px; border-radius: 50%; }
+details { margin-top: 6px; font-size: 13.5px; }
+details summary { cursor: pointer; color: var(--muted); }
+details summary:focus-visible { outline: 2px solid var(--qwen); outline-offset: 2px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } .urns { grid-template-columns: minmax(0, 1fr); } }
+.two figure { margin: 0; min-width: 0; }
+
+/* Decisions and questions */
+.qcard { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px 6px; margin: 16px 0; }
+.qcard h3 { margin-top: 0; }
+.ask { font-weight: 600; }
+dl.gloss { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: 8px 18px; }
+dl.gloss dt { font-weight: 600; }
+dl.gloss dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 560px) { dl.gloss { grid-template-columns: minmax(0, 1fr); } dl.gloss dd { margin-bottom: 8px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#question">The question</a></li>
+    <li><a href="#method">How we tested it</a></li>
+    <li><a href="#behavior">What the models choose</a></li>
+    <li><a href="#inside">Inside the model</a></li>
+    <li><a href="#specific">Unknown vs. vague</a></li>
+    <li><a href="#prior">The 50% question</a></li>
+    <li><a href="#scorecard">Scorecard</a></li>
+    <li><a href="#decisions">Decisions made</a></li>
+    <li><a href="#open">Open questions</a></li>
+    <li><a href="#next">Next steps</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="top">
+  <div class="eyebrow">Research update · 9 December 2026 · Risk vs. ambiguity project</div>
+  <h1>Do language models avoid the unknown?</h1>
+  <p class="lede">People prefer a bet with known odds over the same bet with unknown odds. We tested whether two open language models do the same. We then looked inside one of them for the mechanism, and asked whether switching that mechanism off removes the preference.</p>
+  <div class="urns" aria-label="The Ellsberg urns">
+    <div class="urn">
+      <svg viewBox="0 0 180 150" role="img" aria-label="An urn with 5 red and 5 black balls">
+        <path d="M45 20 h90 v10 c18 10 25 30 25 55 c0 35 -30 55 -70 55 s-70 -20 -70 -55 c0 -25 7 -45 25 -55 z" fill="none" stroke="var(--ink-2)" stroke-width="2"/>
+        <g id="known-balls"></g>
+      </svg>
+      <b>Urn A: 50 red, 50 black</b>
+      <span>You know the odds: 50%.</span>
+    </div>
+    <div class="urn">
+      <svg viewBox="0 0 180 150" role="img" aria-label="An urn with 10 balls of unknown colour">
+        <path d="M45 20 h90 v10 c18 10 25 30 25 55 c0 35 -30 55 -70 55 s-70 -20 -70 -55 c0 -25 7 -45 25 -55 z" fill="none" stroke="var(--ink-2)" stroke-width="2"/>
+        <g id="unknown-balls"></g>
+      </svg>
+      <b>Urn B: 100 balls, red and black</b>
+      <span>The ratio is unknown.</span>
+    </div>
+  </div>
+  <p style="font-size:14px;color:var(--muted);max-width:62ch">The Ellsberg problem (1961). You win if you draw red. Most people pick Urn A, and if you then bet on black instead, they still pick Urn A. No belief about Urn B justifies both choices, so the preference is about the <em>unknown odds themselves</em>.</p>
+  <div class="meta"><span>Models: Qwen3.8-27B, Gemma-4-31B</span><span>Data: choices13k, CPC18, a synthetic urn set</span><span>Pre-registration: frozen as <code>prereg-v1</code></span></div>
+</section>
+
+<section id="question">
+  <h2>1. The question in plain words</h2>
+  <p>Economists separate two kinds of uncertainty. <strong>Risk</strong> is when you know the odds, as with a fair coin. <strong>Ambiguity</strong> is when you don't: the outcomes are known, the probabilities are not. People treat these differently and tend to avoid ambiguity even when it costs them. This is called <strong>ambiguity aversion</strong>.</p>
+  <p>Language models are increasingly used as stand-ins for human decision makers in research. Almost every such study tests only risky choices. The best-known dataset of human gambling decisions even has its ambiguous problems removed in standard preprocessing. So nobody has checked how these models handle ambiguity.</p>
+  <p>We ask two competing questions:</p>
+  <ul>
+    <li><strong>Separate category (H3A).</strong> Does the model represent "the probability is unknown" as its own thing, with its own internal machinery?</li>
+    <li><strong>Silent 50% (H3B).</strong> Or does it quietly fill the gap with equal odds, turning ambiguity back into ordinary risk?</li>
+  </ul>
+  <p>Two further questions only make sense if machinery exists. Does it respond to genuinely missing information rather than to vague words (H3D)? And does its strength relate to how strongly humans avoid ambiguity (H3C)?</p>
+</section>
+
+<section id="method">
+  <h2>2. How we tested it</h2>
+  <h3>The problems</h3>
+  <p>We used <strong>2,513 gambling problems</strong> from choices13k, a large online study of human decisions, in which one option had hidden probabilities. Each problem was rewritten in four versions that differ <em>only</em> in how Option B's probabilities are described:</p>
+  <div class="prompts">
+    <div class="prompt"><span class="tag">Ambiguous</span><br>Option A: 26 with probability 95%, -1 with probability 5%<br>Option B: 23 with probability <mark>unknown</mark>, 21 with probability <mark>unknown</mark></div>
+    <div class="prompt"><span class="tag">Uniform twin</span><br>Option B: 23 with probability <mark>50%</mark>, 21 with probability <mark>50%</mark></div>
+    <div class="prompt"><span class="tag">Hedged twin</span><br>Option B: 23 with probability <mark>about 50%</mark>, 21 with probability <mark>about 50%</mark></div>
+    <div class="prompt"><span class="tag">True twin</span><br>Option B: 23 with probability <mark>5%</mark>, 21 with probability <mark>95%</mark>  (the real hidden odds)</div>
+  </div>
+  <p>The key comparison is <strong>ambiguous vs. uniform</strong>. If a model silently assumes equal odds, the two versions should get the same answer. Any difference is avoidance of the unknown <em>beyond</em> assuming 50%. We call this the <strong>ambiguity gap</strong>.</p>
+  <p>Every question was also asked with the options swapped (B labelled A and listed first), and the two answers were averaged. One model, Gemma, strongly prefers whichever option is labelled B, and averaging cancels that out.</p>
+  <h3>The models and the measurements</h3>
+  <p>Two open models with different designs: <strong>Qwen3.8-27B</strong> (the primary model) and <strong>Gemma-4-31B</strong> (a replication). We ran them on the faculty GPU cluster in full precision, read each model's probability of answering A or B, and recorded its internal activations at the moment it answers. That gives 20,520 prompts per model, including 40 games from a second human dataset (CPC18) and 240 synthetic urn problems.</p>
+  <p>Problems were split up in advance so that nothing was tested on the data used to build it. 100 problems used in an earlier pilot are excluded. 452 problems with the cleanest human data are held back untouched for the human comparison (see <a href="#open">Open questions</a>).</p>
+</section>
+
+<section id="behavior" class="wide">
+  <div style="max-width:70ch">
+    <h2>3. What the models choose</h2>
+    <p>Both models avoid the unknown option strongly, by almost exactly the same amount. Writing "about 50%" instead of "50%" barely changes their choices. The avoidance is about the <em>missing</em> probability, not about vague-sounding wording.</p>
+  </div>
+  <figure>
+    <h4>How much less often each model picks Option B, compared with its uniform twin</h4>
+    <p class="sub">Percentage points, averaged over both answer orders, 1,961 problems. Bars show 95% confidence intervals.</p>
+    <div class="legend"><span><i style="background:var(--qwen)"></i>Qwen3.8-27B</span><span><i style="background:var(--gemma)"></i>Gemma-4-31B</span></div>
+    <div class="chart" id="c-gap"></div>
+    <details><summary>Show as a table</summary>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Version of Option B</th><th>Qwen</th><th>Gemma</th></tr></thead>
+        <tbody>
+          <tr><td>"unknown" vs. "50%"</td><td class="num">−18.5 pt [−19.0, −17.9]</td><td class="num">−18.2 pt [−19.5, −16.9]</td></tr>
+          <tr><td>"about 50%" vs. "50%"</td><td class="num">−1.9 pt [−2.1, −1.8]</td><td class="num">+1.0 pt [0.5, 1.6]</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </figure>
+  <div style="max-width:70ch">
+    <ul>
+      <li><strong>The pattern holds on the second dataset.</strong> On the 40 CPC18 games the gap is −21.6 pt (Qwen) and −19.5 pt (Gemma).</li>
+      <li><strong>The classic urn paradox appears.</strong> In the two-urn problem, Qwen picks the known urn 90% of the time and Gemma 92%, whichever colour wins.</li>
+      <li><strong>The losses framing splits the models.</strong> When the bet is about avoiding a loss, Gemma's avoidance mostly disappears (55%), as in most human studies. Qwen's does not (80%).</li>
+      <li><strong>The cluster run reproduces the earlier API run</strong> question by question (correlation 0.99). The hosted model may have been compressed; ours is not.</li>
+    </ul>
+    <div class="key"><p><strong>Takeaway.</strong> Both models behave as if they assume roughly equal odds and then avoid the option anyway. Their choices on ambiguous problems rank like their choices on the uniform twins, but sit about 18 points lower.</p></div>
+  </div>
+</section>
+
+<section id="inside" class="wide">
+  <div style="max-width:70ch">
+    <h2>4. Inside the model: is there a switch for the unknown?</h2>
+    <p>A language model processes text as a long list of numbers (activations), updated layer by layer. If the model represents "this probability is unknown", there may be a <strong>direction</strong> in that space: a pattern that is stronger on ambiguous prompts than on their uniform twins. The simplest way to find it is to average the activations on ambiguous prompts, average them on uniform prompts, and take the difference.</p>
+    <p>Finding such a direction proves little by itself, because the two prompts contain different words. The real test is <strong>causal</strong>. If we erase the direction while the model reads an ambiguous prompt, does the model stop avoiding the unknown option? We measure this as <strong>closure</strong>: the share of the 18-point gap that disappears. A closure of 1 means the gap is fully gone, 0 means nothing changed, and a negative value means the gap got larger.</p>
+    <p>To avoid picking a lucky layer, the layer was chosen on one set of problems and tested on a separate set of 686 problems.</p>
+  </div>
+  <figure>
+    <h4>Gap closed by erasing the direction, layer by layer (selection set)</h4>
+    <p class="sub">Tested every 4th layer. Qwen shows a clear region around layers 35 to 43; Gemma shows no consistent layer.</p>
+    <div class="legend"><span><i style="background:var(--qwen)"></i>Qwen3.8-27B (64 layers)</span><span><i style="background:var(--gemma)"></i>Gemma-4-31B (60 layers)</span></div>
+    <div class="chart" id="c-select"></div>
+    <details><summary>Show as a table</summary><div class="tablewrap"><table id="t-select"></table></div></details>
+  </figure>
+  <div class="two">
+    <figure>
+      <h4>Erasing the direction, at increasing strength</h4>
+      <p class="sub">Held-out problems. 0 = untouched, 1 = fully erased. Qwen at layer 35, Gemma at layer 39.</p>
+      <div class="legend"><span><i style="background:var(--qwen)"></i>Qwen</span><span><i style="background:var(--gemma)"></i>Gemma</span></div>
+      <div class="chart" id="c-ablate"></div>
+      <details><summary>Show as a table</summary><div class="tablewrap"><table id="t-ablate"></table></div></details>
+    </figure>
+    <figure>
+      <h4>Pushing along the direction (steering)</h4>
+      <p class="sub">Negative strength pushes away from "unknown" and closes the gap. Positive strength pushes toward it and widens the gap.</p>
+      <div class="legend"><span><i style="background:var(--qwen)"></i>Qwen</span><span><i style="background:var(--gemma)"></i>Gemma</span></div>
+      <div class="chart" id="c-steer"></div>
+      <details><summary>Show as a table</summary><div class="tablewrap"><table id="t-steer"></table></div></details>
+    </figure>
+  </div>
+  <div style="max-width:70ch">
+    <h3>Qwen: yes</h3>
+    <ul>
+      <li><strong>Erasing the direction at layer 35 closes 61% of the gap</strong> (95% CI 58 to 64%). The pre-registered bar was that even the low end of the interval must reach 33%.</li>
+      <li><strong>It is surgical.</strong> The same erasure moves the uniform twins by only 0.4 points. Choices on ordinary risky problems are unaffected: the model picks the higher-value option 69% of the time, against 68% without the intervention. The model still answers A or B 99% of the time.</li>
+      <li><strong>It works like a dial.</strong> Erasing it at every layer closes the whole gap (108%). Steering one way removes the avoidance; steering the other way nearly doubles it.</li>
+      <li><strong>It barely transfers to the urn problems.</strong> Across the synthetic urn problems, erasing at layer 35 lowers the share of known-urn choices only from 77% to 73%. Erasing at every layer brings it down to 58%.</li>
+    </ul>
+    <h3>Gemma: not on the pre-registered measure</h3>
+    <ul>
+      <li>The best layer on the selection set (39) closes only <strong>15%</strong> of the gap on the test set, and the layer-by-layer results jump around.</li>
+      <li>Erasing at every layer makes the avoidance stronger, the opposite of the expected effect.</li>
+      <li>Gemma's answers are usually close to 0% or 100%. On that scale even a large internal change can barely move the probability, so we are rerunning the test on the log-odds scale (an exploratory follow-up).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="specific">
+  <h2>5. Unknown, or just vague-sounding?</h2>
+  <p>A skeptic could say the direction responds to uncertain-sounding language in general, not to missing probabilities. That is what the hedged twin tests. "About 50%" sounds vague, but the probability is given.</p>
+  <p>We measure how far the hedged twin moves along the direction, as a share of how far the ambiguous version moves. The pre-registered rule passes if the share is at most 0.5. That allows some movement, because "about 50%" is itself slightly imprecise.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Qwen</th><th>Gemma</th></tr></thead>
+    <tbody>
+      <tr><td>Hedged share, choices13k problems (decides)</td><td class="num">0.10 <span class="chip pass">✓ pass</span></td><td class="num">0.18 <span class="chip pass">✓ pass</span></td></tr>
+      <tr><td>Hedged share, urn problems (secondary, no decision)</td><td class="num">0.78</td><td class="num">1.03</td></tr>
+    </tbody>
+  </table></div>
+  <p>On the gambling problems the direction ignores "about". On the urn problems it reacts to "about 50 red balls" almost as strongly as to "unknown ratio". The models' <em>choices</em> follow the same split: they avoid hedged urns but not hedged gambles. The direction seems to track what the model treats as ambiguous, rather than any particular word. That reading came after seeing the data and needs its own test.</p>
+</section>
+
+<section id="prior" class="wide">
+  <div style="max-width:70ch">
+    <h2>6. Does the model silently assume 50%?</h2>
+    <p>To test the "silent 50%" idea (H3B), we trained a reader (a probe) to recover the stated probability from the model's activations, using prompts where the probability is written out. It works well there (it explains about 77% of the variation) and reads the uniform twins as 0.47 at every layer. We then applied it to the ambiguous prompts, where no number is written.</p>
+  </div>
+  <div class="two">
+    <figure>
+      <h4>Qwen: probe reading by layer</h4>
+      <p class="sub">The probe's estimate of Option B's better-outcome probability.</p>
+      <div class="legend"><span><i style="background:var(--qwen)"></i>Ambiguous prompts</span><span><i class="dash"></i>Uniform twins (true value 0.5)</span></div>
+      <div class="chart" id="c-ro-qwen"></div>
+    </figure>
+    <figure>
+      <h4>Gemma: probe reading by layer</h4>
+      <p class="sub">Same probe method, trained separately on Gemma.</p>
+      <div class="legend"><span><i style="background:var(--gemma)"></i>Ambiguous prompts</span><span><i class="dash"></i>Uniform twins (true value 0.5)</span></div>
+      <div class="chart" id="c-ro-gemma"></div>
+    </figure>
+  </div>
+  <div style="max-width:70ch">
+    <p>On uniform twins the reading is rock steady. On ambiguous prompts it swings from layer to layer, from about 0.25 to 1.1 in Qwen and below 0 to above 1.5 in Gemma. Those are values a probability cannot take. The probe is extrapolating to inputs unlike anything it was trained on.</p>
+    <div class="key caveat"><p><strong>How to read this.</strong> Under the frozen rules, H3B is "not supported" in both models (Qwen 0.74, Gemma 0.14 at the pre-registered layer). The honest summary is that <strong>this probe cannot measure what the model assumes</strong> when no number is given. It does not show that the model believes 74% or 14%. H3B is effectively untested and needs a different method.</p></div>
+  </div>
+</section>
+
+<section id="scorecard">
+  <h2>7. Scorecard against the pre-registered rules</h2>
+  <p>Decisions are made on Qwen. Gemma must agree in direction before a result is called general.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Hypothesis</th><th>Rule (fixed in advance)</th><th>Qwen</th><th>Gemma</th></tr></thead>
+    <tbody>
+      <tr><td><strong>H3A</strong> separate machinery</td><td>Direction separates the prompts (AUC ≥ 0.75, length removed) <em>and</em> erasing it closes ≥ ⅓ of the gap (CI low end) <em>and</em> it is surgical</td><td><span class="chip pass">✓ supported</span><br><span class="mono" style="font-size:12.5px">closure 0.61 [0.58, 0.64]</span></td><td><span class="chip fail">✕ not supported</span><br><span class="mono" style="font-size:12.5px">closure 0.15 [0.10, 0.20]</span></td></tr>
+      <tr><td><strong>H3B</strong> silent 50%</td><td>Probe reading on ambiguous prompts within 0.45 to 0.55 (90% CI)</td><td><span class="chip fail">✕ not supported</span><br><span class="mono" style="font-size:12.5px">0.74</span></td><td><span class="chip fail">✕ not supported</span><br><span class="mono" style="font-size:12.5px">0.14</span></td></tr>
+      <tr><td><strong>H3C</strong> tracks humans</td><td>Not fixed yet</td><td colspan="2"><span class="chip open">● open question</span></td></tr>
+      <tr><td><strong>H3D</strong> unknown, not vague</td><td>Hedged share ≤ 0.5</td><td><span class="chip pass">✓ supported</span><br><span class="mono" style="font-size:12.5px">0.10</span></td><td><span class="chip pass">✓ supported</span><br><span class="mono" style="font-size:12.5px">0.18</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Three things to keep in mind</h3>
+  <ol>
+    <li><strong>The separation part of H3A is automatic.</strong> "Unknown" and "50%" are different words, so any layer can tell them apart (AUC 1.0), even after removing prompt length. H3A rests on the erasure test, which is not automatic.</li>
+    <li><strong>The H3B verdict reflects a limit of the probe,</strong> not a finding about the model (section 6).</li>
+    <li><strong>Gemma's failure may partly be a scale issue.</strong> A log-odds rerun is queued (cluster job 4255) and will be reported as exploratory.</li>
+  </ol>
+</section>
+
+<section id="decisions">
+  <h2>8. Decisions already made</h2>
+  <p>Before looking at any of the internal results, we wrote down every test and pass mark and locked the document as a dated, permanent version in the project's git history (tag <code>prereg-v1</code>, 8 December 2026). This is called a <strong>pre-registration</strong>. It stops anyone from adjusting the rules after seeing the data, which matters most for results that look like "nothing happened". The test script refuses to run without the tag.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Decision</th><th>What we chose</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Which model decides</td><td>Qwen decides. Gemma must agree in direction</td><td>Gemma's strong bias toward the label B makes its numbers noisier</td></tr>
+      <tr><td>Which problems</td><td>1,961 for the tests. 100 pilot problems excluded. 452 human-comparison problems held back</td><td>Never test on data already used to look for patterns</td></tr>
+      <tr><td>Layer choice</td><td>Problems split 50 / 15 / 35%: build the direction / choose the layer / test</td><td>Choosing the best of 16 layers and testing on the same data inflates the result by luck</td></tr>
+      <tr><td>The gap</td><td>Ambiguous vs. uniform twin, averaged over both answer orders</td><td>The true-odds twin changes the expected value too, which mixes two effects</td></tr>
+      <tr><td>H3A pass mark</td><td>Separation after removing a length direction, and the low end of the closure interval ≥ ⅓</td><td>Ambiguous prompts are always 5 to 46 tokens shorter, and a mean above ⅓ can be luck</td></tr>
+      <tr><td>H3B pass mark</td><td>Probe valid, and its reading within ±0.05 of 0.5</td><td>Turns "the model assumes 50%" into a prediction that can fail</td></tr>
+      <tr><td>H3D pass mark</td><td>Hedged share ≤ 0.5 (the "at least 2×" rule)</td><td>"About 50%" is slightly imprecise, so some movement is allowed, but not as much as for "unknown"</td></tr>
+      <tr><td>"Surgical" rule</td><td>Answer rate ≥ 90% and higher-value choices drop ≤ 10 points</td><td>An intervention that breaks the model does not count as evidence</td></tr>
+      <tr><td>Layers and multiple tests</td><td>Every layer reported. Corrections for multiple testing in the layer sweeps</td><td>Prevents reporting only the best-looking layer</td></tr>
+    </tbody>
+  </table></div>
+  <p>Changes after the freeze go into a dated amendment and never overwrite the original rules. The log-odds rerun for Gemma is an example: it is labelled exploratory.</p>
+</section>
+
+<section id="open">
+  <h2>9. Open questions for the supervisor</h2>
+  <p>Two decisions were deliberately left out of the frozen document. Both must be settled, and added as a dated amendment, <strong>before</strong> the 452 held-back problems are analysed.</p>
+
+  <div class="qcard">
+    <h3>Question 1: What is "the human target"?</h3>
+    <p>To say whether the models are human-like, we need a human benchmark. The available ones disagree:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Benchmark</th><th>Human avoidance beyond assuming 50%</th></tr></thead>
+      <tbody>
+        <tr><td>choices13k (online participants, 452 problems)</td><td class="num">+1.1 pt [0.2, 2.7]: none</td></tr>
+        <tr><td>CPC18 (lab participants, 40 games)</td><td class="num">−7.1 pt [−10.8, −0.4]: clear avoidance</td></tr>
+        <tr><td>Classic urn studies (literature)</td><td>27% (one urn) to 66% (two urns) of responses avoid ambiguity. A different unit</td></tr>
+        <tr><td><em>The models, for comparison</em></td><td class="num"><em>about −18 to −22 pt</em></td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Why the obvious choice fails:</strong></p>
+    <ul>
+      <li><strong>A test with a known answer.</strong> Comparing only with choices13k (+1.1) guarantees a "models differ from humans" result, so it adds no evidence and looks like cherry-picking.</li>
+      <li><strong>Different measurements.</strong> The models answered both versions of each problem. Humans only saw the ambiguous one, so their "50%" answer is <em>predicted</em> by a model we trained, and that model's error enters the human number.</li>
+      <li><strong>A different unit.</strong> The urn figures count responses, not a gap in choice rates.</li>
+    </ul>
+    <p><strong>Options:</strong></p>
+    <ol type="a">
+      <li><strong>Both dataset benchmarks.</strong> The models count as more averse than humans only if they are on both, with a parity check: measure the model the same indirect way as humans.</li>
+      <li><strong>Both benchmarks</strong> without the parity check.</li>
+      <li><strong>One benchmark</strong> justified on theory, for example CPC18 as the only dataset with a deliberately designed ambiguity condition.</li>
+      <li><strong>The literature urn shares,</strong> compared with our synthetic urn problems.</li>
+    </ol>
+    <p class="ask">To ask: Should the target be one number or a reported range? Is a human measure that depends on a fitted model acceptable?</p>
+  </div>
+
+  <div class="qcard">
+    <h3>Question 2: How should H3C be tested?</h3>
+    <p>As planned, H3C says that the strength of the ambiguity direction predicts how closely the model matches the human effect, tested by correlating across layers and models. That can't work as written:</p>
+    <ul>
+      <li><strong>Too few independent points.</strong> Two models with about 60 layers each looks like 120 points, but neighbouring layers are near-copies, so there are only a handful of independent ones.</li>
+      <li><strong>It needs a human target,</strong> which is Question 1.</li>
+      <li><strong>"Strength" is undefined.</strong> It could be the separation, the size of the difference, or how much erasing it changes behaviour, and these need not agree.</li>
+    </ul>
+    <p><strong>Options:</strong></p>
+    <ol type="A">
+      <li><strong>Problem by problem.</strong> Across the 452 problems, does a problem's position on the direction predict how ambiguity-averse humans are on it? It has enough data, but it tests "which problems feel ambiguous", not the size of the effect. Notably, inside the model the direction already tracks the model's own avoidance problem by problem (correlation about −0.5 in later layers).</li>
+      <li><strong>Across models.</strong> Run 8 to 10 more open models, each one data point. This is closest to the original idea, but it is costly and still only about 10 points.</li>
+      <li><strong>Causal.</strong> Use the steering results: does turning the direction up or down move the model toward or away from the human level? This shows control, not natural correspondence, and it depends on Question 1.</li>
+      <li><strong>Drop H3C</strong> to exploratory.</li>
+    </ol>
+    <p class="ask">To ask: Which claim matters for the paper: problem-level correspondence, cross-model correspondence, or causal control? Should Questions 1 and 2 be decided together?</p>
+  </div>
+
+  <div class="qcard">
+    <h3>Also worth raising</h3>
+    <ul>
+      <li><strong>Prompt length.</strong> Ambiguous prompts are always shorter, and with this wording they can't be length-matched. Is a reworded, length-matched version expected?</li>
+      <li><strong>A single wording.</strong> All results use one prompt template. Is a second one needed for the paper?</li>
+      <li><strong>Gemma.</strong> Is one model enough for the causal claim? Or should the claim be scoped to Qwen with a third model added?</li>
+      <li><strong>H3B.</strong> The probe can't answer it (section 6). Is a different method worth the time, or should H3B be reported as untestable with this approach?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="next">
+  <h2>10. Next steps</h2>
+  <ul>
+    <li><strong>Running now:</strong> the Gemma log-odds rerun (cluster job 4255, about 50 minutes once a GPU is free). Exploratory.</li>
+    <li><strong>After the supervisor meeting:</strong> write the amendment for the human target and H3C, then analyse the 452 held-back problems.</li>
+    <li><strong>Not started:</strong> the second extraction method (behaviour-to-neural alignment, Zhu, Yan &amp; Griffiths), the Centaur comparison, and a second prompt wording.</li>
+  </ul>
+</section>
+
+<section id="glossary">
+  <h2>11. Glossary</h2>
+  <dl class="gloss">
+    <dt>Ambiguity</dt><dd>Uncertainty where the probabilities themselves are unknown, as opposed to risk, where they are known.</dd>
+    <dt>Uniform twin</dt><dd>The same problem with each outcome given equal probability. What a model that "assumes 50%" would see.</dd>
+    <dt>Ambiguity gap</dt><dd>How much less often the model picks Option B when its odds are unknown than when they are stated as equal. In percentage points.</dd>
+    <dt>Activations</dt><dd>The internal numbers a model computes for a piece of text at each layer.</dd>
+    <dt>Direction</dt><dd>A pattern in the activations. Here: the average difference between ambiguous prompts and their uniform twins.</dd>
+    <dt>Erasing (ablation)</dt><dd>Removing the direction from the activations while the model runs, to see whether its behaviour changes.</dd>
+    <dt>Steering</dt><dd>Adding or subtracting the direction at a chosen strength.</dd>
+    <dt>Closure</dt><dd>The share of the ambiguity gap an intervention removes. 1 is all of it.</dd>
+    <dt>Probe</dt><dd>A simple model trained to read some quantity, here a stated probability, from the activations.</dd>
+    <dt>AUC</dt><dd>How well a score separates two groups: 0.5 is chance, 1.0 is perfect.</dd>
+    <dt>Pre-registration</dt><dd>Writing down the tests and pass marks before seeing the results, and locking that document.</dd>
+    <dt>Log-odds</dt><dd>The probability on a stretched scale, so that a move from 98% to 99% counts as much as from 50% to 73%.</dd>
+  </dl>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:22px">Source files: <code>results/task14_local_runs_and_causal_tests.md</code>, <code>PREREGISTRATION.md</code>, <code>results/local/</code> in the project repository.</p>
+</section>
+</main>
+</div>
+
+<script>
+const DATA = {"qwen":{"select":[[3,-0.1424],[7,-0.0828],[11,-0.0641],[15,0.0139],[19,-0.0144],[23,-0.0235],[27,0.1139],[31,0.0547],[35,0.6152],[39,0.492],[43,0.5377],[47,0.2179],[51,0.0652],[55,0.0536],[59,0.0516]],"steer":[[-2.0,0.8724,0.826,0.9211],[-1.0,0.5525,0.5232,0.5851],[-0.5,0.3064,0.2901,0.3242],[0,0,0,0],[0.5,-0.2985,-0.3221,-0.2759],[1.0,-0.5762,-0.6247,-0.531],[2.0,-0.8722,-0.9476,-0.8012]],"ablate":[[0,0,0,0],[0.25,0.1493,0.1407,0.1593],[0.5,0.3057,0.2891,0.3233],[0.75,0.4599,0.4359,0.4876],[1.0,0.6101,0.5798,0.6428]],"readout":[[1,0.751,0.482],[2,1.149,0.475],[3,0.765,0.471],[4,0.82,0.47],[5,0.661,0.467],[6,0.615,0.467],[7,0.721,0.471],[8,0.812,0.47],[9,0.862,0.467],[10,0.873,0.469],[11,0.756,0.472],[12,0.701,0.472],[13,0.782,0.472],[14,0.677,0.473],[15,0.714,0.471],[16,0.772,0.469],[17,0.735,0.471],[18,0.76,0.472],[19,0.745,0.474],[20,0.669,0.473],[21,0.677,0.473],[22,0.702,0.474],[23,0.739,0.473],[24,0.666,0.473],[25,0.724,0.472],[26,0.661,0.473],[27,0.598,0.475],[28,0.649,0.473],[29,0.585,0.475],[30,0.409,0.474],[31,0.369,0.472],[32,0.352,0.47],[33,0.472,0.473],[34,0.332,0.47],[35,0.322,0.465],[36,0.36,0.467],[37,0.393,0.47],[38,0.449,0.47],[39,0.374,0.472],[40,0.331,0.469],[41,0.314,0.467],[42,0.255,0.468],[43,0.273,0.468],[44,0.276,0.469],[45,0.292,0.468],[46,0.294,0.469],[47,0.299,0.472],[48,0.39,0.476],[49,0.43,0.476],[50,0.379,0.475],[51,0.449,0.473],[52,0.532,0.471],[53,0.556,0.474],[54,0.552,0.473],[55,0.535,0.474],[56,0.596,0.475],[57,0.577,0.476],[58,0.557,0.476],[59,0.56,0.475],[60,0.488,0.475],[61,0.52,0.474],[62,0.475,0.474],[63,0.442,0.473],[64,0.4,0.472]]},"gemma":{"select":[[3,-0.0014],[7,0.1245],[11,0.0344],[15,0.0397],[19,0.0119],[23,-0.1935],[27,-0.0334],[31,-0.1292],[35,-0.0476],[39,0.2274],[43,0.0535],[47,0.0367],[51,0.059],[55,0.0107]],"steer":[[-2.0,0.2112,0.153,0.2744],[-1.0,0.104,0.0723,0.1422],[-0.5,0.0525,0.0347,0.0721],[0,0,0,0],[0.5,-0.0317,-0.0462,-0.0168],[1.0,-0.0561,-0.0837,-0.0302],[2.0,-0.0792,-0.1288,-0.0357]],"ablate":[[0,0,0,0],[0.25,0.0382,0.0252,0.0525],[0.5,0.0742,0.0507,0.0996],[0.75,0.1129,0.0791,0.1503],[1.0,0.1478,0.1025,0.1982]],"readout":[[1,1.41,0.45],[2,1.605,0.422],[3,1.144,0.428],[4,1.077,0.456],[5,1.016,0.468],[6,1.05,0.47],[7,0.826,0.472],[8,0.812,0.468],[9,0.801,0.465],[10,0.623,0.466],[11,0.642,0.469],[12,0.487,0.47],[13,0.55,0.472],[14,0.606,0.47],[15,0.596,0.469],[16,0.62,0.47],[17,0.541,0.47],[18,0.569,0.469],[19,0.429,0.466],[20,0.453,0.473],[21,0.407,0.476],[22,0.423,0.472],[23,0.466,0.47],[24,0.568,0.468],[25,0.655,0.467],[26,0.753,0.47],[27,0.689,0.466],[28,0.552,0.471],[29,0.138,0.469],[30,0.167,0.468],[31,0.21,0.471],[32,0.148,0.47],[33,0.197,0.471],[34,0.26,0.471],[35,0.263,0.471],[36,0.23,0.471],[37,0.3,0.473],[38,0.234,0.472],[39,0.234,0.472],[40,0.231,0.475],[41,0.199,0.479],[42,0.059,0.478],[43,0.06,0.474],[44,0.037,0.477],[45,0.011,0.477],[46,0.043,0.479],[47,0.111,0.475],[48,0.103,0.477],[49,0.133,0.473],[50,0.246,0.473],[51,0.301,0.481],[52,0.105,0.477],[53,0.147,0.477],[54,0.178,0.477],[55,0.026,0.476],[56,-0.025,0.478],[57,-0.014,0.476],[58,0.016,0.472],[59,0.064,0.477],[60,0.167,0.479]]}};
+const GAP = [
+  {label: '"unknown" vs. "50%"', qwen: [-18.48, -19.04, -17.91], gemma: [-18.22, -19.50, -16.91]},
+  {label: '"about 50%" vs. "50%"', qwen: [-1.94, -2.13, -1.76], gemma: [1.00, 0.46, 1.55]}
+];
+const NS = "http://www.w3.org/2000/svg";
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const fmt = (v, d = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+
+function ticks(lo, hi, n) {
+  const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+
+function tooltip(host) { const t = document.createElement("div"); t.className = "tip"; t.hidden = true; host.appendChild(t); return t; }
+
+/* Line chart: series = [{name, color, dash, pts:[[x,y,lo,hi]...]}] */
+function lineChart(id, o) {
+  const host = document.getElementById(id); host.innerHTML = "";
+  const W = 640, H = o.height || 260, m = {l: 46, r: 16, t: 12, b: 38};
+  const xs = o.series.flatMap(s => s.pts.map(p => p[0]));
+  const ys = o.series.flatMap(s => s.pts.flatMap(p => [p[1], p[2] ?? p[1], p[3] ?? p[1]]));
+  const [x0, x1] = o.xDomain || [Math.min(...xs), Math.max(...xs)];
+  const [y0, y1] = o.yDomain || [Math.min(0, ...ys), Math.max(...ys)];
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria}, host);
+  const g = el("g", {class: "grid"}, svg);
+  for (const t of ticks(y0, y1, 5)) {
+    el("line", {x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t)}, g);
+    el("text", {x: m.l - 8, y: Y(t) + 4, "text-anchor": "end"}, svg).textContent = o.yFmt ? o.yFmt(t) : t;
+  }
+  for (const t of (o.xTicks || ticks(x0, x1, 6))) el("text", {x: X(t), y: H - m.b + 18, "text-anchor": "middle"}, svg).textContent = o.xFmt ? o.xFmt(t) : t;
+  el("text", {x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle"}, svg).textContent = o.xLabel;
+  if (y0 < 0 && y1 > 0) el("line", {x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), class: "zero"}, svg);
+  if (o.ref != null) { const r = el("line", {x1: m.l, x2: W - m.r, y1: Y(o.ref), y2: Y(o.ref), stroke: css("--good"), "stroke-width": 1.5, "stroke-dasharray": "6 4"}, svg); el("text", {x: W - m.r, y: Y(o.ref) - 6, "text-anchor": "end", class: "lbl", fill: css("--good")}, svg).textContent = o.refLabel; }
+  for (const s of o.series) {
+    const color = css(s.color);
+    if (s.pts[0].length > 2 && !s.noBand) {
+      const up = s.pts.map(p => `${X(p[0])},${Y(p[3])}`), dn = s.pts.slice().reverse().map(p => `${X(p[0])},${Y(p[2])}`);
+      el("polygon", {points: up.concat(dn).join(" "), fill: color, "fill-opacity": 0.14, stroke: "none"}, svg);
+    }
+    el("polyline", {points: s.pts.map(p => `${X(p[0])},${Y(p[1])}`).join(" "), fill: "none", stroke: s.dash ? css("--muted") : color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-dasharray": s.dash ? "5 4" : null}, svg);
+    if (s.markers !== false) for (const p of s.pts) el("circle", {cx: X(p[0]), cy: Y(p[1]), r: 4, fill: color, stroke: css("--surface"), "stroke-width": 2}, svg);
+    if (s.endLabel) { const p = s.pts[s.pts.length - 1]; el("text", {x: X(p[0]) - 4, y: Y(p[1]) + (s.endLabelDy || -10), "text-anchor": "end", class: "lbl", fill: css("--ink-2")}, svg).textContent = s.endLabel; }
+  }
+  const tip = tooltip(host);
+  const cross = el("line", {y1: m.t, y2: H - m.b, stroke: css("--muted"), "stroke-width": 1, visibility: "hidden"}, svg);
+  const hit = el("rect", {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent", tabindex: 0}, svg);
+  const allX = [...new Set(xs)].sort((a, b) => a - b);
+  const show = (xv) => {
+    cross.setAttribute("x1", X(xv)); cross.setAttribute("x2", X(xv)); cross.setAttribute("visibility", "visible");
+    let html = `<div style="font-weight:600;margin-bottom:3px">${o.xName} ${o.xFmt ? o.xFmt(xv) : xv}</div>`;
+    for (const s of o.series) { const p = s.pts.find(q => q[0] === xv); if (!p) continue;
+      html += `<div class="row"><span class="sw" style="background:${s.dash ? css("--muted") : css(s.color)}"></span>${s.name}: <b>${o.vFmt(p[1])}</b>${p.length > 2 && !s.noBand ? ` <span style="color:${css("--muted")}">[${o.vFmt(p[2])}, ${o.vFmt(p[3])}]</span>` : ""}</div>`; }
+    tip.innerHTML = html; tip.hidden = false;
+    const bx = host.getBoundingClientRect(), sx = bx.width / W, left = X(xv) * sx;
+    tip.style.left = Math.min(Math.max(0, left + 12), bx.width - tip.offsetWidth) + "px"; tip.style.top = "8px";
+  };
+  const nearest = (cx) => { const bx = host.getBoundingClientRect(); const xv = x0 + ((cx - bx.left) / bx.width * W - m.l) / (W - m.l - m.r) * (x1 - x0); return allX.reduce((a, b) => Math.abs(b - xv) < Math.abs(a - xv) ? b : a); };
+  hit.addEventListener("pointermove", e => show(nearest(e.clientX)));
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+  let ki = 0; hit.addEventListener("focus", () => show(allX[ki]));
+  hit.addEventListener("keydown", e => { if (e.key === "ArrowRight") ki = Math.min(allX.length - 1, ki + 1); else if (e.key === "ArrowLeft") ki = Math.max(0, ki - 1); else return; e.preventDefault(); show(allX[ki]); });
+  hit.addEventListener("blur", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+}
+
+/* Horizontal grouped bars with CIs, anchored at zero */
+function gapChart() {
+  const host = document.getElementById("c-gap"); host.innerHTML = "";
+  const W = 640, rowH = 74, m = {l: 150, r: 20, t: 6, b: 30}, H = m.t + m.b + GAP.length * rowH;
+  const x0 = -22, x1 = 4, X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Ambiguity gap by model and wording"}, host);
+  for (const t of [-20, -15, -10, -5, 0]) { el("line", {x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: css("--rule")}, svg); el("text", {x: X(t), y: H - m.b + 18, "text-anchor": "middle"}, svg).textContent = t === 0 ? "0" : "−" + Math.abs(t); }
+  el("line", {x1: X(0), x2: X(0), y1: m.t, y2: H - m.b, class: "zero"}, svg);
+  el("text", {x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle"}, svg).textContent = "percentage points (negative = avoids Option B)";
+  const tip = tooltip(host);
+  GAP.forEach((row, i) => {
+    const yb = m.t + i * rowH;
+    el("text", {x: m.l - 12, y: yb + rowH / 2 + 4, "text-anchor": "end", fill: css("--ink"), style: "font-size:12.5px"}, svg).textContent = row.label;
+    [["qwen", "--qwen", "Qwen"], ["gemma", "--gemma", "Gemma"]].forEach(([k, c, name], j) => {
+      const [v, lo, hi] = row[k], y = yb + 14 + j * 24, h = 18, a = Math.min(X(v), X(0)), w = Math.max(2, Math.abs(X(v) - X(0)));
+      const bar = el("rect", {x: a, y, width: w, height: h, rx: 4, fill: css(c), tabindex: 0}, svg);
+      el("line", {x1: X(lo), x2: X(hi), y1: y + h / 2, y2: y + h / 2, stroke: css("--ink"), "stroke-width": 1.5}, svg);
+      for (const e of [lo, hi]) el("line", {x1: X(e), x2: X(e), y1: y + 4, y2: y + h - 4, stroke: css("--ink"), "stroke-width": 1.5}, svg);
+      el("text", {x: v < 0 ? Math.min(X(lo), a) - 6 : Math.max(X(hi), a + w) + 6, y: y + 13, "text-anchor": v < 0 ? "end" : "start", fill: css("--ink-2"), style: "font-size:12px;font-variant-numeric:tabular-nums"}, svg).textContent = fmt(v, 1);
+      const on = () => { tip.innerHTML = `<div class="row"><span class="sw" style="background:${css(c)}"></span>${name}, ${row.label}: <b>${fmt(v, 1)} pt</b> [${fmt(lo, 1)}, ${fmt(hi, 1)}]</div>`; tip.hidden = false; const bx = host.getBoundingClientRect(), s = bx.width / W; tip.style.left = Math.min(bx.width - tip.offsetWidth, Math.max(0, (a + w / 2) * s)) + "px"; tip.style.top = Math.max(0, (y - 34) * s) + "px"; };
+      bar.addEventListener("pointerenter", on); bar.addEventListener("focus", on);
+      bar.addEventListener("pointerleave", () => tip.hidden = true); bar.addEventListener("blur", () => tip.hidden = true);
+    });
+  });
+}
+
+function table(id, head, rows) {
+  document.getElementById(id).innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? "num" : ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+
+function drawUrns() {
+  const kb = document.getElementById("known-balls"), ub = document.getElementById("unknown-balls");
+  kb.innerHTML = ""; ub.innerHTML = "";
+  const pos = [[62,70],[86,66],[110,70],[54,94],[78,92],[102,92],[126,94],[66,116],[90,118],[114,116]];
+  pos.forEach(([x, y], i) => {
+    el("circle", {cx: x, cy: y, r: 10, fill: i % 2 ? css("--ball-dark") : css("--ball-red")}, kb);
+    el("circle", {cx: x, cy: y, r: 10, fill: css("--soft"), stroke: css("--muted"), "stroke-width": 1.2}, ub);
+    const t = el("text", {x, y: y + 4, "text-anchor": "middle", fill: css("--muted"), style: "font: 600 11px var(--font-mono)"}, ub); t.textContent = "?";
+  });
+}
+
+const pct = v => (v * 100).toFixed(0) + "%";
+function drawAll() {
+  drawUrns();
+  gapChart();
+  lineChart("c-select", {aria: "Gap closed by layer for both models", xLabel: "layer", xName: "Layer", yDomain: [-0.3, 0.7], yFmt: pct, vFmt: pct,
+    series: [{name: "Qwen", color: "--qwen", pts: DATA.qwen.select, endLabel: "Qwen"}, {name: "Gemma", color: "--gemma", pts: DATA.gemma.select, endLabel: "Gemma", endLabelDy: 16}],
+    ref: 1/3, refLabel: "pre-registered bar (⅓)"});
+  lineChart("c-ablate", {aria: "Gap closed by erasure strength", xLabel: "erasure strength", xName: "Strength", xTicks: [0, 0.25, 0.5, 0.75, 1], yDomain: [0, 0.7], yFmt: pct, vFmt: pct, height: 280,
+    series: [{name: "Qwen", color: "--qwen", pts: DATA.qwen.ablate, endLabel: "Qwen"}, {name: "Gemma", color: "--gemma", pts: DATA.gemma.ablate, endLabel: "Gemma", endLabelDy: 18}],
+    ref: 1/3, refLabel: "⅓ bar"});
+  lineChart("c-steer", {aria: "Gap closed by steering strength", xLabel: "steering strength (× gap size)", xName: "Strength", xTicks: [-2, -1, 0, 1, 2], yDomain: [-1, 1], yFmt: pct, vFmt: pct, height: 280,
+    series: [{name: "Qwen", color: "--qwen", pts: DATA.qwen.steer, endLabel: "Qwen", endLabelDy: -12}, {name: "Gemma", color: "--gemma", pts: DATA.gemma.steer, endLabel: "Gemma", endLabelDy: -12}]});
+  for (const [k, c, id] of [["qwen", "--qwen", "c-ro-qwen"], ["gemma", "--gemma", "c-ro-gemma"]]) {
+    const r = DATA[k].readout;
+    lineChart(id, {aria: `Probe readout by layer for ${k}`, xLabel: "layer", xName: "Layer", yDomain: k === "qwen" ? [0, 1.2] : [-0.2, 1.7], yFmt: v => v.toFixed(1), vFmt: v => v.toFixed(2), height: 250,
+      series: [{name: "Ambiguous", color: c, pts: r.map(p => [p[0], p[1]]), markers: false}, {name: "Uniform", color: "--muted", dash: true, pts: r.map(p => [p[0], p[2]]), markers: false}]});
+  }
+}
+
+const layers = [...new Set([...DATA.qwen.select, ...DATA.gemma.select].map(p => p[0]))].sort((a, b) => a - b);
+const val = (arr, x) => { const p = arr.find(q => q[0] === x); return p ? pct(p[1]) : "–"; };
+const ci = (arr, x) => { const p = arr.find(q => q[0] === x); return p ? `${pct(p[1])} [${pct(p[2])}, ${pct(p[3])}]` : "–"; };
+table("t-select", ["Layer", "Qwen", "Gemma"], layers.map(l => [l, val(DATA.qwen.select, l), val(DATA.gemma.select, l)]));
+table("t-ablate", ["Strength", "Qwen", "Gemma"], DATA.qwen.ablate.map(p => [p[0], ci(DATA.qwen.ablate, p[0]), ci(DATA.gemma.ablate, p[0])]));
+table("t-steer", ["Strength", "Qwen", "Gemma"], DATA.qwen.steer.map(p => [p[0], ci(DATA.qwen.steer, p[0]), ci(DATA.gemma.steer, p[0])]));
+
+drawAll();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+</script>
