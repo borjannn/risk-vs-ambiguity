@@ -26,6 +26,7 @@ Usage: uv run --group ml scripts/causal.py --model qwen [--model-path P] [--limi
 
 import argparse
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -215,7 +216,9 @@ def main():
     args = ap.parse_args()
     out_dir = Path(args.out) if args.out else output_dir(args.model)
     if not args.allow_unfrozen:
-        frozen = subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", "prereg-v1", "HEAD"]).returncode == 0
+        # The cluster image has no git, so job2.sbatch checks the tag on the host and says so.
+        frozen = os.environ.get("PREREG_CHECKED") == "1" or subprocess.run(
+            ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", "prereg-v1", "HEAD"]).returncode == 0
         assert frozen, "pre-registration tag prereg-v1 is not in this checkout's history; freeze it first"
 
     rows = read_jsonl(STIMULI)

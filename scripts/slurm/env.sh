@@ -17,7 +17,7 @@ run() {
     # The image has no C compiler, so anything Triton compiles at runtime crashes (mt-model job
     # 2588). This keeps torch on its stock cuBLAS kernels. Qwen3.8's linear-attention layers use
     # transformers' pure-PyTorch fallback, since flash-linear-attention is not installed.
-    envs="$envs,TORCH_DISABLE_NATIVE_JIT=1"
+    envs="$envs,TORCH_DISABLE_NATIVE_JIT=1,PREREG_CHECKED=${PREREG_CHECKED:-0}"
     # SLURM keeps the job on its own GPU only through CUDA_VISIBLE_DEVICES.
     if [ -n "${CUDA_VISIBLE_DEVICES:-}" ]; then
         envs="$envs,CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES"
