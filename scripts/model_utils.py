@@ -71,12 +71,21 @@ def load_model(path, spec=None, device=None):
 
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     tok = AutoTokenizer.from_pretrained(path)
-    kwargs = {"dtype": torch.bfloat16, "device_map": device}
+    # use_kernels=False: transformers would otherwise swap in "hub kernels" (Triton code fetched
+    # from the Hub), which the cluster jobs can neither download (offline) nor compile (no C
+    # compiler). The stock PyTorch modules are also what the hooks in causal.py are tested on.
+    kwargs = {"dtype": torch.bfloat16, "device_map": device, "use_kernels": False, "output_loading_info": True}
     try:
-        model = AutoModelForCausalLM.from_pretrained(path, **kwargs)
-    except (ValueError, KeyError):
+        model, loading = AutoModelForCausalLM.from_pretrained(path, **kwargs)
+    except ValueError as e:
+        if "Unrecognized configuration class" not in str(e):
+            raise  # never retry after weights may already sit on the GPU
         from transformers import AutoModelForImageTextToText
-        model = AutoModelForImageTextToText.from_pretrained(path, **kwargs)
+        model, loading = AutoModelForImageTextToText.from_pretrained(path, **kwargs)
+    # A text-only class loaded from a multimodal checkpoint skips the vision weights (fine), but
+    # any missing language-model weight would silently be random: refuse that.
+    missing = [k for k in loading.get("missing_keys", []) if "mtp" not in k]
+    assert not missing, f"weights missing from the checkpoint: {missing[:10]}"
     model.eval()
     cfg = model.config.get_text_config()
     info = {
