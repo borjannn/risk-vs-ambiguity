@@ -1,6 +1,6 @@
 # Pre-registration: risk vs. ambiguity in LLMs
 
-**Status: DRAFT, not frozen.** It is frozen by the git tag `prereg-v1` on the commit that contains it. `scripts/causal.py` (job 2, the first causal test) refuses to run until that tag exists. Changes after the freeze go in a dated amendment section at the end, and never edit the rules above it.
+**Status: FROZEN on 2026-12-08** by the git tag `prereg-v1` on the commit that contains this line, before any activation result existed (both job 1 attempts so far, 4235 and 4236, crashed while loading the model and produced no output). `scripts/causal.py` (job 2, the first causal test) refuses to run until that tag exists. Changes after the freeze go in a dated amendment section at the end, and never edit the rules above it.
 
 ## What had been seen before the freeze
 
