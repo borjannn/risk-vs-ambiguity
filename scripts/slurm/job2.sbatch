@@ -25,5 +25,7 @@ export PREREG_CHECKED=1   # the container has no git; causal.py trusts this host
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 py scripts/slurm/gpu_check.py
 
-[ -f outputs/$MODEL/causal.json ] || py scripts/causal.py --model "$MODEL"
+# CAUSAL_OUT names the output file; reruns (e.g. the exploratory logit-scale run) use a new name.
+OUT_NAME=${CAUSAL_OUT:-causal.json}
+[ -f outputs/$MODEL/$OUT_NAME ] || py scripts/causal.py --model "$MODEL" --out-name "$OUT_NAME"
 echo "done $(date -Is)"

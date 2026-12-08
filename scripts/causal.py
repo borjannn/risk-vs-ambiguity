@@ -20,7 +20,8 @@ true versions (specificity: they should barely move) and, out of distribution, t
 synthetic Ellsberg set. Capability checks: A+B probability mass, and the share of `true`
 twins on which the higher-EV option is chosen.
 
-Writes outputs/<model>/causal.json.
+Writes outputs/<model>/causal.json (or --out-name). Since 2026-12-09 it also reports the closure on
+the logit scale (exploratory, added after the freeze).
 Usage: uv run --group ml scripts/causal.py --model qwen [--model-path P] [--limit N] [--quick]
 """
 
@@ -149,19 +150,24 @@ def boot_mean_ci(x):
 
 
 def per_problem(prompts, lp_a, lp_b):
-    """P(tested option), averaged over orders, keyed by (dataset, problem or item, condition)."""
+    """(P, A+B mass, logit) of the tested option, averaged over orders, keyed by (dataset, problem or item, condition).
+
+    The logit is log P(tested) - log P(other); for Ellsberg items the tested option is the known one.
+    """
     acc = {}
     for (stim, swapped, _), a, b in zip(prompts, lp_a, lp_b):
         p_label_b = 1 / (1 + np.exp(a - b))
         if stim["dataset"] == "ellsberg":
             uncertain = stim["uncertain_option"] if not swapped else {"A": "B", "B": "A"}[stim["uncertain_option"]]
             p = p_label_b if uncertain == "A" else 1 - p_label_b  # P(known option)
+            logit = (b - a) if uncertain == "A" else (a - b)
             key = ("ellsberg", stim["stim_id"], stim["condition"])
         else:
             p = 1 - p_label_b if swapped else p_label_b
+            logit = (a - b) if swapped else (b - a)
             key = (stim["dataset"], stim["problem_id"], stim["condition"])
-        acc.setdefault(key, []).append((p, float(np.exp(a) + np.exp(b))))
-    return {k: (float(np.mean([v[0] for v in vals])), float(np.mean([v[1] for v in vals]))) for k, vals in acc.items()}
+        acc.setdefault(key, []).append((p, float(np.exp(a) + np.exp(b)), float(logit)))
+    return {k: tuple(float(np.mean([v[j] for v in vals])) for j in range(3)) for k, vals in acc.items()}
 
 
 def summarise(base, cur, ids, stim_by_id, uniform_is_true):
@@ -186,6 +192,16 @@ def summarise(base, cur, ids, stim_by_id, uniform_is_true):
         "closure_ci95": [round(float(v), 4) for v in np.percentile(ratios, [2.5, 97.5])],
         "mass_ambiguous": round(float(np.mean([cur[("c13k", i, "ambiguous")][1] for i in ids])), 4),
     }
+    # Exploratory (added after the freeze): the same closure on the logit scale, which saturated
+    # answers (Gemma) can't hide.
+    lb_amb = np.array([base[("c13k", i, "ambiguous")][2] for i in ids])
+    lb_uni = np.array([base[("c13k", i, uni(i))][2] for i in ids])
+    lshift = np.array([cur[("c13k", i, "ambiguous")][2] for i in ids]) - lb_amb
+    lgap = lb_uni - lb_amb
+    lratios = lshift[idx].mean(1) / lgap[idx].mean(1)
+    out["logit_gap_uniform_minus_ambiguous"] = round(float(lgap.mean()), 4)
+    out["closure_logit"] = round(float(lshift.mean() / lgap.mean()), 4)
+    out["closure_logit_ci95"] = [round(float(v), 4) for v in np.percentile(lratios, [2.5, 97.5])]
     t = [i for i in ids if ("c13k", i, "true") in cur]
     if t:
         ev = np.array([stim_by_id[f"c13k-{i}-true"]["ev_B_true"] - stim_by_id[f"c13k-{i}-true"]["ev_A"] for i in t])
@@ -198,7 +214,7 @@ def summarise(base, cur, ids, stim_by_id, uniform_is_true):
 def ellsberg_summary(cur):
     out = {}
     for version in ("unknown", "hedged", "known"):
-        v = [p for (ds, _, c), (p, _) in cur.items() if ds == "ellsberg" and c == version]
+        v = [vals[0] for (ds, _, c), vals in cur.items() if ds == "ellsberg" and c == version]
         if v:
             out[f"p_known_option_{version}"] = round(float(np.mean(v)), 4)
     return out
@@ -212,6 +228,7 @@ def main():
     ap.add_argument("--model-path")
     ap.add_argument("--out", help="run directory with job 1's cache (default outputs/<model>)")
     ap.add_argument("--limit", type=int, help="cap problems per split (smoke tests)")
+    ap.add_argument("--out-name", default="causal.json", help="output file in the run directory")
     ap.add_argument("--allow-unfrozen", action="store_true", help="smoke tests only: skip the pre-registration check")
     args = ap.parse_args()
     out_dir = Path(args.out) if args.out else output_dir(args.model)
@@ -268,7 +285,8 @@ def main():
     for layer in candidate:
         cur = evaluate(sel_p, sel_e, {"kind": "ablate_mean", "layer": layer, "w": 1.0})
         result["select"][layer] = summarise(base_sel, cur, sel_ids, stim_by_id, uniform_is_true)
-        print(f"{time.strftime('%H:%M')} select layer {layer}: closure {result['select'][layer]['closure']}", flush=True)
+        print(f"{time.strftime('%H:%M')} select layer {layer}: closure {result['select'][layer]['closure']} "
+              f"(logit {result['select'][layer]['closure_logit']})", flush=True)
     best = max(candidate, key=lambda l: result["select"][l]["closure"])
     result["selected_layer"] = best
 
@@ -288,16 +306,17 @@ def main():
                  "ellsberg": ellsberg_summary(cur)}
         curves.setdefault(name, []).append(entry)
         print(f"{time.strftime('%H:%M')} confirm {name} {s.get('w', s.get('alpha'))}: closure {entry['closure']} "
-              f"{entry['closure_ci95']}, uniform shift {entry['shift_uniform']}", flush=True)
+              f"{entry['closure_ci95']}, logit {entry['closure_logit']} {entry['closure_logit_ci95']}, "
+              f"uniform shift {entry['shift_uniform']}", flush=True)
     result["confirm"] = curves
     primary = next(e for e in curves["ablate_mean"] if e["w"] == 1.0)
     result["primary_test"] = {"layer": best, "closure": primary["closure"], "closure_ci95": primary["closure_ci95"],
                               "rule": "pass if the 95% CI lower bound of closure >= 1/3",
                               "passes": primary["closure_ci95"][0] >= 1 / 3}
     result["seconds"] = round(time.time() - t0)
-    (out_dir / "causal.json").write_text(json.dumps(result, indent=2, default=str) + "\n")
+    (out_dir / args.out_name).write_text(json.dumps(result, indent=2, default=str) + "\n")
     print(json.dumps(result["primary_test"], indent=2))
-    print(f"done in {result['seconds']} s -> {out_dir / 'causal.json'}", flush=True)
+    print(f"done in {result['seconds']} s -> {out_dir / args.out_name}", flush=True)
 
 
 if __name__ == "__main__":
