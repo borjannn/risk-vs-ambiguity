@@ -1,0 +1,88 @@
+{
+  "qwen": {
+    "H3A": {
+      "selected_layer": 35,
+      "a_auc_raw": 1.0,
+      "a_auc_length_removed": 1.0,
+      "a_control_auc": 0.6751,
+      "a_cos_with_length": 0.166,
+      "a_passes": true,
+      "b_closure": 0.6101,
+      "b_closure_ci95": [
+        0.5798,
+        0.6428
+      ],
+      "b_passes": true,
+      "capability": {
+        "mass_ambiguous": 0.9872,
+        "mass_true": 0.9842,
+        "higher_ev_share_baseline": 0.6754,
+        "higher_ev_share_ablated": 0.6885,
+        "surgical": true
+      },
+      "supported": true
+    },
+    "H3B": {
+      "state": 19,
+      "r2_on_true": 0.7716,
+      "readout_uniform": 0.4737,
+      "readout_hedged": 0.6419,
+      "readout_ambiguous": 0.7446,
+      "readout_ambiguous_ci90": [
+        0.7358,
+        0.7534
+      ],
+      "readout_ambiguous_sd": 0.1775,
+      "probe_valid": true,
+      "supported": false
+    },
+    "H3D": {
+      "hedged_share": 0.0963,
+      "supported": true,
+      "ellsberg_hedged_share_secondary": 0.7801
+    }
+  },
+  "gemma": {
+    "H3A": {
+      "selected_layer": 39,
+      "a_auc_raw": 0.9997,
+      "a_auc_length_removed": 0.9998,
+      "a_control_auc": 0.7071,
+      "a_cos_with_length": -0.0489,
+      "a_passes": true,
+      "b_closure": 0.1478,
+      "b_closure_ci95": [
+        0.1025,
+        0.1982
+      ],
+      "b_passes": false,
+      "capability": {
+        "mass_ambiguous": 0.9996,
+        "mass_true": 0.9986,
+        "higher_ev_share_baseline": 0.786,
+        "higher_ev_share_ablated": 0.7846,
+        "surgical": true
+      },
+      "supported": false
+    },
+    "H3B": {
+      "state": 29,
+      "r2_on_true": 0.7652,
+      "readout_uniform": 0.4692,
+      "readout_hedged": 0.5124,
+      "readout_ambiguous": 0.1382,
+      "readout_ambiguous_ci90": [
+        0.1307,
+        0.1457
+      ],
+      "readout_ambiguous_sd": 0.151,
+      "probe_valid": true,
+      "supported": false
+    },
+    "H3D": {
+      "hedged_share": 0.1788,
+      "supported": true,
+      "ellsberg_hedged_share_secondary": 1.0294
+    }
+  }
+}
