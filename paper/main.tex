@@ -2,9 +2,9 @@
 % Project layout:
 %   main.tex                  this file
 %   references.bib            bibliography
-%   sections/related_work.tex the Related Work section
-% Add further sections (Introduction, Methods, ...) as files in sections/
-% and \input them below.
+%   sections/*.tex            one file per section, \input below
+% \pending{...} marks text that waits on an open decision (human target, H3C) or a
+% running analysis. It prints in red, so nothing pending slips into a submitted draft.
 
 \documentclass[11pt]{article}
 
@@ -16,7 +16,12 @@
 % Numeric citations: [1], [2], [3--5]. Numbers follow the order of first citation.
 % For author-year citations instead, use [round,authoryear] here and plainnat below.
 \usepackage[numbers,square,sort&compress]{natbib}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
+
+\newcommand{\pending}[1]{\textcolor{red}{[Pending: #1]}}
 
 \title{Dissociating Risk from Ambiguity in Large Language Models:\\
 Evidence for a Genuine Ambiguity-Aversion Mechanism versus a Uniform-Prior Default}
@@ -27,9 +32,13 @@ Evidence for a Genuine Ambiguity-Aversion Mechanism versus a Uniform-Prior Defau
 
 \maketitle
 
-% \input{sections/introduction}
+\input{sections/introduction}
 \input{sections/related_work}
-% \input{sections/methods}
+\input{sections/methods}
+\input{sections/results_behavior}
+\input{sections/results_mechanism}
+\input{sections/discussion}
+\input{sections/limitations}
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

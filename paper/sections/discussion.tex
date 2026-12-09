@@ -1,0 +1,51 @@
+% Discussion (task 33). PARTIAL DRAFT: the human comparison and H3C are pending the
+% pre-registration amendment. The parts below rest only on results already in hand.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{The behavior is not a uniform prior alone.}
+If the models only filled missing probabilities with equal odds, an ambiguous option and its
+uniform twin would be chosen equally often. Both models instead chose the ambiguous option
+about 18 points less often, consistently across answer orders, problem types and a second
+dataset. Their preferences across problems still followed the uniform twin closely, so the
+best behavioral description is a uniform prior plus a separate avoidance of the unknown.
+This resembles BEAST's treatment of ambiguity, a uniform-probability estimate shifted toward
+the worst outcome \citep{erev2017anomalies}, but with a much larger shift.
+
+\paragraph{In one model, that avoidance has a mechanism.}
+In Qwen, a single direction in the residual stream carries most of the extra avoidance.
+Removing it closed 61\% of the gap at one layer and all of it across layers, without
+changing how the model chooses between risky options, and steering along it moved the
+avoidance up and down. The direction ignored vague wording on the gambling problems, so it
+is not a general ``uncertain language'' feature. This is the pattern H3A predicts: missing
+probability is represented as its own category and used in the choice.
+
+\paragraph{Why Gemma differs is open.}
+The same procedure found no comparable direction in Gemma, whose behavior is nearly
+identical on the probability scale. Three explanations remain. Gemma's saturated answers may
+hide a real effect on the probability scale. Gemma may carry the avoidance non-linearly or
+across many layers, as the reversed effect of ablating every layer hints. Or the two models
+may reach the same behavior by different routes. Separating these needs the logit-scale
+analysis and a third model.
+\pending{Gemma logit-scale closure (exploratory).}
+
+\paragraph{Specific to what the model treats as ambiguous.}
+On choices13k, ``about 50\%'' was treated like a stated probability, both in behavior and by
+the direction. On urn problems, ``about 50 red balls'' was avoided like an unknown ratio, and
+the direction responded to it as well. The direction may therefore follow what the model
+treats as ambiguous, whatever the wording, rather than the word ``unknown''. This reading
+came after seeing the data and should be tested directly.
+
+\paragraph{Comparison with humans.}
+\pending{Write once the human target and H3C are fixed in the amendment and the 452
+human-comparison problems are analysed. Points to cover: the models' $-18$ to $-22$ point
+gaps against choices13k participants (about none) and CPC18 participants (about $-7$
+points); the loss-frame split (Gemma loses its aversion for losses, as many people do, while
+Qwen keeps it); and what this means for using LLMs as stand-ins for human decision makers.}
+
+\paragraph{What H3B needs.}
+Our probe could not say what probability a model assumes when none is given, because it was
+trained only on prompts with numbers. A better test would elicit the assumed probability
+behaviorally, for example by asking the model to price or match the ambiguous gamble, or
+would train the readout on prompts in which the probability is implied but not written.

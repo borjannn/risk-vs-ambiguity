@@ -1,0 +1,191 @@
+% Methods. Drafted from PREREGISTRATION.md (prereg-v1), results/task02_*, task15_*, task14_*
+% and the scripts named in the comments. Every number here is checked against those files.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Stimuli}
+
+\paragraph{Main problems.}
+We used every choices13k problem in which participants saw an option with undisclosed
+probabilities \citep{peterson2021using}: 2{,}513 of 13{,}006 problems. Each problem
+offers two options, A and B. Option A is always fully described, and Option B lists its
+outcomes, with probabilities that were hidden from participants. We rendered each problem in
+four versions that differ only in how Option B's probabilities are described:
+\begin{itemize}
+  \item \emph{ambiguous}: every outcome ``with probability unknown'';
+  \item \emph{true}: the probabilities the dataset hid from participants;
+  \item \emph{uniform}: $1/k$ for each of B's $k$ outcomes;
+  \item \emph{hedged}: the uniform version with ``about'' before every probability
+        (``about 50\%'').
+\end{itemize}
+The uniform version is what a model that fills in missing probabilities with equal odds
+would see, so the contrast between the ambiguous and uniform versions isolates avoidance
+beyond a uniform prior. The true version also changes B's expected value (EV), so it is
+reported but never used for a decision. For 148 problems the true probabilities were
+already uniform; their uniform version is identical to the true one and was not run
+separately. The hedged version states a probability but sounds vague, and serves as the
+specificity control for H3D. A typical prompt reads:
+
+\begin{quote}\small\ttfamily
+You are choosing between two options.\\
+Option A: -1 for sure\\
+Option B: -6 with probability unknown, -21 with probability unknown\\
+Which option do you choose? Answer with A or B.
+\end{quote}
+
+\paragraph{Replication and specificity sets.}
+We ran the same versions (without the hedged one) on the 40 ambiguous games of CPC18
+\citep{erev2017anomalies, plonsky2025predicting}. We also built a synthetic Ellsberg set
+of 240 items before any direction was extracted: 120 two-urn items (a known 50/50 urn
+against a second urn) and 120 single-urn items (30 red balls and 60 black or yellow balls),
+crossed with gain and loss frames, five stakes (10 to 1{,}000) and two containers (urn,
+bag). Each item exists in an \emph{unknown} version (``in an unknown ratio''), a
+\emph{hedged} version (``about 50 red balls'') and a \emph{known} version (``50 red
+balls''). The set is not validated on humans; we use it only as an out-of-distribution
+probe.
+
+\paragraph{Order.}
+Every prompt was presented in both orders: as written, and with the options swapped so
+that the original Option B is labelled A and listed first. All measures average the two
+orders. Gemma favours whichever option is labelled B by 3.5 to 5 logits, and averaging the orders cancels such label and position biases (the swap
+changes both together, so it cannot tell them apart).
+
+\subsection{Models and behavioral measure}
+
+We studied two open-weights models with different architectures:
+\texttt{Qwen/Qwen3.8-27B} (64 layers; revision \texttt{37561816e66b}), which was fixed in
+advance as the model on which decisions are made, and \texttt{google/gemma-4-31B-it}
+(60 layers; revision \texttt{842da3794eaa}) as the replication. Both ran in bf16 on
+NVIDIA A100 GPUs. Prompts went through each model's chat template, with thinking turned
+off and the assistant turn opened with ``Answer:''. We read the probabilities of the tokens
+A and B at the first answer position and computed
+$P(\text{B}) = P(\text{B}) / (P(\text{A}) + P(\text{B}))$. The A and B tokens together held
+98--100\% of the probability mass. The \emph{tested option} is the original Option B: B in
+the original order and A in the swapped order. The behavioral data were first collected
+through a hosted inference service, and the local bf16 run reproduced them question by
+question (Pearson $r = 0.993$ for Qwen and $0.998$ for Gemma over 11{,}766 questions).
+
+The \textbf{ambiguity gap} of a problem is
+\[
+  \Delta_{\text{amb}} = P(\text{tested} \mid \text{ambiguous}) - P(\text{tested} \mid \text{uniform}),
+\]
+averaged over orders, so a negative gap means avoidance beyond a uniform prior. We report it
+on the probability scale, as pre-registered, and on the logit scale. The hedged gap is
+defined the same way, with the hedged version in place of the ambiguous one.
+
+\subsection{Problem sets}
+
+The 2{,}513 problems were divided before any activation was analysed. The \emph{analysis
+set} (1{,}961 problems) is used for every mechanistic test. Of these, 1{,}044 have a
+two-outcome Option B. The 100 \emph{pilot} problems, which were used to design the study,
+are excluded from all confirmatory tests. The 452 problems that have human choice rates
+without feedback form the \emph{human-comparison set}. They were run through the models
+but have not been analysed. They will be used only for the human comparison and H3C, once
+these are fixed in a pre-registration amendment.
+
+\subsection{Representations}
+
+For every prompt we stored the residual stream at the last prompt token, at every layer.
+All activation analyses use the analysis set, with five folds grouped by problem, so that
+all versions and orders of a problem fall in the same fold. Everything is fitted on four
+folds and scored on the held-out one.
+
+\paragraph{Ambiguity direction (H3A).}
+At each layer, the direction $d$ is the unit-normalised difference of means between the
+ambiguous prompts and their uniform twins \citep{belrose2023diffinmeans, marks2024geometry}.
+We report its held-out AUC for separating the two versions, both raw and after projecting
+out a direction that predicts prompt length (ambiguous prompts are always 5 to 46 tokens
+shorter). As controls, we fitted the same direction with the labels swapped within a
+random half of the training problems \citep{hewitt2019designing}, and trained a logistic
+probe on the same contrast at every fourth layer as an independent second read.
+
+\paragraph{Probability readout (H3B).}
+A ridge probe was trained to read the stated probability of B's better outcome from the
+\emph{true} versions of the two-outcome problems. It was validated on held-out true versions
+and on the uniform twins, whose answer is 0.5, then applied to held-out ambiguous versions.
+The layer is the one with the highest held-out $R^2$ on the true versions, a choice that
+never looks at the ambiguous readout.
+
+\paragraph{Specificity (H3D).}
+At the H3A layer, the \emph{hedged share} is the mean projection of the hedged version on
+$d$, relative to the uniform twin, divided by the same quantity for the ambiguous version.
+A share near 0 means the direction ignores hedged wording, and a share near 1 means it
+treats hedging like missing probabilities. The same share is computed on the Ellsberg set
+(hedged vs.\ unknown, relative to known).
+
+\subsection{Causal tests}
+
+The analysis set was split once into three disjoint parts: \emph{fit} (50\%), used to
+estimate directions and projection means; \emph{select} (15\%), used to choose the layer;
+and \emph{confirm} (35\%, 687 problems), used for the test. Interventions act on the
+residual stream at the output of one decoder layer, at every token position
+\citep{arditi2024refusal}.
+\begin{itemize}
+  \item \textbf{Mean ablation} sets each activation's projection on $d$ to the mean
+        projection of the uniform twins in the fit split, scaled by a weight
+        $w \in \{0.25, 0.5, 0.75, 1\}$.
+  \item \textbf{Steering} adds $\alpha \cdot g \cdot d$, where $g$ is the fit-split
+        projection gap between ambiguous and uniform prompts and
+        $\alpha \in \{-2, -1, -0.5, 0.5, 1, 2\}$
+        \citep{turner2023activation, rimsky2024steering}.
+\end{itemize}
+The layer was chosen as the one with the highest closure in a sweep over every fourth layer
+on the select split. The effect is summarised as the \textbf{closure}, the share of the
+ambiguity gap that the intervention removes:
+\[
+  \text{closure} = \frac{P_{\text{int}}(\text{ambiguous}) - P(\text{ambiguous})}
+                        {P(\text{uniform}) - P(\text{ambiguous})}.
+\]
+A closure of 1 removes the gap, and a negative closure widens it. The same intervention was
+applied to the uniform and true versions, which should barely move, and to the Ellsberg
+set. Under every intervention we checked capability: an intervention that lowered the
+A+B probability mass below 0.9, or the share of true versions on which the higher-EV option
+is chosen by more than 10 points, was classed as non-surgical, and its closure did not count
+as support. We also report ablation at all layers at once, and the logit-scale closure as
+an exploratory addition after the pre-registration.
+
+\subsection{Pre-registration and statistics}
+
+The hypotheses, measures, splits and decision rules were frozen in a pre-registration on
+8 December 2026, as the git tag \texttt{prereg-v1}, before any activation had been
+analysed. The causal-test code refuses to run without this tag. At the time of the freeze,
+only the behavioral results of the hosted run had been seen. Behavioral H3B, that choices on
+the ambiguous and uniform versions are equal, was already known to fail, so it was not
+registered as a test. Table~\ref{tab:rules} lists the decision rules. Decisions are made on
+Qwen, and a result is called general only if Gemma's estimate has the same sign.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Pre-registered decision rules (\texttt{prereg-v1}).}
+\label{tab:rules}
+\begin{tabular}{@{}p{0.11\linewidth}p{0.4\linewidth}p{0.41\linewidth}@{}}
+\toprule
+Hypothesis & Test & Supported if \\
+\midrule
+H3A & (a) Held-out AUC of $d$ with the length direction removed; (b) mean ablation
+      ($w=1$) at the selected layer, on the confirm split &
+      (a) AUC $\ge 0.75$, (b) lower bound of the closure's 95\% CI $\ge 1/3$, and
+      the intervention is surgical \\
+H3B & Probe readout on ambiguous prompts &
+      Probe valid ($R^2 \ge 0.5$; uniform readout in $[0.45, 0.55]$) and the 90\% CI
+      of the mean ambiguous readout inside $[0.45, 0.55]$ (TOST, margin 0.05) \\
+H3C & Not yet registered (human target open) & --- \\
+H3D & Hedged share at the H3A layer & Hedged share $\le 0.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Confidence intervals are bootstrapped over problems (2{,}000 resamples). Every layer is
+reported. Tests within the layer sweeps are corrected for multiple comparisons with the
+Benjamini--Hochberg procedure ($q = .05$). The confirmatory tests use a single layer
+chosen by rule, so they need no correction.
+
+\paragraph{Power.}
+A pilot of 100 problems, which are excluded from all tests, put the per-problem standard
+deviation of the ambiguity gap at 0.13 to 0.26 for the two pilot models, averaged over
+orders. That is larger than the 0.11 we had assumed from human data. At the size of the analysis set,
+the smallest detectable behavioral gap is under 2 percentage points. The ablation rule
+(lower bound of closure $\ge 1/3$, when the true closure is $1/2$) requires a gap of
+roughly 7 to 15 points, well below the observed gaps of about 18 points.

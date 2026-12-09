@@ -1,0 +1,56 @@
+% Limitations (task 34). Each item says what the limitation is and what it means for the claims.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{One model supports the causal claim.}
+The pre-registered causal test passed in Qwen and failed in Gemma, so we cannot say that LLMs
+in general use a dedicated ambiguity direction. Gemma's answers are close to 0 or 1, which
+may hide an effect on the probability scale, but this is a possible explanation, not a
+result. A third model would show whether Qwen or Gemma is the typical case.
+
+\paragraph{One wording of the problems.}
+Every result uses one prompt template and one phrase for missing probabilities (``with
+probability unknown''). The size of the gap, the selected layer and the direction itself may
+depend on this wording. A paraphrased template is needed before the effect can be called
+robust to wording.
+
+\paragraph{Length could not be matched.}
+Ambiguous prompts are always shorter than their twins, by 5 to 46 tokens, because ``unknown''
+replaces a number. We projected a length direction out of the activations instead of
+matching length, which removes a linear length signal but not every way length could matter.
+
+\paragraph{The hedged control is imperfect.}
+``About 50\%'' is itself a mildly imprecise probability, so it is not a pure control for
+vague wording. On the urn problems the models treated it much like ambiguity, so the
+specificity result (H3D) holds on choices13k but not on urns.
+
+\paragraph{H3B was not tested in practice.}
+The probe that should have read the model's assumed probability was trained on prompts with
+numbers and extrapolates to prompts without them. Its readout on ambiguous prompts varies
+with the layer and leaves the range of a probability. The pre-registered verdict is ``not
+supported'', but whether the models represent missing probabilities as 0.5 remains open.
+
+\paragraph{The direction is one linear feature at one layer.}
+Ablating at the selected layer closed 61\% of Qwen's gap, not all of it, and the effect
+barely transferred to the urn problems. Some of the avoidance may be carried non-linearly or
+spread across layers, as the stronger effect of ablating every layer suggests.
+
+\paragraph{Behavior is read from a single answer token.}
+We measured the choice from the probabilities of A and B at the first answer position, with
+reasoning turned off. Models that reason before answering may behave differently. Gemma also
+showed a strong bias toward the label B, which we cancelled by averaging the two orders but
+did not explain.
+
+\paragraph{The human comparison is not yet made.}
+The human benchmarks disagree: choices13k participants show no avoidance beyond a uniform
+prior, CPC18 participants show about $-7$ points, and classic urn studies report 27\% to
+66\% ambiguity-averse responses \citep{chew2013recognize, voorhoeve2016ambiguity}. Which of
+these the models should be compared with, and how H3C should be tested, are open and will be
+fixed in a pre-registration amendment before the 452 human-comparison problems are analysed.
+\pending{Update this paragraph once the human target and H3C are decided.}
+
+\paragraph{Datasets and items.}
+choices13k's online participants are noisier than lab participants
+\citep{thomas2024modelling}, CPC18 has only 40 ambiguous games, and the synthetic Ellsberg
+items have not been validated on humans. The urn results are therefore exploratory.

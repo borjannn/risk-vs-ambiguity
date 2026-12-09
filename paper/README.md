@@ -2,16 +2,26 @@
 
 | File | What it is |
 |---|---|
-| `main.tex` | Entry point. Title, authors, natbib setup, and `\input{sections/related_work}`. |
+| `main.tex` | Entry point. Title, authors, packages, the `\pending{}` macro, and one `\input` per section. |
+| `sections/introduction.tex` | Introduction, with the findings list. |
 | `sections/related_work.tex` | The Related Work section: about 1,150 words, 2 pages, no subsections. |
+| `sections/methods.tex` | Methods: stimuli, models, problem sets, representations, causal tests, pre-registration, power. |
+| `sections/results_behavior.tex` | Results, part 1: behavior and the Ellsberg set. |
+| `sections/results_mechanism.tex` | Results, part 2: pre-registered scorecard, direction, causal tests, H3D, H3B. |
+| `sections/discussion.tex` | Discussion (partial: the human comparison is pending). |
+| `sections/limitations.tex` | Limitations. |
 | `references.bib` | 83 entries. The section cites 43 of them; the rest are kept for later sections (Methods, Limitations). Only cited entries appear in the PDF. |
-| `overleaf_upload.zip` | The three files above, ready for Overleaf. |
+| `overleaf_upload.zip` | `main.tex`, `references.bib` and every section, ready for Overleaf. |
 | `plan_extract.md` | The parts of the general plan CSV that apply to our topic (notes, not part of the paper). |
 
 ## Putting it on Overleaf
 
 - **New project:** Overleaf → *New Project* → *Upload Project* → choose `overleaf_upload.zip`. The compiler is pdfLaTeX (the default), and `main.tex` is the main document.
 - **Existing project:** upload `sections/related_work.tex` and `references.bib` (or append the entries to your own `.bib`), then add `\input{sections/related_work}` where the section goes. The section uses natbib commands (`\citet`, `\citep`), so the preamble needs natbib. If your template uses biblatex instead, replace `\citet` with `\textcite` and `\citep` with `\parencite`.
+
+## Pending text
+
+Text marked `\pending{...}` prints in red. It waits on the human target and H3C (the pre-registration amendment) or on Gemma's logit-scale rerun. Search for `\pending` before submitting.
 
 ## Citation style
 

@@ -1,0 +1,141 @@
+% Results, part 2: representations and causal tests. Numbers from
+% results/local/prereg_outcomes.json, results/local/<model>/causal.json and
+% results/task14_local_runs_and_causal_tests.md. Confirmatory results are labelled as such;
+% everything added after the freeze (prereg-v1) is labelled exploratory.
+
+\subsection{Pre-registered outcomes}
+\label{sec:results-prereg}
+
+Table~\ref{tab:scorecard} summarises the pre-registered tests. In Qwen, the model on which
+decisions are made, H3A and H3D are supported and H3B is not. Gemma supports H3D but not
+H3A, so the causal claim does not generalise across the two models. H3C has not been
+tested yet.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Pre-registered outcomes. Decisions are made on Qwen; a result is general only if
+Gemma agrees in sign.}
+\label{tab:scorecard}
+\begin{tabular}{@{}p{0.27\linewidth}p{0.2\linewidth}p{0.2\linewidth}p{0.22\linewidth}@{}}
+\toprule
+Test & Qwen3.8-27B & Gemma-4-31B & Verdict \\
+\midrule
+H3A (a): held-out AUC, length removed ($\ge 0.75$) & 1.00 & 1.00 & Passes, but
+  uninformative (Section~\ref{sec:results-direction}) \\
+H3A (b): closure, 95\% CI ($\ge 1/3$) & 0.61 [0.58, 0.64], layer 35 & 0.15 [0.10, 0.20],
+  layer 39 & Qwen passes; Gemma fails \\
+H3A: surgical & Yes & Yes & --- \\
+\textbf{H3A overall} & \textbf{Supported} & Not supported & Supported in Qwen; not general \\
+H3B: readout in $[0.45, 0.55]$ & 0.74 [0.74, 0.75] & 0.14 [0.13, 0.15] & Not supported;
+  the probe cannot measure it (Section~\ref{sec:results-h3b}) \\
+\textbf{H3D}: hedged share ($\le 0.5$) & \textbf{0.10} & \textbf{0.18} & Supported in both \\
+H3C & --- & --- & Not yet registered \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An ambiguity direction that is used in Qwen}
+\label{sec:results-direction}
+
+\paragraph{Separation alone is uninformative.}
+At every layer, the difference-of-means direction separated held-out ambiguous prompts from
+their uniform twins almost perfectly (AUC 1.00 in both models, also after projecting out
+prompt length). This is expected for trivial reasons, because ``unknown'' and ``50\%'' are
+different words. The logistic probe's shuffled-label control stayed at about 0.53, as
+intended. The diff-of-means control was less clean (0.68 for Qwen and 0.71 for Gemma at the
+selected layers), because a small residue of a very large difference survives swapping
+labels in half the problems. H3A therefore rests on the causal test.
+
+\paragraph{Erasing the direction removes most of Qwen's avoidance.}
+In the layer sweep on the select split, Qwen showed a clear region around layers 35 to 43
+(closures 0.49 to 0.62), with small or negative values elsewhere. At the selected layer
+(35), mean ablation on the 687 held-out problems closed the gap in proportion to its
+strength: 15\%, 31\%, 46\% and 61\% at weights 0.25, 0.5, 0.75 and 1
+(Table~\ref{tab:causal}). The lower bound of the full-strength closure, 0.58, clears the
+pre-registered threshold of $1/3$. The intervention was surgical: the uniform twins moved by
+only 0.4 points, the A+B mass stayed at 0.99, and the share of true versions on which the
+higher-EV option was chosen rose slightly, from 67.5\% to 68.9\%. Ablating the direction at
+every layer closed the whole gap (closure 1.08 [1.02, 1.14]).
+
+\paragraph{Steering moves the avoidance in both directions.}
+Adding the direction to Qwen's residual stream widened the gap, and subtracting it narrowed
+it, in a graded way (Table~\ref{tab:causal}). Unlike ablation, steering also shifted the
+uniform twins, by up to 6 points at $\alpha = -2$ and 20 points at $\alpha = +2$, so it
+changes choices more broadly than ablation does. At $\alpha = +2$, the A+B mass fell to 0.81
+and the higher-EV share to 57\%, so that strength is not surgical.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Causal tests on the confirm split (687 problems): share of the ambiguity gap
+closed, with bootstrap 95\% CIs. Negative values widen the gap.}
+\label{tab:causal}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Intervention & Qwen3.8-27B (layer 35) & Gemma-4-31B (layer 39) \\
+\midrule
+Mean ablation, $w = 0.25$ & 0.15 [0.14, 0.16] & 0.04 [0.03, 0.05] \\
+Mean ablation, $w = 0.5$ & 0.31 [0.29, 0.32] & 0.07 [0.05, 0.10] \\
+Mean ablation, $w = 0.75$ & 0.46 [0.44, 0.49] & 0.11 [0.08, 0.15] \\
+\textbf{Mean ablation, $w = 1$ (pre-registered)} & \textbf{0.61 [0.58, 0.64]} & \textbf{0.15 [0.10, 0.20]} \\
+Mean ablation, all layers & 1.08 [1.02, 1.14] & $-1.13$ [$-1.36$, $-0.95$] \\
+Steering, $\alpha = -2$ & 0.87 [0.83, 0.92] & 0.21 [0.15, 0.27] \\
+Steering, $\alpha = -1$ & 0.55 [0.52, 0.59] & 0.10 [0.07, 0.14] \\
+Steering, $\alpha = -0.5$ & 0.31 [0.29, 0.32] & 0.05 [0.03, 0.07] \\
+Steering, $\alpha = +0.5$ & $-0.30$ [$-0.32$, $-0.28$] & $-0.03$ [$-0.05$, $-0.02$] \\
+Steering, $\alpha = +1$ & $-0.58$ [$-0.62$, $-0.53$] & $-0.06$ [$-0.08$, $-0.03$] \\
+Steering, $\alpha = +2$ & $-0.87$ [$-0.95$, $-0.80$]$^{\dagger}$ & $-0.08$ [$-0.13$, $-0.04$] \\
+\bottomrule
+\multicolumn{3}{@{}l}{\footnotesize $^{\dagger}$Not surgical: A+B mass 0.81, higher-EV share 57\%.}
+\end{tabular}
+\end{table}
+
+\paragraph{The effect barely transfers to the urns.}
+On the Ellsberg set, which the direction was not fitted on, the layer-35 ablation lowered
+Qwen's share of known-option choices on unknown items only from 0.77 to 0.73. Ablating every
+layer brought it to 0.58.
+
+\paragraph{Gemma does not replicate.}
+In Gemma, no layer gave a consistent effect: closures on the select split ranged from
+$-0.19$ to $+0.23$ without a clear region. At the selected layer (39), full-strength ablation
+closed 15\% [10\%, 20\%] of the gap, below the threshold. Ablating every layer widened the
+gap ($-1.13$), and steering moved choices in the expected direction but weakly. Gemma's
+answers are close to 0 or 1 (a logit gap of $-4.6$, against Qwen's $-0.9$), so a sizeable
+change in log-odds can barely move the probability.
+\pending{Gemma's logit-scale closure (exploratory, cluster job 4255): add the result here,
+labelled as an analysis added after the freeze.}
+
+\subsection{The direction tracks behavior and ignores hedging}
+\label{sec:results-h3d}
+
+\paragraph{Specificity (H3D).}
+At the H3A layer, hedged prompts moved along the direction by only 10\% (Qwen) and 18\%
+(Gemma) of the movement of ambiguous prompts, well under the pre-registered 0.5. On
+choices13k, the direction responds to missing probabilities, not to vague wording. On the
+Ellsberg set, a secondary check with no decision attached, the hedged share was 0.78 (Qwen)
+and 1.03 (Gemma). On urns, the direction responds to ``about 50 red balls'' about as much as
+to ``an unknown ratio''. This matches the behavior: the models avoid hedged urns but not
+hedged gambles (Section~\ref{sec:results-ellsberg}). One reading is that the direction
+follows what the model treats as ambiguous rather than a particular word. That reading came
+after seeing the data and needs its own test.
+
+\paragraph{The direction tracks behavior problem by problem (exploratory).}
+From about the middle of the network on, problems with a larger projection gap along the
+direction also showed more behavioral avoidance (Spearman $\rho \approx -0.5$ from residual
+state 36 in both models, between the projection gap and the behavioral logit gap). In
+earlier layers the relation was weak or absent.
+
+\subsection{The probability readout cannot test H3B}
+\label{sec:results-h3b}
+
+The stated-probability probe was valid where it could be checked. It explained about 77\% of
+the variance on held-out true versions (best $R^2 = 0.77$ in both models) and read the
+uniform twins, whose answer is 0.5, as 0.42 to 0.48 at every layer. On ambiguous prompts,
+however, the readout depended strongly on the layer: across layers it ranged from 0.26 to
+1.15 in Qwen and from $-0.03$ to 1.61 in Gemma, values no probability can take. At the pre-registered layers (the highest $R^2$, chosen among layers
+whose $R^2$ differ by about 0.03), it was 0.74 in Qwen and 0.14 in Gemma, so H3B is formally
+not supported. The probe was trained on prompts that contain numbers and is extrapolating to
+prompts that contain none, so its readout is not a measurement of an assumed probability. We
+therefore report H3B as not testable with this method, rather than as evidence that the
+models assume probabilities of 0.74 or 0.14.

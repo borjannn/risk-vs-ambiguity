@@ -1,0 +1,60 @@
+% Introduction (task 6). The findings paragraph reflects the pre-registered outcomes as of
+% 9 December 2026. Revisit it after the supervisor meeting (human target, H3C).
+
+\section{Introduction}
+\label{sec:introduction}
+
+When people choose between gambles, it matters whether they know the odds. Most prefer a
+bet on an urn with a known 50/50 mix of red and black balls over the same bet on an urn
+with an unknown mix, whichever colour they bet on \citep{ellsberg1961risk}. This
+\emph{ambiguity aversion} separates two kinds of uncertainty that standard expected utility
+treats alike: \emph{risk}, where the probabilities are known, and \emph{ambiguity}, where
+they are not \citep{knight1921risk, savage1954foundations}.
+
+Large language models (LLMs) are increasingly used to predict and explain human decisions
+under uncertainty \citep{binz2023using, binz2025foundation, zhu2026using}. Almost all of
+this work tests risky choice only. The best-known dataset of human gambles, choices13k,
+contains 2{,}513 problems in which one gamble's probabilities are hidden, but these problems
+are removed in its standard preprocessing \citep{peterson2021using}. As a result, we do not
+know how LLMs handle ambiguity, or whether they handle it differently from risk at all.
+
+There are two simple accounts of what a model could do when a probability is missing. It
+could fill the gap with equal odds and then treat the gamble as ordinary risk, as a uniform
+prior would (H3B). Or it could represent ``the probability is unknown'' as a category of
+its own, with machinery that the model uses when it chooses (H3A). The two accounts make
+different predictions about both behavior and internal representations, and the
+representations can be tested causally, by removing a candidate direction and observing
+whether the behavior changes \citep{arditi2024refusal, zhu2026steering}.
+
+We tested both accounts in two open-weights LLMs, Qwen3.8-27B and Gemma-4-31B. We used
+every ambiguous choices13k problem, each rewritten in versions that differ only in how one
+option's probabilities are described: unknown, stated as equal, stated vaguely (``about
+50\%''), or stated as their true values. We also used the ambiguous games of CPC18 and a
+synthetic set of Ellsberg urn problems. The hypotheses, measures and decision rules were
+pre-registered before any internal representation was analysed.
+
+Our main findings are:
+\begin{enumerate}
+  \item \textbf{Both models avoid unknown probabilities beyond a uniform prior.} They choose
+        an option about 18 percentage points less often when its probabilities are unknown
+        than when they are stated as equal. The two models agree to within half a point,
+        the gap replicates on CPC18, and both show the Ellsberg pattern on urn problems.
+        Vague but stated probabilities barely change their choices.
+  \item \textbf{In Qwen, the avoidance runs through a specific, causally used direction.}
+        Removing one direction at a single layer closes 61\% of the gap without changing
+        choices between risky options, removing it at every layer closes the whole gap,
+        and steering along it increases or decreases the avoidance. The direction responds
+        to missing probabilities, not to vague wording.
+  \item \textbf{The causal result does not replicate in Gemma}, so we cannot claim that LLMs
+        in general use such a direction.
+  \item \textbf{A probe trained on stated probabilities cannot measure what probability a
+        model assumes when none is given.} The uniform-prior account therefore remains
+        untested at the level of representations.
+\end{enumerate}
+\pending{Add the human-comparison finding (H3C and the human target) once the
+pre-registration amendment is made, and revisit the title and this list accordingly.}
+
+Section~\ref{sec:related-work} reviews related work, Section~\ref{sec:methods} describes
+the stimuli, models and pre-registered tests, Section~\ref{sec:results} reports the
+results, and Sections~\ref{sec:discussion} and~\ref{sec:limitations} discuss what they
+mean and where they stop.

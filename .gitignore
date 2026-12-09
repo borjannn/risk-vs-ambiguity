@@ -22,3 +22,5 @@ data/
 # Local model runs (activation caches live on the cluster) and SLURM logs
 outputs/
 logs/
+*.bbl
+*.blg
