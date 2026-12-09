@@ -292,7 +292,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
     <ul>
       <li>The best layer on the selection set (39) closes only <strong>15%</strong> of the gap on the test set, and the layer-by-layer results jump around.</li>
       <li>Erasing at every layer makes the avoidance stronger, the opposite of the expected effect.</li>
-      <li>Gemma's answers are usually close to 0% or 100%. On that scale even a large internal change can barely move the probability, so we are rerunning the test on the log-odds scale (an exploratory follow-up).</li>
+      <li><strong>It is not a measurement artefact.</strong> Gemma's answers are usually close to 0% or 100%, where even a large internal change barely moves the probability. So we reran the test on the log-odds scale, which doesn't flatten out (exploratory, after the freeze). The result was the same: 14% (95% CI 11 to 18%) against 15% on the probability scale. Steering at −2 closes 23%, and erasing at every layer still widens the gap (−87%). Gemma genuinely doesn't rely on one direction at one layer the way Qwen does.</li>
     </ul>
   </div>
 </section>
@@ -352,7 +352,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
   <ol>
     <li><strong>The separation part of H3A is automatic.</strong> "Unknown" and "50%" are different words, so any layer can tell them apart (AUC 1.0), even after removing prompt length. H3A rests on the erasure test, which is not automatic.</li>
     <li><strong>The H3B verdict reflects a limit of the probe,</strong> not a finding about the model (section 6).</li>
-    <li><strong>Gemma's failure may partly be a scale issue.</strong> A log-odds rerun is queued (cluster job 4255) and will be reported as exploratory.</li>
+    <li><strong>Gemma's failure is not a scale issue.</strong> The exploratory log-odds rerun gives the same closure (14% against 15%).</li>
   </ol>
 </section>
 
@@ -440,7 +440,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
 <section id="next">
   <h2>10. Next steps</h2>
   <ul>
-    <li><strong>Running now:</strong> the Gemma log-odds rerun (cluster job 4255, about 50 minutes once a GPU is free). Exploratory.</li>
+    <li><strong>Done:</strong> the Gemma log-odds rerun (exploratory). It confirms that the weak effect is real, not an artefact of the probability scale.</li>
     <li><strong>After the supervisor meeting:</strong> write the amendment for the human target and H3C, then analyse the 452 held-back problems.</li>
     <li><strong>Not started:</strong> the second extraction method (behaviour-to-neural alignment, Zhu, Yan &amp; Griffiths), the Centaur comparison, and a second prompt wording.</li>
   </ul>

@@ -90,12 +90,18 @@ Decisions are made on Qwen, and Gemma has to agree in sign.
    - The probe was trained on prompts with numbers and is extrapolating to prompts without them.
    - The pre-registered layer rule (best R²) chooses among layers whose R² differ by 0.03, so the verdict depends on a near-arbitrary choice.
    - The frozen verdict is "not supported". The honest reading is that **this probe cannot answer H3B**, not that the model holds a belief of 0.74 (Qwen) or 0.14 (Gemma). Report it that way.
-3. **Gemma on the probability scale.** Gemma's answers are saturated (its logit gap is −4.6 against Qwen's −0.9), so a sizeable logit shift can hardly move P. A logit-scale closure for Gemma would be an exploratory follow-up. It needs a small change to `causal.py` to save logits, and a rerun (about 50 minutes of GPU time).
+3. **Gemma on the probability scale: ruled out (exploratory rerun, job 4255).**
+   - Gemma's answers are saturated (its logit gap is −4.6 against Qwen's −0.9), so a sizeable logit shift could hardly move P.
+   - We therefore reran job 2 after the freeze, with closure measured on the log-odds scale (`results/local/gemma/causal_logit.json`). Same split, layer 39 again chosen by the frozen probability rule.
+   - On log-odds, mean-ablation at w = 0.25 / 0.5 / 0.75 / 1 closes 3 / 6 / 10 / **14% [11, 18]**, against 15% on P.
+   - Zero-ablation closes 18%. Steering at −2 / +2 gives +23% / −7%. Ablating every layer gives −87% (against −113% on P).
+   - On the selection set, the best logit-scale layer is still 39 (18%); no other layer exceeds 9%.
+   - **Saturation does not explain the failure.** Gemma does not route its ambiguity aversion through a single diff-of-means direction at one layer.
 4. **The "about" control behaves differently in the two stimulus sets.** On choices13k the hedged twin is behaviorally like a stated probability, and the direction ignores it (H3D passes). On urns, hedging is avoided like ambiguity, and the direction responds to it. The direction seems to follow what the model *treats* as ambiguous, not the word "unknown" itself. That's an attractive reading, but it's post hoc and needs its own test.
 
 ## What this means for the hypotheses (Qwen)
 
 - **A causally used, specific ambiguity direction exists in Qwen.** Removing it at layer 35 closes most of the gap without changing risky choices, steering moves aversion in both directions, and hedged wording doesn't trigger it on choices13k.
-- **Gemma doesn't replicate on the pre-registered scale.** The claim can't be called general across models.
+- **Gemma doesn't replicate,** on the pre-registered probability scale or on the exploratory log-odds scale. The claim can't be called general across models.
 - **H3B is untested in practice,** because the probe can't read a belief out of prompts without numbers.
 - **Behaviorally,** "uniform prior plus extra avoidance" still describes both models: their ambiguous choices rank like the uniform twin (ρ 0.77 / 0.88), and they sit 18 pt below it.
