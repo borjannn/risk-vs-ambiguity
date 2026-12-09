@@ -102,9 +102,14 @@ $-0.19$ to $+0.23$ without a clear region. At the selected layer (39), full-stre
 closed 15\% [10\%, 20\%] of the gap, below the threshold. Ablating every layer widened the
 gap ($-1.13$), and steering moved choices in the expected direction but weakly. Gemma's
 answers are close to 0 or 1 (a logit gap of $-4.6$, against Qwen's $-0.9$), so a sizeable
-change in log-odds can barely move the probability.
-\pending{Gemma's logit-scale closure (exploratory, cluster job 4255): add the result here,
-labelled as an analysis added after the freeze.}
+change in log-odds can barely move the probability. To check whether this hid an effect, we
+measured closure on the log-odds scale as well, an exploratory analysis added after the
+freeze. It uses the same split, the same layer (39, still chosen by the probability rule) and
+the same interventions. The result was unchanged: full-strength ablation closed 14\%
+[11\%, 18\%] of the log-odds gap, against 15\% on the probability scale. Steering at $-2$
+closed 23\%, and ablating every layer still widened the gap ($-0.87$). On the select split,
+layer 39 was also the best layer on the log-odds scale (18\%), and no other layer exceeded
+9\%. Gemma's weak effect is therefore not an artefact of saturated probabilities.
 
 \subsection{The direction tracks behavior and ignores hedging}
 \label{sec:results-h3d}

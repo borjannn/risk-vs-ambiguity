@@ -23,12 +23,12 @@ probability is represented as its own category and used in the choice.
 
 \paragraph{Why Gemma differs is open.}
 The same procedure found no comparable direction in Gemma, whose behavior is nearly
-identical on the probability scale. Three explanations remain. Gemma's saturated answers may
-hide a real effect on the probability scale. Gemma may carry the avoidance non-linearly or
-across many layers, as the reversed effect of ablating every layer hints. Or the two models
-may reach the same behavior by different routes. Separating these needs the logit-scale
-analysis and a third model.
-\pending{Gemma logit-scale closure (exploratory).}
+identical on the probability scale. Saturation is not the reason: Gemma's answers are close
+to 0 or 1, but on the log-odds scale the closure was the same (14\% against 15\%). Two
+explanations remain. Gemma may carry the avoidance non-linearly or spread across many layers,
+as the reversed effect of ablating every layer hints. Or the two models may reach the same
+behavior by different routes. A third model, and methods that do not assume a single linear
+direction, would help separate them.
 
 \paragraph{Specific to what the model treats as ambiguous.}
 On choices13k, ``about 50\%'' was treated like a stated probability, both in behavior and by
