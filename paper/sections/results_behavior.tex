@@ -4,17 +4,18 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{Both models avoid unknown probabilities}
+\subsection{Behavior}
 \label{sec:results-behavior}
 
-Both models chose the tested option much less often when its probabilities were unknown
-than when they were stated as equal (Table~\ref{tab:behavior}). The ambiguity gap was
-$-18.5$ percentage points for Qwen and $-18.2$ points for Gemma, with narrow confidence
-intervals over 1{,}961 problems. The two models differ in nearly everything else: Gemma's
-choices are close to 0 or 1, giving a logit gap five times Qwen's, and Gemma has a strong
-bias toward the label B, which Qwen lacks. Even so, the gap on the probability scale is the
-same to within half a point. It held in both answer orders, in problems whose Option B has
-two outcomes ($-23$ to $-26$ points) and in those with more ($-9$ to $-13$ points).
+Table~\ref{tab:behavior} summarises choices on the analysis set. Both models chose the
+tested option markedly less often when its probabilities were unknown than when they were
+stated as equal, with an ambiguity gap of $-18.5$ percentage points for Qwen and $-18.2$ for
+Gemma. That the two numbers are so close is somewhat surprising, given how differently the
+models behave otherwise. Gemma's choice probabilities sit near 0 or 1, which makes its gap
+on the logit scale about five times Qwen's, and Gemma has a pronounced preference for the
+label B that Qwen does not share. The gap appeared in both presentation orders. It was
+larger when Option B had two outcomes ($-23$ to $-26$ points) than when it had more ($-9$ to
+$-13$ points).
 
 \begin{table}[t]
 \centering
@@ -36,56 +37,54 @@ Bias toward the label B (logits) & $-0.2$ to $-0.3$ & $+3.5$ to $+5.1$ \\
 \end{tabular}
 \end{table}
 
-\paragraph{The avoidance is about missing probabilities, not vague wording.}
-Writing ``about 50\%'' instead of ``50\%'' moved choices by only $-1.9$ points (Qwen) and
-$+1.0$ points (Gemma), a tenth of the ambiguity gap or less. On these problems, a stated but
-imprecise probability is treated almost like a precise one.
+Vague wording mattered little. Stating the probabilities as ``about 50\%'' rather than
+``50\%'' shifted choices by $-1.9$ points in Qwen and $+1.0$ points in Gemma, at most a tenth
+of the ambiguity gap. In these gambles, then, an imprecise probability is treated almost
+like a precise one, and the avoidance is tied to the probability being absent.
 
-\paragraph{The gap replicates on CPC18.}
-On the 40 ambiguous CPC18 games, the gap was $-21.6$ points (Qwen) and $-19.5$ points
-(Gemma). For comparison, CPC18's human participants show about $-7$ points of avoidance
-beyond a uniform prior. Which human benchmark the models should be held to is not settled,
-and we return to it in the Discussion.
+The effect replicated on CPC18, where the gap over the 40 ambiguous games was $-21.6$ points
+for Qwen and $-19.5$ for Gemma. CPC18's human participants, by comparison, avoid these
+options by about 7 points beyond a uniform prior. We defer the question of which human
+benchmark is appropriate to the Discussion.
 % The human comparison on the 452 human-comparison problems is pending a pre-registration
 % amendment. Do not add numbers from those problems here.
 
-\paragraph{The models still respond to the stated odds.}
-The avoidance is not a failure to read the gambles. Averaged over orders, both models chose
-the option with the higher EV on most true versions (66\% and 78\%) and on most uniform
-versions (79\% and 92\%).
+The avoidance does not reflect a general failure to process the gambles. With probabilities
+stated, both models picked the option with the higher EV most of the time: 66\% (Qwen) and
+78\% (Gemma) of true versions, and 79\% and 92\% of uniform versions.
 
-\paragraph{The choices look like a uniform prior plus extra avoidance.}
-In the hosted run, the ordering of problems by the model's preference on the ambiguous
-version closely followed its ordering on the uniform twin (Spearman $\rho = 0.77$ for Qwen
-and $0.88$ for Gemma), and much less its ordering on the true version ($0.21$ and $0.47$).
-Part of this is expected, because the true probabilities are not in the ambiguous prompt.
-Together with the gap, it suggests that the models judge an ambiguous option roughly as if
-its outcomes were equally likely, and then avoid it anyway.
+How a model ranks problems on the ambiguous version is informative too. In the hosted run,
+its preferences on ambiguous versions were strongly correlated with its preferences on the
+uniform twins (Spearman $\rho = 0.77$ for Qwen, $0.88$ for Gemma) and much less with those on
+the true versions ($0.21$ and $0.47$). The second correlation is bound to be weaker, as the
+true probabilities never appear in the ambiguous prompt. Still, taken together with the
+gap, the pattern is what one would expect if the models valued an ambiguous option roughly
+as though its outcomes were equally likely and then discounted it.
 
-\paragraph{The total gap against the true probabilities is not a measure of aversion.}
-Against the true version, the gap was strongly negative for two-outcome problems but near
-zero or even positive for problems with more outcomes (hosted run: Gemma $+15.9$ points,
-Qwen $+1.0$ points). With many outcomes, the true probabilities make Option B much worse
-than equal probabilities would, so the true version is chosen rarely and the comparison
-mixes ambiguity with a change in EV. This confirms the pre-registered choice of the uniform
-twin as the reference.
+Comparing ambiguous with true versions would have given a misleading picture. That gap was
+strongly negative for two-outcome problems but close to zero, or even positive, when Option
+B had more outcomes (hosted run: $+15.9$ points for Gemma, $+1.0$ for Qwen). In those
+problems the true probabilities make B considerably worse than equal probabilities do, so
+the true version is rarely chosen, and the comparison conflates ambiguity with a change in
+EV. This is why the pre-registration uses the uniform twin as the reference.
 
-\subsection{Both models show the Ellsberg pattern}
+\subsection{Ellsberg problems}
 \label{sec:results-ellsberg}
 
-On the synthetic Ellsberg set, both models preferred the known option on most items
-(Table~\ref{tab:ellsberg}). On the two-urn gain items, which bet on each colour in turn,
-they chose the known urn on 90\% (Qwen) and 92\% (Gemma) of the items. No single belief
-about the unknown urn justifies preferring the known urn for both colours, so this is the
-Ellsberg pattern \citep{ellsberg1961risk}. The known-composition control sat near 0.5, as
-expected.
+Both models preferred the known option on most of the synthetic urn items
+(Table~\ref{tab:ellsberg}). For the two-urn gain items, where the bet is placed on each
+colour in turn, the known urn was chosen on 90\% (Qwen) and 92\% (Gemma) of items. Since no
+single belief about the unknown urn makes the known urn better for both colours, this is the
+Ellsberg pattern \citep{ellsberg1961risk}. In the control condition, where both
+compositions were known, choices stayed close to 0.5.
 
-The models diverge in the loss frame. Gemma's aversion largely disappears there (0.55 on
-two-urn and 0.51 on single-urn items), the reflection that most human studies report. Qwen's
-does not (0.80 and 0.65), which resembles the single-urn result of
-\citet{voorhoeve2016ambiguity}. Unlike on choices13k, hedged urns (``about 50 red balls'')
-were also avoided, and Gemma avoided them even more than urns with an unknown ratio. These
-urn results are exploratory, and the items have not been validated on humans.
+The loss frame separated the models. Gemma's preference for the known option mostly
+vanished for losses (0.55 on two-urn and 0.51 on single-urn items), consistent with the
+reflection effect reported in most human studies. Qwen's did not (0.80 and 0.65), a result
+closer to the single-urn findings of \citet{voorhoeve2016ambiguity}. In contrast to
+choices13k, the models also avoided hedged urns (``about 50 red balls''); Gemma avoided them
+even more than urns with an unknown ratio. We treat all urn results as exploratory, since
+the items have not been validated on people.
 
 \begin{table}[t]
 \centering

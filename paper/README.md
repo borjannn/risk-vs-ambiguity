@@ -21,7 +21,7 @@
 
 ## Pending text
 
-Text marked `\pending{...}` prints in red. It waits on the human target and H3C (the pre-registration amendment) or on Gemma's logit-scale rerun. Search for `\pending` before submitting.
+Text marked `\pending{...}` prints in red. It waits on the human target and H3C (the pre-registration amendment). Search for `\pending` before submitting.
 
 ## Citation style
 

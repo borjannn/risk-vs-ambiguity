@@ -4,38 +4,38 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{The behavior is not a uniform prior alone.}
-If the models only filled missing probabilities with equal odds, an ambiguous option and its
-uniform twin would be chosen equally often. Both models instead chose the ambiguous option
-about 18 points less often, consistently across answer orders, problem types and a second
-dataset. Their preferences across problems still followed the uniform twin closely, so the
-best behavioral description is a uniform prior plus a separate avoidance of the unknown.
-This resembles BEAST's treatment of ambiguity, a uniform-probability estimate shifted toward
-the worst outcome \citep{erev2017anomalies}, but with a much larger shift.
+A model that simply filled missing probabilities with equal odds would choose an ambiguous
+option as often as its uniform twin. Neither model did. Both chose the ambiguous option about
+18 points less often, in both presentation orders, across problem types, and again on CPC18.
+At the same time, their preferences across problems closely followed the uniform twins. The
+behavior is best described as a uniform prior combined with an additional penalty for not
+knowing the probabilities. BEAST treats ambiguity in much the same way, starting from a
+uniform estimate and shifting it toward the worst outcome \citep{erev2017anomalies},
+although the shift the models apply is considerably larger.
 
-\paragraph{In one model, that avoidance has a mechanism.}
-In Qwen, a single direction in the residual stream carries most of the extra avoidance.
-Removing it closed 61\% of the gap at one layer and all of it across layers, without
-changing how the model chooses between risky options, and steering along it moved the
-avoidance up and down. The direction ignored vague wording on the gambling problems, so it
-is not a general ``uncertain language'' feature. This is the pattern H3A predicts: missing
-probability is represented as its own category and used in the choice.
+For Qwen, we can say something about how this penalty is implemented. A single direction in
+the residual stream accounts for most of it: ablating the direction at one layer removed
+61\% of the gap, ablating it everywhere removed all of it, and choices between risky options
+were unaffected. Steering along the same direction increased or reduced the avoidance. On
+the gambling problems the direction was nearly insensitive to vague wording, which argues
+against a generic feature for uncertain language. This is the pattern H3A predicts, with the
+absence of a probability represented as such and used in the decision.
 
-\paragraph{Why Gemma differs is open.}
-The same procedure found no comparable direction in Gemma, whose behavior is nearly
-identical on the probability scale. Saturation is not the reason: Gemma's answers are close
-to 0 or 1, but on the log-odds scale the closure was the same (14\% against 15\%). Two
-explanations remain. Gemma may carry the avoidance non-linearly or spread across many layers,
-as the reversed effect of ablating every layer hints. Or the two models may reach the same
-behavior by different routes. A third model, and methods that do not assume a single linear
-direction, would help separate them.
+Why Gemma differs is not clear. Its behavior on the probability scale is almost identical to
+Qwen's, yet the same procedure found no direction with a comparable effect. Saturated choice
+probabilities were the obvious suspect, but the log-odds analysis gave the same closure
+(14\% versus 15\%). That leaves at least two possibilities. Gemma may represent ambiguity
+non-linearly or distribute it over many layers, which the reversed effect of all-layer
+ablation would be consistent with. Or the two models may simply arrive at the same behavior
+by different means. Distinguishing these would require a third model and methods that do
+not assume a single linear direction.
 
-\paragraph{Specific to what the model treats as ambiguous.}
-On choices13k, ``about 50\%'' was treated like a stated probability, both in behavior and by
-the direction. On urn problems, ``about 50 red balls'' was avoided like an unknown ratio, and
-the direction responded to it as well. The direction may therefore follow what the model
-treats as ambiguous, whatever the wording, rather than the word ``unknown''. This reading
-came after seeing the data and should be tested directly.
+The hedging results suggest a further possibility. On choices13k, ``about 50\%'' was
+handled like a stated probability, both behaviorally and by the direction, whereas on the
+urn problems ``about 50 red balls'' was avoided much like an unknown ratio and moved the
+direction as well. The direction may thus follow what the model treats as ambiguous in a
+given context, independent of the specific wording. Since this idea came from inspecting
+the data, it should be tested on new items.
 
 \paragraph{Comparison with humans.}
 \pending{Write once the human target and H3C are fixed in the amendment and the 452
@@ -44,8 +44,9 @@ gaps against choices13k participants (about none) and CPC18 participants (about 
 points); the loss-frame split (Gemma loses its aversion for losses, as many people do, while
 Qwen keeps it); and what this means for using LLMs as stand-ins for human decision makers.}
 
-\paragraph{What H3B needs.}
-Our probe could not say what probability a model assumes when none is given, because it was
-trained only on prompts with numbers. A better test would elicit the assumed probability
-behaviorally, for example by asking the model to price or match the ambiguous gamble, or
-would train the readout on prompts in which the probability is implied but not written.
+\paragraph{Testing H3B.}
+Our probe could not recover the probability a model assumes when none is given, because it
+had only ever seen prompts with numbers. Two alternatives seem more promising: eliciting the
+assumed probability behaviorally, for instance by having the model price the ambiguous
+gamble or find a matching risky one, or training the readout on prompts where the
+probability is implied but never written out.
