@@ -6,8 +6,10 @@
 #   2. on the CPUs: behavior vs. the hosted run, H3A / H3B / H3D layer sweeps
 #      (scripts/analyse_activations.py)
 # Each step is skipped if its output exists, so just resubmit after a timeout.
+# Job names are deliberately generic (other cluster users can see them; do not override).
 # Submit from the repo root, one job per model:
-#   for m in qwen gemma; do sbatch --job-name=rva1-$m --export=ALL,MODEL=$m scripts/slurm/job1.sbatch; done
+#   for m in qwen gemma; do sbatch --export=ALL,MODEL=$m scripts/slurm/job1.sbatch; done
+#SBATCH --job-name=vezilka-eval
 #SBATCH --partition=vezilka-queue
 #SBATCH --account=vezilka_gpu_acc
 #SBATCH --qos=vezilka_gpu_qos

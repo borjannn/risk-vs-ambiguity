@@ -2,8 +2,10 @@
 # Job 2: the causal tests (ablation, steering, capability checks) for one model.
 # Needs job 1's activation cache (outputs/$MODEL/acts_bf16.npy) and the frozen
 # pre-registration: scripts/causal.py refuses to run unless the tag prereg-v1 is in the
-# checkout's history. Submit after job 1, e.g.
-#   sbatch --job-name=rva2-qwen --export=ALL,MODEL=qwen --dependency=afterok:<job1 id> scripts/slurm/job2.sbatch
+# checkout's history. Job names are deliberately generic (other cluster users can see them).
+# Submit after job 1, e.g.
+#   sbatch --export=ALL,MODEL=qwen --dependency=afterok:<job1 id> scripts/slurm/job2.sbatch
+#SBATCH --job-name=vezilka-eval
 #SBATCH --partition=vezilka-queue
 #SBATCH --account=vezilka_gpu_acc
 #SBATCH --qos=vezilka_gpu_qos

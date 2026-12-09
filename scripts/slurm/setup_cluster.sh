@@ -18,4 +18,4 @@ HF_HUB_OFFLINE=1 run uv run --frozen python -c "
 from transformers import AutoConfig, AutoTokenizer
 for m in ('Qwen/Qwen3.8-27B', 'google/gemma-4-31B-it'):
     AutoTokenizer.from_pretrained(m); AutoConfig.from_pretrained(m); print(m, 'loads offline')"
-echo "Setup done. Submit with: cd $REPO && for m in qwen gemma; do sbatch --job-name=rva1-\$m --export=ALL,MODEL=\$m scripts/slurm/job1.sbatch; done"
+echo "Setup done. Submit with: cd $REPO && for m in qwen gemma; do sbatch --export=ALL,MODEL=\$m scripts/slurm/job1.sbatch; done"
