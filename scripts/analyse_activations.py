@@ -96,11 +96,12 @@ def behavior(model_key, records, rows, sets):
     }
 
     # Agreement with the hosted run on the same questions.
-    api_name = MODELS[model_key]["api_name"]
+    api_name = MODELS[model_key].get("api_name")
     local = {(r["problem_id"], r["condition"], "swapped" if r["swapped"] else "original"): p_tested(r) for r in analysis}
     pairs = []
     with (ROOT / "results" / "full_answers.csv").open(encoding="utf-8-sig") as f:
-        for row in csv.DictReader(f):
+        # Models added after the hosted run have no api_name and skip this comparison.
+        for row in (csv.DictReader(f) if api_name else []):
             v = row.get(f"{api_name}_p_tested_option")
             key = (int(row["problem_id"]), row["version"], row["order"])
             if v not in (None, "") and key in local:

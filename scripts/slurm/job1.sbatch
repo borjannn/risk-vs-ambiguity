@@ -8,7 +8,8 @@
 # Each step is skipped if its output exists, so just resubmit after a timeout.
 # Job names are deliberately generic (other cluster users can see them; do not override).
 # Submit from the repo root, one job per model:
-#   for m in qwen gemma; do sbatch --export=ALL,MODEL=$m scripts/slurm/job1.sbatch; done
+#   bash scripts/slurm/submit.sh qwen gemma llama qwen35 qwen35base   (also chains job 2)
+# or by hand: sbatch --export=ALL,MODEL=<key> scripts/slurm/job1.sbatch   (keys: model_utils.MODELS)
 #SBATCH --job-name=vezilka-eval
 #SBATCH --partition=vezilka-queue
 #SBATCH --account=vezilka_gpu_acc
@@ -19,7 +20,7 @@
 #SBATCH --time=10:00:00
 #SBATCH --output=logs/%x-%j.out
 set -euo pipefail
-: "${MODEL:?set MODEL=qwen or MODEL=gemma with --export}"
+: "${MODEL:?set MODEL=<key from model_utils.MODELS> with --export}"
 source scripts/slurm/env.sh
 export HF_HUB_OFFLINE=1
 py() { run uv run --frozen python "$@"; }

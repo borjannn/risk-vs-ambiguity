@@ -15,7 +15,7 @@
 #SBATCH --time=8:00:00
 #SBATCH --output=logs/%x-%j.out
 set -euo pipefail
-: "${MODEL:?set MODEL=qwen or MODEL=gemma with --export}"
+: "${MODEL:?set MODEL=<key from model_utils.MODELS> with --export}"
 source scripts/slurm/env.sh
 export HF_HUB_OFFLINE=1
 py() { run uv run --frozen python "$@"; }

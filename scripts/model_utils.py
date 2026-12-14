@@ -13,8 +13,18 @@ PILOT_RESULTS = ROOT / "results" / "pilot_results.json"
 PREFILL = "Answer:"
 
 MODELS = {
+    # Pre-registered (prereg-v1): Qwen decides, Gemma replicates.
     "qwen": {"hf_id": "Qwen/Qwen3.8-27B", "api_name": "qwen3.8-27b"},
     "gemma": {"hf_id": "google/gemma-4-31B-it", "api_name": "gemma4-31b-it"},
+    # Added 2026-12-12, after the freeze, so exploratory unless an addendum registers them first.
+    # No hosted run exists for these (api_name None).
+    #  - llama: a third model family. No dense Llama near 30B exists; 8B was chosen over 70B
+    #    so it fits on one GPU. Its smaller size is a confound if it fails.
+    #  - qwen35 / qwen35base: the same weights before and after instruction tuning. No base model
+    #    of Qwen3.8-27B was published. Both render our prompts to exactly the tokens Qwen3.8 sees.
+    "llama": {"hf_id": "meta-llama/Llama-3.1-8B-Instruct", "api_name": None},  # gated: accept the license
+    "qwen35": {"hf_id": "Qwen/Qwen3.5-9B", "api_name": None},
+    "qwen35base": {"hf_id": "Qwen/Qwen3.5-9B-Base", "api_name": None},
 }
 
 
