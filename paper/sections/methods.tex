@@ -74,6 +74,20 @@ uniform prior implies. The pre-registered scale is probability, and we give the 
 alongside it. The hedged gap is defined in the same way, with the hedged version in place of
 the ambiguous one.
 
+\paragraph{Further models (exploratory).}
+After the pre-registration, and without an amendment covering them, we ran the same pipeline
+on three more models, each chosen to answer a question raised by the main results. To see
+whether Qwen or Gemma is the more typical case, we added a third family,
+\texttt{meta-llama/Llama-3.1-8B-Instruct} (32 layers; revision \texttt{0e9e39f249a1}); no
+dense Llama model close to 30B exists, and the 8B model fits on one GPU. To see whether
+instruction tuning creates the avoidance or its mechanism, we added
+\texttt{Qwen/Qwen3.5-9B-Base} and its tuned version \texttt{Qwen/Qwen3.5-9B} (32 layers each;
+revisions \texttt{68c46c4b3498} and \texttt{c20223623576}), since no base version of
+Qwen3.8-27B has been released. Both Qwen3.5 models tokenize every prompt exactly as Qwen3.8
+does, and Llama's chat template adds a fixed system header. There was no hosted run for these
+models. The A and B tokens carried 87--88\% (Qwen3.5) and 99\% (Llama) of the probability
+mass. None of these results enters a pre-registered decision.
+
 \subsection{Problem sets}
 
 The 2{,}513 problems were partitioned before any activations were examined. All

@@ -36,7 +36,8 @@ option's probabilities are stated: as unknown, as equal, as approximately equal 
 50\%''), and as the values that were hidden from participants. The ambiguous games of CPC18
 and a synthetic set of Ellsberg urn problems served as replication and transfer sets.
 Hypotheses, measures and decision rules were pre-registered before we looked at any
-activations.
+activations. As an exploratory extension, we later repeated every analysis in three smaller
+models: Llama-3.1-8B, and Qwen3.5-9B in its base and instruction-tuned versions.
 
 Both models avoided options with unknown probabilities. Compared with the same option
 stated at equal odds, they chose it about 18 percentage points less often; the two models
@@ -46,7 +47,12 @@ of this avoidance could be traced to a single direction in the residual stream: 
 at one layer closed 61\% of the gap while leaving choices between risky options intact,
 ablating it at every layer closed all of it, and steering along it raised or lowered the
 avoidance. Gemma did not show the same effect, on the probability scale or on log-odds, so
-the mechanism we found cannot be taken as general. Finally, our probe for the probability a
+the mechanism we found cannot be taken as general. The three further models suggest that
+Qwen is the exception: in each, the direction was again causal and specific, but ablating it
+at one layer closed only 14--24\% of the gap. The base model avoided ambiguity as much as its
+tuned version, while its direction explained less of the gap, which suggests that
+instruction tuning concentrates the avoidance in the direction rather than creating it.
+Finally, our probe for the probability a
 model assumes in place of a missing one turned out not to measure that quantity, which
 leaves the uniform-prior account untested at the level of representations.
 \pending{Add the human-comparison finding (H3C and the human target) once the

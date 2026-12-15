@@ -1,6 +1,7 @@
 % Results, part 2: representations and causal tests. Numbers from
 % results/local/prereg_outcomes.json, results/local/<model>/causal.json and
-% results/task14_local_runs_and_causal_tests.md. Confirmatory results are labelled as such;
+% results/task14_local_runs_and_causal_tests.md, and for the three further models
+% results/task16_extra_models.md. Confirmatory results are labelled as such;
 % everything added after the freeze (prereg-v1) is labelled exploratory.
 
 \subsection{Pre-registered outcomes}
@@ -148,3 +149,73 @@ H3B is formally not supported. We do not take these values as the probabilities 
 assume. The probe was trained only on prompts containing numbers, and on ambiguous prompts
 it is extrapolating to inputs that contain none. Our conclusion is that this method cannot
 test H3B.
+
+\subsection{Further models (exploratory)}
+\label{sec:results-extra}
+
+Everything in this subsection was added after the pre-registration and is exploratory
+(numbers from \texttt{results/task16\_extra\_models.md}).
+
+\paragraph{Behavior.}
+All three further models chose the ambiguous option less often than its uniform twin: by
+18.3 points [18.1, 18.6] (Qwen3.5-9B), 17.1 points [16.8, 17.5] (Qwen3.5-9B-Base) and 13.5
+points [12.9, 14.1] (Llama-3.1-8B). The gap was of similar size on CPC18 ($-17$ to $-20$
+points), and approximate wording again had little effect ($-2.5$, $-1.5$ and $+1.6$ points).
+The base model avoided ambiguity almost as much as its tuned version, so the avoidance is
+already present before instruction tuning.
+
+\paragraph{Causal tests.}
+Table~\ref{tab:extra} reports the same tests on the same confirm split. No model reached the
+single-layer threshold: full-strength mean ablation closed 24\% of the gap in Qwen3.5-9B and
+14\% in both Qwen3.5-9B-Base and Llama. Together with Gemma (15\%), four of the five models
+fall between 14\% and 24\%, which makes Qwen3.8's 61\% the exception. The direction was
+nonetheless used in every model. Closure grew with ablation strength, steering moved the
+avoidance in both directions, the uniform twins moved by at most 0.5 points, and the share of
+higher-EV choices changed by less than one point. Hedged prompts moved along the direction by
+only 11--12\% as much as ambiguous ones, so the H3D pattern held in all three, and, as in
+Qwen3.8, ablation changed choices on the urn problems by at most 3 points. In each model the
+selection split chose layer 19 of 32, a relative depth (59\%) close to Qwen3.8's layer 35 of
+64 (55\%).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Causal tests in the further models (exploratory), on the same confirm split
+(687 problems): share of the ambiguity gap closed, with bootstrap 95\% CIs for the
+full-strength ablation. Negative values widen the gap.}
+\label{tab:extra}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Qwen3.5-9B & Qwen3.5-9B-Base & Llama-3.1-8B \\
+\midrule
+Ambiguity gap (points) & $-18.3$ & $-17.1$ & $-13.5$ \\
+Selected layer & 19 of 32 & 19 of 32 & 19 of 32 \\
+Mean ablation, $w = 0.5$ & 0.13 & 0.07 & 0.07 \\
+\textbf{Mean ablation, $w = 1$} & \textbf{0.24} [0.23, 0.25] & \textbf{0.14} [0.13, 0.15]
+  & \textbf{0.14} [0.13, 0.15] \\
+\quad on the log-odds scale & 0.30 & 0.20 & 0.33 \\
+Mean ablation, all layers & 1.05 & 0.39 & 0.40 \\
+Steering, $\alpha = -2$ & 0.39 & 0.29 & 0.27 \\
+Steering, $\alpha = +2$ & $-0.64$ & $-0.25$ & $-0.18$ \\
+Shift of uniform twins (points) & $+0.5$ & $0.0$ & $+0.4$ \\
+Higher-EV share, before $\to$ after (\%) & 58.4 $\to$ 59.0 & 60.4 $\to$ 60.6
+  & 55.2 $\to$ 54.4 \\
+H3D hedged share & 0.12 & 0.11 & 0.11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Base versus tuned.}
+Although the base and tuned Qwen3.5 models avoided ambiguity almost equally, the direction
+accounted for more of the avoidance after tuning: 24\% against 14\% at one layer, and 105\%
+against 39\% when ablated at every layer. In the tuned model, as in Qwen3.8 (108\%), the
+direction carries the whole gap once all layers are included; in the base model and in
+Llama, most of the avoidance lies outside it. This rests on a single pair of models.
+
+\paragraph{Caveats.}
+Even without intervention, the Qwen3.5 models put only 87--88\% of their probability on A or
+B, so the pre-registered capability check (mass $\ge 0.9$) cannot be met as written; ablation
+left the mass unchanged, and since none of these closures counts as support, no conclusion
+depends on it. In Llama, zero ablation had no effect ($-0.02$), and closure differed between
+scales (0.14 on probabilities, 0.33 on log-odds, and $-0.13$ on log-odds for all-layer
+ablation), which makes its effect the least stable of the three.

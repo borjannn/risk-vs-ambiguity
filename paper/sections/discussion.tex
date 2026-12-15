@@ -24,11 +24,23 @@ absence of a probability represented as such and used in the decision.
 Why Gemma differs is not clear. Its behavior on the probability scale is almost identical to
 Qwen's, yet the same procedure found no direction with a comparable effect. Saturated choice
 probabilities were the obvious suspect, but the log-odds analysis gave the same closure
-(14\% versus 15\%). That leaves at least two possibilities. Gemma may represent ambiguity
-non-linearly or distribute it over many layers, which the reversed effect of all-layer
-ablation would be consistent with. Or the two models may simply arrive at the same behavior
-by different means. Distinguishing these would require a third model and methods that do
-not assume a single linear direction.
+(14\% versus 15\%). The three further models, all exploratory, suggest that Gemma is the
+typical case and Qwen3.8 the exception. Each of them avoided ambiguity, and in each the
+direction was causal and specific, yet ablating it at one layer closed only 14\% to 24\% of
+the gap, close to Gemma and far from Qwen3.8's 61\%. A more accurate summary is therefore
+that every model we tested has a linear ambiguity direction that it uses, but only Qwen3.8
+routes most of its avoidance through that direction at a single layer. The remainder may be
+represented non-linearly, along other directions, or spread over layers, which the reversed
+effect of all-layer ablation in Gemma would be consistent with; finding it would require
+methods that do not assume a single linear direction.
+
+The base and tuned Qwen3.5 models add a further observation. The base model avoided
+ambiguity almost as much as the tuned one, so the avoidance itself is acquired in
+pretraining, yet the direction explained more of it after tuning (24\% against 14\% at one
+layer, and all of it against 39\% across layers). One interpretation is that instruction
+tuning collects an avoidance learned in pretraining into a single, linearly readable
+feature. With only one pair of models, this remains a hypothesis that more base and tuned
+pairs would have to test.
 
 The hedging results suggest a further possibility. On choices13k, ``about 50\%'' was
 handled like a stated probability, both behaviorally and by the direction, whereas on the
