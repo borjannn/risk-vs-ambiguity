@@ -1,0 +1,15 @@
+{
+  "model": "llama",
+  "path": "meta-llama/Llama-3.1-8B-Instruct",
+  "class": "LlamaForCausalLM",
+  "n_layers": 32,
+  "d_model": 4096,
+  "revision": null,
+  "layer_types": null,
+  "n_prompts": 20520,
+  "n_states": 33,
+  "layout": "[state, prompt, d_model], state 0 = embeddings",
+  "dtype": "bf16 bits as uint16",
+  "file": "acts_bf16.npy",
+  "seconds": 192
+}
