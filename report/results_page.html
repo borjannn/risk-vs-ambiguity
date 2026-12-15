@@ -15,6 +15,7 @@
   --soft: #eef1f6;
   --qwen: #2a78d6;
   --gemma: #eb6834;
+  --extra: #1baf7a;
   --good: #1a7f37;
   --bad: #c0392b;
   --warn: #a86200;
@@ -27,14 +28,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #121418; --surface: #1a1d22; --ink: #eceef2; --ink-2: #b9bfca; --muted: #8b929e;
-    --rule: #2d323a; --soft: #22262d; --qwen: #3987e5; --gemma: #d95926;
+    --rule: #2d323a; --soft: #22262d; --qwen: #3987e5; --gemma: #d95926; --extra: #199e70;
     --good: #3fb950; --bad: #f07067; --warn: #e2a33a; --ball-red: #e06262; --ball-dark: #c9ced8;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #121418; --surface: #1a1d22; --ink: #eceef2; --ink-2: #b9bfca; --muted: #8b929e;
-  --rule: #2d323a; --soft: #22262d; --qwen: #3987e5; --gemma: #d95926;
+  --rule: #2d323a; --soft: #22262d; --qwen: #3987e5; --gemma: #d95926; --extra: #199e70;
   --good: #3fb950; --bad: #f07067; --warn: #e2a33a; --ball-red: #e06262; --ball-dark: #c9ced8;
   color-scheme: dark;
 }
@@ -153,6 +154,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
     <li><a href="#method">How we tested it</a></li>
     <li><a href="#behavior">What the models choose</a></li>
     <li><a href="#inside">Inside the model</a></li>
+    <li><a href="#more-models">Three more models</a></li>
     <li><a href="#specific">Unknown vs. vague</a></li>
     <li><a href="#prior">The 50% question</a></li>
     <li><a href="#scorecard">Scorecard</a></li>
@@ -165,9 +167,9 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
 
 <main>
 <section id="top">
-  <div class="eyebrow">Research update · 9 December 2026 · Risk vs. ambiguity project</div>
+  <div class="eyebrow">Research update · 9 December 2026, updated 15 December · Risk vs. ambiguity project</div>
   <h1>Do language models avoid the unknown?</h1>
-  <p class="lede">People prefer a bet with known odds over the same bet with unknown odds. We tested whether two open language models do the same. We then looked inside one of them for the mechanism, and asked whether switching that mechanism off removes the preference.</p>
+  <p class="lede">People prefer a bet with known odds over the same bet with unknown odds. We tested whether two open language models do the same. We then looked inside one of them for the mechanism, and asked whether switching that mechanism off removes the preference. Since then we have repeated everything on three smaller models, to see which of the first two is the typical case.</p>
   <div class="urns" aria-label="The Ellsberg urns">
     <div class="urn">
       <svg viewBox="0 0 180 150" role="img" aria-label="An urn with 5 red and 5 black balls">
@@ -187,7 +189,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
     </div>
   </div>
   <p style="font-size:14px;color:var(--muted);max-width:62ch">The Ellsberg problem (1961). You win if you draw red. Most people pick Urn A, and if you then bet on black instead, they still pick Urn A. No belief about Urn B justifies both choices, so the preference is about the <em>unknown odds themselves</em>.</p>
-  <div class="meta"><span>Models: Qwen3.8-27B, Gemma-4-31B</span><span>Data: choices13k, CPC18, a synthetic urn set</span><span>Pre-registration: frozen as <code>prereg-v1</code></span></div>
+  <div class="meta"><span>Models: Qwen3.8-27B, Gemma-4-31B (pre-registered); Llama-3.1-8B, Qwen3.5-9B base and tuned (exploratory)</span><span>Data: choices13k, CPC18, a synthetic urn set</span><span>Pre-registration: frozen as <code>prereg-v1</code></span></div>
 </section>
 
 <section id="question">
@@ -245,6 +247,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
       <li><strong>The classic urn paradox appears.</strong> In the two-urn problem, Qwen picks the known urn 90% of the time and Gemma 92%, whichever colour wins.</li>
       <li><strong>The losses framing splits the models.</strong> When the bet is about avoiding a loss, Gemma's avoidance mostly disappears (55%), as in most human studies. Qwen's does not (80%).</li>
       <li><strong>The cluster run reproduces the earlier API run</strong> question by question (correlation 0.99). The hosted model may have been compressed; ours is not.</li>
+      <li><strong>Three more models avoid the unknown too</strong> (−13.5 to −18.3 pt), including a base model that never had instruction tuning. See <a href="#more-models">section 5</a>.</li>
     </ul>
     <div class="key"><p><strong>Takeaway.</strong> Both models behave as if they assume roughly equal odds and then avoid the option anyway. Their choices on ambiguous problems rank like their choices on the uniform twins, but sit about 18 points lower.</p></div>
   </div>
@@ -294,11 +297,58 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
       <li>Erasing at every layer makes the avoidance stronger, the opposite of the expected effect.</li>
       <li><strong>It is not a measurement artefact.</strong> Gemma's answers are usually close to 0% or 100%, where even a large internal change barely moves the probability. So we reran the test on the log-odds scale, which doesn't flatten out (exploratory, after the freeze). The result was the same: 14% (95% CI 11 to 18%) against 15% on the probability scale. Steering at −2 closes 23%, and erasing at every layer still widens the gap (−87%). Gemma genuinely doesn't rely on one direction at one layer the way Qwen does.</li>
     </ul>
+    <p>That leaves an obvious question: is Qwen the typical case, or Gemma? The next section answers it with three more models.</p>
+  </div>
+</section>
+
+<section id="more-models" class="wide">
+  <div style="max-width:70ch">
+    <h2>5. Is Qwen the exception? Three more models</h2>
+    <p>With one model passing and one failing, we couldn't tell which was typical. So we ran the exact same pipeline, with the same problems, splits and tests, on three more models, each chosen to answer one question:</p>
+    <ul>
+      <li><strong>Llama-3.1-8B</strong>, a third model family: <em>is Qwen or Gemma the usual case?</em> No Llama close to 30B exists, so this one is smaller.</li>
+      <li><strong>Qwen3.5-9B, in its base and instruction-tuned versions</strong>: the same model before and after it was taught to follow instructions. <em>Does that training create the avoidance, or its mechanism?</em> No base version of Qwen3.8-27B was released.</li>
+    </ul>
+    <p>These models were added after the pre-registration was frozen, and no amendment covers them, so everything in this section is <strong>exploratory</strong>. It doesn't change any verdict in the <a href="#scorecard">scorecard</a>.</p>
+  </div>
+  <figure>
+    <h4>Gap closed by erasing the direction at a single layer, in all five models</h4>
+    <p class="sub">Held-out test problems (687), full-strength erasure at the layer each model's selection set chose. Lines show 95% confidence intervals.</p>
+    <div class="legend"><span><i style="background:var(--qwen)"></i>Qwen3.8-27B</span><span><i style="background:var(--gemma)"></i>Gemma-4-31B</span><span><i style="background:var(--extra)"></i>Further models (exploratory)</span></div>
+    <div class="chart" id="c-models"></div>
+    <details><summary>Show as a table</summary><div class="tablewrap"><table id="t-models"></table></div></details>
+  </figure>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Qwen3.8-27B</th><th>Gemma-4-31B</th><th>Qwen3.5-9B</th><th>Qwen3.5-9B base</th><th>Llama-3.1-8B</th></tr></thead>
+    <tbody>
+      <tr><td>Status</td><td>pre-registered</td><td>pre-registered</td><td>exploratory</td><td>exploratory</td><td>exploratory</td></tr>
+      <tr><td>Gap: "unknown" vs. "50%"</td><td class="num">−18.5 pt</td><td class="num">−18.2 pt</td><td class="num">−18.3 pt</td><td class="num">−17.1 pt</td><td class="num">−13.5 pt</td></tr>
+      <tr><td>Gap: "about 50%" vs. "50%"</td><td class="num">−1.9 pt</td><td class="num">+1.0 pt</td><td class="num">−2.5 pt</td><td class="num">−1.5 pt</td><td class="num">+1.6 pt</td></tr>
+      <tr><td>Gap on CPC18 (40 games)</td><td class="num">−21.6 pt</td><td class="num">−19.5 pt</td><td class="num">−19.0 pt</td><td class="num">−17.5 pt</td><td class="num">−19.9 pt</td></tr>
+      <tr><td>Layer chosen</td><td class="num">35 of 64</td><td class="num">39 of 60</td><td class="num">19 of 32</td><td class="num">19 of 32</td><td class="num">19 of 32</td></tr>
+      <tr><td>Erasing at that layer</td><td class="num"><strong>61%</strong></td><td class="num">15%</td><td class="num">24%</td><td class="num">14%</td><td class="num">14%</td></tr>
+      <tr><td>Erasing at every layer</td><td class="num">108%</td><td class="num">−113%</td><td class="num">105%</td><td class="num">39%</td><td class="num">40%</td></tr>
+      <tr><td>Steering −2 / +2</td><td class="num">87% / −87%</td><td class="num">21% / −8%</td><td class="num">39% / −64%</td><td class="num">29% / −25%</td><td class="num">27% / −18%</td></tr>
+      <tr><td>Uniform twins moved by</td><td class="num">0.4 pt</td><td class="num">0.4 pt</td><td class="num">0.5 pt</td><td class="num">0.0 pt</td><td class="num">0.4 pt</td></tr>
+      <tr><td>Hedged share (H3D, ≤ 0.5)</td><td class="num">0.10</td><td class="num">0.18</td><td class="num">0.12</td><td class="num">0.11</td><td class="num">0.11</td></tr>
+    </tbody>
+  </table></div>
+  <div style="max-width:70ch">
+    <h3>What the three runs show</h3>
+    <ul>
+      <li><strong>The avoidance is general.</strong> All three avoid the unknown option, by 13.5 to 18.3 points, and "about 50%" barely matters. The base model avoids it almost as much as its tuned version (−17.1 vs. −18.3 pt), so the avoidance is already there before instruction tuning.</li>
+      <li><strong>Every model has a direction that it uses.</strong> In all three, erasing closes more of the gap the stronger it is, steering moves the avoidance both ways, the uniform twins barely move, and the share of higher-value choices changes by less than one point. Hedged prompts move along the direction only about a tenth as much as ambiguous ones.</li>
+      <li><strong>But only Qwen3.8 runs most of its avoidance through one layer.</strong> The three new models close 14 to 24% at a single layer, close to Gemma (15%) and far from Qwen3.8 (61%). Four of five models look like Gemma.</li>
+      <li><strong>The best layer sits at a similar depth.</strong> Layer 19 of 32 (59% of the way through) in all three, against 35 of 64 (55%) in Qwen3.8 and 39 of 60 (65%) in Gemma.</li>
+      <li><strong>Instruction tuning seems to gather the avoidance into the direction.</strong> The base and tuned Qwen3.5 avoid the unknown equally, but the direction explains more of it after tuning: 24% against 14% at one layer, and all of it (105%) against 39% across all layers. This rests on a single pair of models.</li>
+    </ul>
+    <div class="key"><p><strong>What changes in the story.</strong> Before: "Qwen has a switch for the unknown, Gemma doesn't." Now: <strong>every model we tested has an ambiguity direction that causally drives its choices, but only Qwen3.8 routes most of its avoidance through it at a single layer.</strong> The rest is carried somewhere a single straight-line direction can't capture.</p></div>
+    <div class="key caveat"><p><strong>Caveats.</strong> These runs are exploratory. The new models are smaller (8B and 9B against 27B and 31B), and two of them are from the same family, so size and family are mixed up with the result. The Qwen3.5 models answer A or B only 87 to 88% of the time even without any intervention, below the 90% "surgical" rule; erasing doesn't change that. In Llama, the result differs between the probability and log-odds scales (14% against 33%), so its number is the least stable.</p></div>
   </div>
 </section>
 
 <section id="specific">
-  <h2>5. Unknown, or just vague-sounding?</h2>
+  <h2>6. Unknown, or just vague-sounding?</h2>
   <p>A skeptic could say the direction responds to uncertain-sounding language in general, not to missing probabilities. That is what the hedged twin tests. "About 50%" sounds vague, but the probability is given.</p>
   <p>We measure how far the hedged twin moves along the direction, as a share of how far the ambiguous version moves. The pre-registered rule passes if the share is at most 0.5. That allows some movement, because "about 50%" is itself slightly imprecise.</p>
   <div class="tablewrap"><table>
@@ -313,7 +363,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
 
 <section id="prior" class="wide">
   <div style="max-width:70ch">
-    <h2>6. Does the model silently assume 50%?</h2>
+    <h2>7. Does the model silently assume 50%?</h2>
     <p>To test the "silent 50%" idea (H3B), we trained a reader (a probe) to recover the stated probability from the model's activations, using prompts where the probability is written out. It works well there (it explains about 77% of the variation) and reads the uniform twins as 0.42 to 0.48 at every layer. We then applied it to the ambiguous prompts, where no number is written.</p>
   </div>
   <div class="two">
@@ -337,7 +387,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
 </section>
 
 <section id="scorecard">
-  <h2>7. Scorecard against the pre-registered rules</h2>
+  <h2>8. Scorecard against the pre-registered rules</h2>
   <p>Decisions are made on Qwen. Gemma must agree in direction before a result is called general.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Hypothesis</th><th>Rule (fixed in advance)</th><th>Qwen</th><th>Gemma</th></tr></thead>
@@ -348,16 +398,17 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
       <tr><td><strong>H3D</strong> unknown, not vague</td><td>Hedged share ≤ 0.5</td><td><span class="chip pass">✓ supported</span><br><span class="mono" style="font-size:12.5px">0.10</span></td><td><span class="chip pass">✓ supported</span><br><span class="mono" style="font-size:12.5px">0.18</span></td></tr>
     </tbody>
   </table></div>
-  <h3>Three things to keep in mind</h3>
+  <h3>Four things to keep in mind</h3>
   <ol>
     <li><strong>The separation part of H3A is automatic.</strong> "Unknown" and "50%" are different words, so any layer can tell them apart (AUC 1.0), even after removing prompt length. H3A rests on the erasure test, which is not automatic.</li>
-    <li><strong>The H3B verdict reflects a limit of the probe,</strong> not a finding about the model (section 6).</li>
+    <li><strong>The H3B verdict reflects a limit of the probe,</strong> not a finding about the model (section 7).</li>
     <li><strong>Gemma's failure is not a scale issue.</strong> The exploratory log-odds rerun gives the same closure (14% against 15%).</li>
+    <li><strong>The three further models are not in the scorecard,</strong> because they were added after the freeze. None of them would pass the H3A erasure bar (14 to 24%), and all of them would pass H3D (section 5).</li>
   </ol>
 </section>
 
 <section id="decisions">
-  <h2>8. Decisions already made</h2>
+  <h2>9. Decisions already made</h2>
   <p>Before looking at any of the internal results, we wrote down every test and pass mark and locked the document as a dated, permanent version in the project's git history (tag <code>prereg-v1</code>, 8 December 2026). This is called a <strong>pre-registration</strong>. It stops anyone from adjusting the rules after seeing the data, which matters most for results that look like "nothing happened". The test script refuses to run without the tag.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Decision</th><th>What we chose</th><th>Why</th></tr></thead>
@@ -373,11 +424,11 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
       <tr><td>Layers and multiple tests</td><td>Every layer reported. Corrections for multiple testing in the layer sweeps</td><td>Prevents reporting only the best-looking layer</td></tr>
     </tbody>
   </table></div>
-  <p>Changes after the freeze go into a dated amendment and never overwrite the original rules. The log-odds rerun for Gemma is an example: it is labelled exploratory.</p>
+  <p>Changes after the freeze go into a dated amendment and never overwrite the original rules. The log-odds rerun for Gemma and the three further models are examples: both are labelled exploratory.</p>
 </section>
 
 <section id="open">
-  <h2>9. Open questions for the supervisor</h2>
+  <h2>10. Open questions for the supervisor</h2>
   <p>Two decisions were deliberately left out of the frozen document. Both must be settled, and added as a dated amendment, <strong>before</strong> the 452 held-back problems are analysed.</p>
 
   <div class="qcard">
@@ -419,7 +470,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
     <p><strong>Options:</strong></p>
     <ol type="A">
       <li><strong>Problem by problem.</strong> Across the 452 problems, does a problem's position on the direction predict how ambiguity-averse humans are on it? It has enough data, but it tests "which problems feel ambiguous", not the size of the effect. Notably, inside the model the direction already tracks the model's own avoidance problem by problem (correlation about −0.5 in later layers).</li>
-      <li><strong>Across models.</strong> Run 8 to 10 more open models, each one data point. This is closest to the original idea, but it is costly and still only about 10 points.</li>
+      <li><strong>Across models.</strong> Run 8 to 10 more open models, each one data point. This is closest to the original idea, but it is costly and still only about 10 points. We now have five (three exploratory, section 5), and each 8–9B model took under an hour on one GPU.</li>
       <li><strong>Causal.</strong> Use the steering results: does turning the direction up or down move the model toward or away from the human level? This shows control, not natural correspondence, and it depends on Question 1.</li>
       <li><strong>Drop H3C</strong> to exploratory.</li>
     </ol>
@@ -431,16 +482,17 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
     <ul>
       <li><strong>Prompt length.</strong> Ambiguous prompts are always shorter, and with this wording they can't be length-matched. Is a reworded, length-matched version expected?</li>
       <li><strong>A single wording.</strong> All results use one prompt template. Is a second one needed for the paper?</li>
-      <li><strong>Gemma.</strong> Is one model enough for the causal claim? Or should the claim be scoped to Qwen with a third model added?</li>
-      <li><strong>H3B.</strong> The probe can't answer it (section 6). Is a different method worth the time, or should H3B be reported as untestable with this approach?</li>
+      <li><strong>Scope of the causal claim.</strong> Three more models (section 5) suggest Qwen3.8 is the exception: every model has a causal ambiguity direction, but only Qwen3.8 passes the single-layer bar. Should the paper's claim be reframed that way? And should the further models be registered in an amendment, so that a future run on new models counts as confirmatory?</li>
+      <li><strong>H3B.</strong> The probe can't answer it (section 7). Is a different method worth the time, or should H3B be reported as untestable with this approach?</li>
     </ul>
   </div>
 </section>
 
 <section id="next">
-  <h2>10. Next steps</h2>
+  <h2>11. Next steps</h2>
   <ul>
     <li><strong>Done:</strong> the Gemma log-odds rerun (exploratory). It confirms that the weak effect is real, not an artefact of the probability scale.</li>
+    <li><strong>Done:</strong> three further models (Llama-3.1-8B and Qwen3.5-9B base and tuned, exploratory). They point to Qwen3.8 as the exception, and are in the paper as an exploratory results subsection.</li>
     <li><strong>Done:</strong> a full paper draft (Introduction, Related work, Methods, Results, Limitations, and a partial Discussion). Text that waits on the human target and H3C is marked in red.</li>
     <li><strong>After the supervisor meeting:</strong> write the amendment for the human target and H3C, then analyse the 452 held-back problems.</li>
     <li><strong>Not started:</strong> the second extraction method (behaviour-to-neural alignment, Zhu, Yan &amp; Griffiths), the Centaur comparison, and a second prompt wording.</li>
@@ -448,7 +500,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
 </section>
 
 <section id="glossary">
-  <h2>11. Glossary</h2>
+  <h2>12. Glossary</h2>
   <dl class="gloss">
     <dt>Ambiguity</dt><dd>Uncertainty where the probabilities themselves are unknown, as opposed to risk, where they are known.</dd>
     <dt>Uniform twin</dt><dd>The same problem with each outcome given equal probability. What a model that "assumes 50%" would see.</dd>
@@ -463,7 +515,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
     <dt>Pre-registration</dt><dd>Writing down the tests and pass marks before seeing the results, and locking that document.</dd>
     <dt>Log-odds</dt><dd>The probability on a stretched scale, so that a move from 98% to 99% counts as much as from 50% to 73%.</dd>
   </dl>
-  <p style="font-size:13.5px;color:var(--muted);margin-top:22px">Source files: <code>results/task14_local_runs_and_causal_tests.md</code>, <code>PREREGISTRATION.md</code>, <code>results/local/</code> in the project repository.</p>
+  <p style="font-size:13.5px;color:var(--muted);margin-top:22px">Source files: <code>results/task14_local_runs_and_causal_tests.md</code>, <code>results/task16_extra_models.md</code>, <code>PREREGISTRATION.md</code>, <code>results/local/</code> in the project repository.</p>
 </section>
 </main>
 </div>
@@ -473,6 +525,14 @@ const DATA = {"qwen":{"select":[[3,-0.1424],[7,-0.0828],[11,-0.0641],[15,0.0139]
 const GAP = [
   {label: '"unknown" vs. "50%"', qwen: [-18.48, -19.04, -17.91], gemma: [-18.22, -19.44, -16.97]},
   {label: '"about 50%" vs. "50%"', qwen: [-1.94, -2.13, -1.76], gemma: [1.00, 0.46, 1.55]}
+];
+/* Single-layer closure, confirm split, w = 1 (results/local/<model>/causal.json); all = every-layer erasure. */
+const MODELS5 = [
+  {name: "Qwen3.8-27B", sub: "pre-registered · layer 35 of 64", color: "--qwen", clo: [0.6101, 0.5798, 0.6428], all: 1.0788},
+  {name: "Gemma-4-31B", sub: "pre-registered · layer 39 of 60", color: "--gemma", clo: [0.1478, 0.1025, 0.1982], all: -1.1269},
+  {name: "Qwen3.5-9B", sub: "exploratory · layer 19 of 32", color: "--extra", clo: [0.2403, 0.2329, 0.2475], all: 1.051},
+  {name: "Qwen3.5-9B base", sub: "exploratory · layer 19 of 32", color: "--extra", clo: [0.1409, 0.1337, 0.1487], all: 0.3922},
+  {name: "Llama-3.1-8B", sub: "exploratory · layer 19 of 32", color: "--extra", clo: [0.1417, 0.1325, 0.1522], all: 0.4031}
 ];
 const NS = "http://www.w3.org/2000/svg";
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -565,6 +625,40 @@ function gapChart() {
   });
 }
 
+/* Horizontal bars from zero with CI whiskers: single-layer closure per model, with the ⅓ bar as a neutral dashed rule */
+function modelsChart() {
+  const host = document.getElementById("c-models"); host.innerHTML = "";
+  const W = 640, rowH = 46, m = {l: 196, r: 70, t: 24, b: 34}, H = m.t + m.b + MODELS5.length * rowH;
+  const x0 = 0, x1 = 0.7, X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Share of the ambiguity gap closed by erasing the direction at one layer, for five models"}, host);
+  for (const t of [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]) {
+    el("line", {x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: css("--rule")}, svg);
+    el("text", {x: X(t), y: H - m.b + 18, "text-anchor": "middle"}, svg).textContent = pct(t);
+  }
+  el("line", {x1: X(0), x2: X(0), y1: m.t, y2: H - m.b, class: "zero"}, svg);
+  el("text", {x: (m.l + W - m.r) / 2, y: H - 2, "text-anchor": "middle"}, svg).textContent = "share of the gap closed";
+  el("line", {x1: X(1/3), x2: X(1/3), y1: m.t - 6, y2: H - m.b, stroke: css("--ink-2"), "stroke-width": 1.5, "stroke-dasharray": "6 4"}, svg);
+  el("text", {x: X(1/3) + 6, y: m.t - 10, "text-anchor": "start", class: "lbl", fill: css("--ink-2")}, svg).textContent = "pre-registered bar (⅓)";
+  const tip = tooltip(host);
+  MODELS5.forEach((d, i) => {
+    const yc = m.t + i * rowH + rowH / 2, [v, lo, hi] = d.clo, h = 18, y = yc - h / 2, color = css(d.color);
+    el("text", {x: m.l - 12, y: yc - 2, "text-anchor": "end", fill: css("--ink"), style: "font-size:12.5px;font-weight:600"}, svg).textContent = d.name;
+    el("text", {x: m.l - 12, y: yc + 13, "text-anchor": "end", style: "font-size:11px"}, svg).textContent = d.sub;
+    const bar = el("rect", {x: X(0), y, width: Math.max(2, X(v) - X(0)), height: h, rx: 4, fill: color, tabindex: 0}, svg);
+    el("line", {x1: X(lo), x2: X(hi), y1: yc, y2: yc, stroke: css("--ink"), "stroke-width": 1.5}, svg);
+    for (const e of [lo, hi]) el("line", {x1: X(e), x2: X(e), y1: y + 4, y2: y + h - 4, stroke: css("--ink"), "stroke-width": 1.5}, svg);
+    el("text", {x: X(hi) + 8, y: yc + 4, "text-anchor": "start", fill: css("--ink-2"), style: "font-size:12px;font-weight:600;font-variant-numeric:tabular-nums"}, svg).textContent = pct(v);
+    const on = () => {
+      tip.innerHTML = `<div style="font-weight:600;margin-bottom:3px">${d.name}</div><div class="row"><span class="sw" style="background:${color}"></span>One layer: <b>${pct(v)}</b> <span style="color:${css("--muted")}">[${pct(lo)}, ${pct(hi)}]</span></div><div class="row" style="color:${css("--muted")}">Every layer: ${pct(d.all)}</div>`;
+      tip.hidden = false;
+      const bx = host.getBoundingClientRect(), s = bx.width / W;
+      tip.style.left = Math.min(bx.width - tip.offsetWidth, Math.max(0, X(v) * s + 8)) + "px"; tip.style.top = Math.max(0, (y - 54) * s) + "px";
+    };
+    bar.addEventListener("pointerenter", on); bar.addEventListener("focus", on);
+    bar.addEventListener("pointerleave", () => tip.hidden = true); bar.addEventListener("blur", () => tip.hidden = true);
+  });
+}
+
 function table(id, head, rows) {
   document.getElementById(id).innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? "num" : ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
 }
@@ -584,6 +678,7 @@ const pct = v => (v * 100).toFixed(0) + "%";
 function drawAll() {
   drawUrns();
   gapChart();
+  modelsChart();
   lineChart("c-select", {aria: "Gap closed by layer for both models", xLabel: "layer", xName: "Layer", yDomain: [-0.3, 0.7], yFmt: pct, vFmt: pct,
     series: [{name: "Qwen", color: "--qwen", pts: DATA.qwen.select, endLabel: "Qwen"}, {name: "Gemma", color: "--gemma", pts: DATA.gemma.select, endLabel: "Gemma", endLabelDy: 16}],
     ref: 1/3, refLabel: "pre-registered bar (⅓)"});
@@ -605,6 +700,7 @@ const ci = (arr, x) => { const p = arr.find(q => q[0] === x); return p ? `${pct(
 table("t-select", ["Layer", "Qwen", "Gemma"], layers.map(l => [l, val(DATA.qwen.select, l), val(DATA.gemma.select, l)]));
 table("t-ablate", ["Strength", "Qwen", "Gemma"], DATA.qwen.ablate.map(p => [p[0], ci(DATA.qwen.ablate, p[0]), ci(DATA.gemma.ablate, p[0])]));
 table("t-steer", ["Strength", "Qwen", "Gemma"], DATA.qwen.steer.map(p => [p[0], ci(DATA.qwen.steer, p[0]), ci(DATA.gemma.steer, p[0])]));
+table("t-models", ["Model", "One layer [95% CI]", "Every layer"], MODELS5.map(d => [`${d.name} <span style="color:var(--muted)">(${d.sub})</span>`, `${pct(d.clo[0])} [${pct(d.clo[1])}, ${pct(d.clo[2])}]`, pct(d.all)]));
 
 drawAll();
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
