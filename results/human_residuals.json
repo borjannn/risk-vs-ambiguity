@@ -1,0 +1,4455 @@
+{
+ "method": "task 2 baseline (power_analysis.py), w = 1; residual = rate_B - prediction; negative = aversion",
+ "summary": {
+  "c13k": {
+   "n": 452,
+   "mean": 0.0109,
+   "ci95": [
+    0.0008,
+    0.0212
+   ],
+   "sd": 0.1135,
+   "reliability": 0.502
+  },
+  "cpc18": {
+   "n": 40,
+   "mean": -0.0714,
+   "ci95": [
+    -0.1142,
+    -0.0306
+   ],
+   "sd": 0.1364,
+   "reliability": 0.932
+  }
+ },
+ "problems": [
+  {
+   "dataset": "c13k",
+   "problem_id": 10,
+   "rate_B": 0.773333,
+   "pred_uniform": 0.727042,
+   "residual": 0.046291,
+   "se2": 0.01099683,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 21,
+   "rate_B": 0.9375,
+   "pred_uniform": 0.890971,
+   "residual": 0.046529,
+   "se2": 0.00123958,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 25,
+   "rate_B": 0.3875,
+   "pred_uniform": 0.458529,
+   "residual": -0.071029,
+   "se2": 0.00915625,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 61,
+   "rate_B": 0.3125,
+   "pred_uniform": 0.251776,
+   "residual": 0.060724,
+   "se2": 0.00498958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 63,
+   "rate_B": 0.775,
+   "pred_uniform": 0.825203,
+   "residual": -0.050203,
+   "se2": 0.004625,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 76,
+   "rate_B": 0.65,
+   "pred_uniform": 0.523802,
+   "residual": 0.126198,
+   "se2": 0.00816667,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 79,
+   "rate_B": 0.1875,
+   "pred_uniform": 0.176063,
+   "residual": 0.011437,
+   "se2": 0.00448958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 83,
+   "rate_B": 0.85,
+   "pred_uniform": 0.655855,
+   "residual": 0.194145,
+   "se2": 0.00383333,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 94,
+   "rate_B": 0.55,
+   "pred_uniform": 0.550666,
+   "residual": -0.000666,
+   "se2": 0.0105,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 113,
+   "rate_B": 0.425,
+   "pred_uniform": 0.353555,
+   "residual": 0.071445,
+   "se2": 0.009625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 114,
+   "rate_B": 0.6625,
+   "pred_uniform": 0.739735,
+   "residual": -0.077235,
+   "se2": 0.01057292,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 117,
+   "rate_B": 0.7,
+   "pred_uniform": 0.686846,
+   "residual": 0.013154,
+   "se2": 0.008,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 121,
+   "rate_B": 0.7625,
+   "pred_uniform": 0.786767,
+   "residual": -0.024267,
+   "se2": 0.00707292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 124,
+   "rate_B": 0.3125,
+   "pred_uniform": 0.404174,
+   "residual": -0.091674,
+   "se2": 0.00965625,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 161,
+   "rate_B": 0.574194,
+   "pred_uniform": 0.727975,
+   "residual": -0.153782,
+   "se2": 0.00531113,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 174,
+   "rate_B": 0.25,
+   "pred_uniform": 0.161323,
+   "residual": 0.088677,
+   "se2": 0.00316667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 185,
+   "rate_B": 0.725,
+   "pred_uniform": 0.661213,
+   "residual": 0.063787,
+   "se2": 0.005625,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 186,
+   "rate_B": 0.5875,
+   "pred_uniform": 0.570546,
+   "residual": 0.016954,
+   "se2": 0.00882292,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 193,
+   "rate_B": 0.305882,
+   "pred_uniform": 0.347491,
+   "residual": -0.041608,
+   "se2": 0.00650519,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 197,
+   "rate_B": 0.823529,
+   "pred_uniform": 0.5805,
+   "residual": 0.24303,
+   "se2": 0.00202422,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 202,
+   "rate_B": 0.823529,
+   "pred_uniform": 0.567897,
+   "residual": 0.255632,
+   "se2": 0.00320069,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 210,
+   "rate_B": 0.8375,
+   "pred_uniform": 0.632896,
+   "residual": 0.204604,
+   "se2": 0.00407292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 219,
+   "rate_B": 0.7,
+   "pred_uniform": 0.845764,
+   "residual": -0.145764,
+   "se2": 0.00633333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 223,
+   "rate_B": 0.55,
+   "pred_uniform": 0.560652,
+   "residual": -0.010652,
+   "se2": 0.00983333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 238,
+   "rate_B": 0.2625,
+   "pred_uniform": 0.215941,
+   "residual": 0.046559,
+   "se2": 0.00390625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 285,
+   "rate_B": 0.4625,
+   "pred_uniform": 0.556651,
+   "residual": -0.094151,
+   "se2": 0.00590625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 295,
+   "rate_B": 0.2875,
+   "pred_uniform": 0.330484,
+   "residual": -0.042984,
+   "se2": 0.00398958,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 299,
+   "rate_B": 0.186667,
+   "pred_uniform": 0.142749,
+   "residual": 0.043918,
+   "se2": 0.00665397,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 304,
+   "rate_B": 0.76,
+   "pred_uniform": 0.597537,
+   "residual": 0.162463,
+   "se2": 0.00502857,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 335,
+   "rate_B": 0.893333,
+   "pred_uniform": 0.861072,
+   "residual": 0.032262,
+   "se2": 0.00223492,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 349,
+   "rate_B": 0.8375,
+   "pred_uniform": 0.762747,
+   "residual": 0.074753,
+   "se2": 0.00507292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 354,
+   "rate_B": 0.475,
+   "pred_uniform": 0.624017,
+   "residual": -0.149017,
+   "se2": 0.011625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 388,
+   "rate_B": 0.8,
+   "pred_uniform": 0.832939,
+   "residual": -0.032939,
+   "se2": 0.00633333,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 392,
+   "rate_B": 0.0875,
+   "pred_uniform": 0.341823,
+   "residual": -0.254323,
+   "se2": 0.00198958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 414,
+   "rate_B": 0.75,
+   "pred_uniform": 0.69886,
+   "residual": 0.05114,
+   "se2": 0.00683333,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 433,
+   "rate_B": 0.1375,
+   "pred_uniform": 0.181337,
+   "residual": -0.043837,
+   "se2": 0.00523958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 434,
+   "rate_B": 0.470588,
+   "pred_uniform": 0.495001,
+   "residual": -0.024413,
+   "se2": 0.00792388,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 437,
+   "rate_B": 0.752941,
+   "pred_uniform": 0.655518,
+   "residual": 0.097423,
+   "se2": 0.00809689,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 467,
+   "rate_B": 0.8,
+   "pred_uniform": 0.685385,
+   "residual": 0.114615,
+   "se2": 0.00266667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 481,
+   "rate_B": 0.55,
+   "pred_uniform": 0.660132,
+   "residual": -0.110132,
+   "se2": 0.0085,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 483,
+   "rate_B": 0.725,
+   "pred_uniform": 0.657454,
+   "residual": 0.067546,
+   "se2": 0.00895833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 514,
+   "rate_B": 0.4,
+   "pred_uniform": 0.586865,
+   "residual": -0.186865,
+   "se2": 0.008,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 523,
+   "rate_B": 0.875,
+   "pred_uniform": 0.814365,
+   "residual": 0.060635,
+   "se2": 0.002625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 532,
+   "rate_B": 0.7875,
+   "pred_uniform": 0.803473,
+   "residual": -0.015973,
+   "se2": 0.00448958,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 548,
+   "rate_B": 0.1625,
+   "pred_uniform": 0.089628,
+   "residual": 0.072872,
+   "se2": 0.00573958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 560,
+   "rate_B": 0.4125,
+   "pred_uniform": 0.542529,
+   "residual": -0.130029,
+   "se2": 0.01048958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 566,
+   "rate_B": 0.8,
+   "pred_uniform": 0.756123,
+   "residual": 0.043877,
+   "se2": 0.00733333,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 577,
+   "rate_B": 0.4375,
+   "pred_uniform": 0.212569,
+   "residual": 0.224931,
+   "se2": 0.01007292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 642,
+   "rate_B": 0.1,
+   "pred_uniform": 0.20422,
+   "residual": -0.10422,
+   "se2": 0.00166667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 654,
+   "rate_B": 0.811765,
+   "pred_uniform": 0.660754,
+   "residual": 0.151011,
+   "se2": 0.00690311,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 676,
+   "rate_B": 0.85,
+   "pred_uniform": 0.737448,
+   "residual": 0.112552,
+   "se2": 0.00216667,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 677,
+   "rate_B": 0.775,
+   "pred_uniform": 0.610351,
+   "residual": 0.164649,
+   "se2": 0.005625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 693,
+   "rate_B": 0.7875,
+   "pred_uniform": 0.641411,
+   "residual": 0.146089,
+   "se2": 0.00448958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 752,
+   "rate_B": 0.4875,
+   "pred_uniform": 0.31351,
+   "residual": 0.17399,
+   "se2": 0.01032292,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 769,
+   "rate_B": 0.7875,
+   "pred_uniform": 0.718313,
+   "residual": 0.069187,
+   "se2": 0.00615625,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 782,
+   "rate_B": 0.6875,
+   "pred_uniform": 0.719938,
+   "residual": -0.032438,
+   "se2": 0.00665625,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 789,
+   "rate_B": 0.6625,
+   "pred_uniform": 0.802838,
+   "residual": -0.140338,
+   "se2": 0.00690625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 820,
+   "rate_B": 0.1625,
+   "pred_uniform": 0.16929,
+   "residual": -0.00679,
+   "se2": 0.00407292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 821,
+   "rate_B": 0.5375,
+   "pred_uniform": 0.530557,
+   "residual": 0.006943,
+   "se2": 0.00690625,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 859,
+   "rate_B": 0.775,
+   "pred_uniform": 0.561705,
+   "residual": 0.213295,
+   "se2": 0.006625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 863,
+   "rate_B": 0.0875,
+   "pred_uniform": 0.22327,
+   "residual": -0.13577,
+   "se2": 0.00265625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 868,
+   "rate_B": 0.6125,
+   "pred_uniform": 0.530952,
+   "residual": 0.081548,
+   "se2": 0.00782292,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 885,
+   "rate_B": 0.6625,
+   "pred_uniform": 0.577651,
+   "residual": 0.084849,
+   "se2": 0.00690625,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 939,
+   "rate_B": 0.7125,
+   "pred_uniform": 0.674681,
+   "residual": 0.037819,
+   "se2": 0.00998958,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 956,
+   "rate_B": 0.8,
+   "pred_uniform": 0.753672,
+   "residual": 0.046328,
+   "se2": 0.008,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 963,
+   "rate_B": 0.811111,
+   "pred_uniform": 0.643861,
+   "residual": 0.16725,
+   "se2": 0.0045679,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 965,
+   "rate_B": 0.588889,
+   "pred_uniform": 0.719305,
+   "residual": -0.130416,
+   "se2": 0.00692084,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1000,
+   "rate_B": 0.7125,
+   "pred_uniform": 0.710654,
+   "residual": 0.001846,
+   "se2": 0.00665625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1002,
+   "rate_B": 0.775,
+   "pred_uniform": 0.760941,
+   "residual": 0.014059,
+   "se2": 0.003625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1008,
+   "rate_B": 0.6375,
+   "pred_uniform": 0.554104,
+   "residual": 0.083396,
+   "se2": 0.00840625,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1056,
+   "rate_B": 0.5625,
+   "pred_uniform": 0.378238,
+   "residual": 0.184262,
+   "se2": 0.00873958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1064,
+   "rate_B": 0.2,
+   "pred_uniform": 0.191269,
+   "residual": 0.008731,
+   "se2": 0.005,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1068,
+   "rate_B": 0.625,
+   "pred_uniform": 0.647025,
+   "residual": -0.022025,
+   "se2": 0.009625,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1090,
+   "rate_B": 0.7125,
+   "pred_uniform": 0.522166,
+   "residual": 0.190334,
+   "se2": 0.00398958,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1127,
+   "rate_B": 0.225,
+   "pred_uniform": 0.170289,
+   "residual": 0.054711,
+   "se2": 0.00595833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1359,
+   "rate_B": 0.5875,
+   "pred_uniform": 0.660097,
+   "residual": -0.072597,
+   "se2": 0.01082292,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1369,
+   "rate_B": 0.6,
+   "pred_uniform": 0.694316,
+   "residual": -0.094316,
+   "se2": 0.008,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1381,
+   "rate_B": 0.875,
+   "pred_uniform": 0.846227,
+   "residual": 0.028773,
+   "se2": 0.00295833,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1387,
+   "rate_B": 0.7375,
+   "pred_uniform": 0.557262,
+   "residual": 0.180238,
+   "se2": 0.00923958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1394,
+   "rate_B": 0.475,
+   "pred_uniform": 0.691063,
+   "residual": -0.216063,
+   "se2": 0.00929167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1398,
+   "rate_B": 0.7875,
+   "pred_uniform": 0.669724,
+   "residual": 0.117776,
+   "se2": 0.00515625,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1433,
+   "rate_B": 0.0875,
+   "pred_uniform": 0.178051,
+   "residual": -0.090551,
+   "se2": 0.00165625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1439,
+   "rate_B": 0.252016,
+   "pred_uniform": 0.156262,
+   "residual": 0.095754,
+   "se2": 0.00610353,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1441,
+   "rate_B": 0.625,
+   "pred_uniform": 0.552313,
+   "residual": 0.072687,
+   "se2": 0.00795833,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1456,
+   "rate_B": 0.8,
+   "pred_uniform": 0.635819,
+   "residual": 0.164181,
+   "se2": 0.00466667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1469,
+   "rate_B": 0.752941,
+   "pred_uniform": 0.711004,
+   "residual": 0.041937,
+   "se2": 0.00309689,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1477,
+   "rate_B": 0.705882,
+   "pred_uniform": 0.564618,
+   "residual": 0.141264,
+   "se2": 0.00562284,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1493,
+   "rate_B": 0.8,
+   "pred_uniform": 0.644758,
+   "residual": 0.155242,
+   "se2": 0.00733333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1496,
+   "rate_B": 0.8625,
+   "pred_uniform": 0.771655,
+   "residual": 0.090845,
+   "se2": 0.00457292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1513,
+   "rate_B": 0.525,
+   "pred_uniform": 0.28585,
+   "residual": 0.23915,
+   "se2": 0.01295833,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1519,
+   "rate_B": 0.5625,
+   "pred_uniform": 0.465463,
+   "residual": 0.097037,
+   "se2": 0.01140625,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1541,
+   "rate_B": 0.8,
+   "pred_uniform": 0.786659,
+   "residual": 0.013341,
+   "se2": 0.005,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1565,
+   "rate_B": 0.875,
+   "pred_uniform": 0.772244,
+   "residual": 0.102756,
+   "se2": 0.00495833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1573,
+   "rate_B": 0.2875,
+   "pred_uniform": 0.246539,
+   "residual": 0.040961,
+   "se2": 0.00932292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1588,
+   "rate_B": 0.7375,
+   "pred_uniform": 0.795936,
+   "residual": -0.058436,
+   "se2": 0.00957292,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1589,
+   "rate_B": 0.8875,
+   "pred_uniform": 0.706474,
+   "residual": 0.181026,
+   "se2": 0.00232292,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1590,
+   "rate_B": 0.5875,
+   "pred_uniform": 0.720462,
+   "residual": -0.132962,
+   "se2": 0.01048958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1603,
+   "rate_B": 0.453333,
+   "pred_uniform": 0.552096,
+   "residual": -0.098763,
+   "se2": 0.00551111,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1619,
+   "rate_B": 0.725,
+   "pred_uniform": 0.812033,
+   "residual": -0.087033,
+   "se2": 0.007625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1624,
+   "rate_B": 0.625,
+   "pred_uniform": 0.509976,
+   "residual": 0.115024,
+   "se2": 0.00695833,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1650,
+   "rate_B": 0.325,
+   "pred_uniform": 0.215618,
+   "residual": 0.109382,
+   "se2": 0.00829167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1654,
+   "rate_B": 0.3,
+   "pred_uniform": 0.406826,
+   "residual": -0.106826,
+   "se2": 0.00833333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1662,
+   "rate_B": 0.8625,
+   "pred_uniform": 0.769607,
+   "residual": 0.092893,
+   "se2": 0.00590625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1663,
+   "rate_B": 0.85,
+   "pred_uniform": 0.669389,
+   "residual": 0.180611,
+   "se2": 0.00383333,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1664,
+   "rate_B": 0.8625,
+   "pred_uniform": 0.810578,
+   "residual": 0.051922,
+   "se2": 0.00290625,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1678,
+   "rate_B": 0.3625,
+   "pred_uniform": 0.43253,
+   "residual": -0.07003,
+   "se2": 0.00340625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1684,
+   "rate_B": 0.8125,
+   "pred_uniform": 0.711737,
+   "residual": 0.100763,
+   "se2": 0.00548958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1686,
+   "rate_B": 0.4,
+   "pred_uniform": 0.517109,
+   "residual": -0.117109,
+   "se2": 0.01,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1691,
+   "rate_B": 0.35,
+   "pred_uniform": 0.517075,
+   "residual": -0.167075,
+   "se2": 0.01016667,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1698,
+   "rate_B": 0.1875,
+   "pred_uniform": 0.356823,
+   "residual": -0.169323,
+   "se2": 0.00348958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1700,
+   "rate_B": 0.5625,
+   "pred_uniform": 0.499974,
+   "residual": 0.062526,
+   "se2": 0.00973958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1705,
+   "rate_B": 0.3625,
+   "pred_uniform": 0.424813,
+   "residual": -0.062313,
+   "se2": 0.01107292,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1706,
+   "rate_B": 0.825,
+   "pred_uniform": 0.857851,
+   "residual": -0.032851,
+   "se2": 0.00595833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1712,
+   "rate_B": 0.225,
+   "pred_uniform": 0.270959,
+   "residual": -0.045959,
+   "se2": 0.00595833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1713,
+   "rate_B": 0.9,
+   "pred_uniform": 0.771427,
+   "residual": 0.128573,
+   "se2": 0.00433333,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1717,
+   "rate_B": 0.1875,
+   "pred_uniform": 0.169563,
+   "residual": 0.017937,
+   "se2": 0.00582292,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1737,
+   "rate_B": 0.2125,
+   "pred_uniform": 0.381144,
+   "residual": -0.168644,
+   "se2": 0.00415625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1759,
+   "rate_B": 0.675,
+   "pred_uniform": 0.676155,
+   "residual": -0.001155,
+   "se2": 0.00829167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1761,
+   "rate_B": 0.1375,
+   "pred_uniform": 0.243529,
+   "residual": -0.106029,
+   "se2": 0.00290625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1785,
+   "rate_B": 0.8,
+   "pred_uniform": 0.837786,
+   "residual": -0.037786,
+   "se2": 0.00433333,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1795,
+   "rate_B": 0.875,
+   "pred_uniform": 0.705795,
+   "residual": 0.169205,
+   "se2": 0.00329167,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1810,
+   "rate_B": 0.725,
+   "pred_uniform": 0.695277,
+   "residual": 0.029723,
+   "se2": 0.00695833,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1816,
+   "rate_B": 0.1,
+   "pred_uniform": 0.234818,
+   "residual": -0.134818,
+   "se2": 0.002,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1825,
+   "rate_B": 0.6375,
+   "pred_uniform": 0.730562,
+   "residual": -0.093062,
+   "se2": 0.00973958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1830,
+   "rate_B": 0.925,
+   "pred_uniform": 0.717406,
+   "residual": 0.207594,
+   "se2": 0.00129167,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1834,
+   "rate_B": 0.8125,
+   "pred_uniform": 0.734178,
+   "residual": 0.078322,
+   "se2": 0.00515625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1840,
+   "rate_B": 0.1625,
+   "pred_uniform": 0.26413,
+   "residual": -0.10163,
+   "se2": 0.00340625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1845,
+   "rate_B": 0.9625,
+   "pred_uniform": 0.904208,
+   "residual": 0.058292,
+   "se2": 0.00140625,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1865,
+   "rate_B": 0.8375,
+   "pred_uniform": 0.596589,
+   "residual": 0.240911,
+   "se2": 0.00440625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1875,
+   "rate_B": 0.49375,
+   "pred_uniform": 0.460482,
+   "residual": 0.033268,
+   "se2": 0.004031,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1890,
+   "rate_B": 0.8625,
+   "pred_uniform": 0.675606,
+   "residual": 0.186894,
+   "se2": 0.00190625,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1893,
+   "rate_B": 0.4375,
+   "pred_uniform": 0.317678,
+   "residual": 0.119822,
+   "se2": 0.00807292,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1902,
+   "rate_B": 0.7,
+   "pred_uniform": 0.722633,
+   "residual": -0.022633,
+   "se2": 0.00633333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1929,
+   "rate_B": 0.075,
+   "pred_uniform": 0.334087,
+   "residual": -0.259087,
+   "se2": 0.002625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1946,
+   "rate_B": 0.611111,
+   "pred_uniform": 0.476726,
+   "residual": 0.134385,
+   "se2": 0.00692084,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1947,
+   "rate_B": 0.533333,
+   "pred_uniform": 0.521095,
+   "residual": 0.012239,
+   "se2": 0.0075817,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1955,
+   "rate_B": 0.775,
+   "pred_uniform": 0.717885,
+   "residual": 0.057115,
+   "se2": 0.00629167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1957,
+   "rate_B": 0.3125,
+   "pred_uniform": 0.452794,
+   "residual": -0.140294,
+   "se2": 0.00565625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 1999,
+   "rate_B": 0.575,
+   "pred_uniform": 0.372265,
+   "residual": 0.202735,
+   "se2": 0.00929167,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2013,
+   "rate_B": 0.85,
+   "pred_uniform": 0.604801,
+   "residual": 0.245199,
+   "se2": 0.0035,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2020,
+   "rate_B": 0.435294,
+   "pred_uniform": 0.532754,
+   "residual": -0.097459,
+   "se2": 0.00565744,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2051,
+   "rate_B": 0.84,
+   "pred_uniform": 0.609023,
+   "residual": 0.230977,
+   "se2": 0.00502857,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2096,
+   "rate_B": 0.775,
+   "pred_uniform": 0.662966,
+   "residual": 0.112034,
+   "se2": 0.004625,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2099,
+   "rate_B": 0.85,
+   "pred_uniform": 0.623057,
+   "residual": 0.226943,
+   "se2": 0.0015,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2100,
+   "rate_B": 0.575,
+   "pred_uniform": 0.719657,
+   "residual": -0.144657,
+   "se2": 0.006625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2107,
+   "rate_B": 0.786667,
+   "pred_uniform": 0.785508,
+   "residual": 0.001159,
+   "se2": 0.00551111,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2108,
+   "rate_B": 0.573333,
+   "pred_uniform": 0.569589,
+   "residual": 0.003744,
+   "se2": 0.00985397,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2115,
+   "rate_B": 0.76,
+   "pred_uniform": 0.802776,
+   "residual": -0.042776,
+   "se2": 0.00731429,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2118,
+   "rate_B": 0.5375,
+   "pred_uniform": 0.642175,
+   "residual": -0.104675,
+   "se2": 0.00657292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2119,
+   "rate_B": 0.8375,
+   "pred_uniform": 0.846488,
+   "residual": -0.008988,
+   "se2": 0.00307292,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2121,
+   "rate_B": 0.275,
+   "pred_uniform": 0.329066,
+   "residual": -0.054066,
+   "se2": 0.00629167,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2122,
+   "rate_B": 0.625,
+   "pred_uniform": 0.70609,
+   "residual": -0.08109,
+   "se2": 0.01229167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2131,
+   "rate_B": 0.225,
+   "pred_uniform": 0.120041,
+   "residual": 0.104959,
+   "se2": 0.00729167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2147,
+   "rate_B": 0.826667,
+   "pred_uniform": 0.762129,
+   "residual": 0.064538,
+   "se2": 0.00680635,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2149,
+   "rate_B": 0.413333,
+   "pred_uniform": 0.408016,
+   "residual": 0.005317,
+   "se2": 0.0112254,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2161,
+   "rate_B": 0.2375,
+   "pred_uniform": 0.239405,
+   "residual": -0.001905,
+   "se2": 0.00473958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2180,
+   "rate_B": 0.2,
+   "pred_uniform": 0.207656,
+   "residual": -0.007656,
+   "se2": 0.00617647,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2184,
+   "rate_B": 0.133333,
+   "pred_uniform": 0.104341,
+   "residual": 0.028993,
+   "se2": 0.00215873,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2207,
+   "rate_B": 0.7,
+   "pred_uniform": 0.650381,
+   "residual": 0.049619,
+   "se2": 0.00466667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2209,
+   "rate_B": 0.6,
+   "pred_uniform": 0.648218,
+   "residual": -0.048218,
+   "se2": 0.00466667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2214,
+   "rate_B": 0.2875,
+   "pred_uniform": 0.272423,
+   "residual": 0.015077,
+   "se2": 0.00765625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2230,
+   "rate_B": 0.929412,
+   "pred_uniform": 0.743458,
+   "residual": 0.185954,
+   "se2": 0.00115917,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2237,
+   "rate_B": 0.223529,
+   "pred_uniform": 0.281725,
+   "residual": -0.058195,
+   "se2": 0.0049654,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2251,
+   "rate_B": 0.6375,
+   "pred_uniform": 0.649689,
+   "residual": -0.012189,
+   "se2": 0.00673958,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2253,
+   "rate_B": 0.188235,
+   "pred_uniform": 0.349225,
+   "residual": -0.16099,
+   "se2": 0.0033737,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2308,
+   "rate_B": 0.6125,
+   "pred_uniform": 0.394685,
+   "residual": 0.217815,
+   "se2": 0.00548958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2321,
+   "rate_B": 0.84,
+   "pred_uniform": 0.822391,
+   "residual": 0.017609,
+   "se2": 0.00198095,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2323,
+   "rate_B": 0.853333,
+   "pred_uniform": 0.905947,
+   "residual": -0.052614,
+   "se2": 0.00284444,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2329,
+   "rate_B": 0.7875,
+   "pred_uniform": 0.701591,
+   "residual": 0.085909,
+   "se2": 0.00682292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2346,
+   "rate_B": 0.175,
+   "pred_uniform": 0.243919,
+   "residual": -0.068919,
+   "se2": 0.00495833,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2366,
+   "rate_B": 0.306667,
+   "pred_uniform": 0.468764,
+   "residual": -0.162097,
+   "se2": 0.01252063,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2376,
+   "rate_B": 0.2625,
+   "pred_uniform": 0.206718,
+   "residual": 0.055782,
+   "se2": 0.00323958,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2378,
+   "rate_B": 0.5625,
+   "pred_uniform": 0.371332,
+   "residual": 0.191168,
+   "se2": 0.00940625,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2381,
+   "rate_B": 0.3875,
+   "pred_uniform": 0.299828,
+   "residual": 0.087672,
+   "se2": 0.00715625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2388,
+   "rate_B": 0.7375,
+   "pred_uniform": 0.71299,
+   "residual": 0.02451,
+   "se2": 0.00823958,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2392,
+   "rate_B": 0.3625,
+   "pred_uniform": 0.47347,
+   "residual": -0.11097,
+   "se2": 0.01073958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2437,
+   "rate_B": 0.775,
+   "pred_uniform": 0.569449,
+   "residual": 0.205551,
+   "se2": 0.00529167,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2438,
+   "rate_B": 0.55,
+   "pred_uniform": 0.344197,
+   "residual": 0.205803,
+   "se2": 0.0065,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2459,
+   "rate_B": 0.25,
+   "pred_uniform": 0.390739,
+   "residual": -0.140739,
+   "se2": 0.00716667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2480,
+   "rate_B": 0.45,
+   "pred_uniform": 0.58456,
+   "residual": -0.13456,
+   "se2": 0.0085,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2487,
+   "rate_B": 0.0625,
+   "pred_uniform": 0.226303,
+   "residual": -0.163803,
+   "se2": 0.00090625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2489,
+   "rate_B": 0.55,
+   "pred_uniform": 0.614384,
+   "residual": -0.064384,
+   "se2": 0.00683333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2502,
+   "rate_B": 0.786667,
+   "pred_uniform": 0.880463,
+   "residual": -0.093796,
+   "se2": 0.00513016,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2513,
+   "rate_B": 0.613333,
+   "pred_uniform": 0.555139,
+   "residual": 0.058194,
+   "se2": 0.01236825,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2515,
+   "rate_B": 0.52,
+   "pred_uniform": 0.561064,
+   "residual": -0.041064,
+   "se2": 0.0071619,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2519,
+   "rate_B": 0.84,
+   "pred_uniform": 0.776543,
+   "residual": 0.063457,
+   "se2": 0.00388571,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2526,
+   "rate_B": 0.333333,
+   "pred_uniform": 0.380572,
+   "residual": -0.047238,
+   "se2": 0.00863492,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2540,
+   "rate_B": 0.1375,
+   "pred_uniform": 0.143318,
+   "residual": -0.005818,
+   "se2": 0.00457292,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2549,
+   "rate_B": 0.517647,
+   "pred_uniform": 0.718998,
+   "residual": -0.201351,
+   "se2": 0.00531142,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2561,
+   "rate_B": 0.48,
+   "pred_uniform": 0.34738,
+   "residual": 0.13262,
+   "se2": 0.00982857,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2565,
+   "rate_B": 0.317647,
+   "pred_uniform": 0.534344,
+   "residual": -0.216697,
+   "se2": 0.00560554,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2733,
+   "rate_B": 0.9125,
+   "pred_uniform": 0.847134,
+   "residual": 0.065366,
+   "se2": 0.00365625,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2741,
+   "rate_B": 0.758654,
+   "pred_uniform": 0.554913,
+   "residual": 0.203741,
+   "se2": 0.00783771,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2780,
+   "rate_B": 0.775,
+   "pred_uniform": 0.667241,
+   "residual": 0.107759,
+   "se2": 0.005625,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2786,
+   "rate_B": 0.3,
+   "pred_uniform": 0.234064,
+   "residual": 0.065936,
+   "se2": 0.00566667,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2836,
+   "rate_B": 0.6375,
+   "pred_uniform": 0.697474,
+   "residual": -0.059974,
+   "se2": 0.01140625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2839,
+   "rate_B": 0.50303,
+   "pred_uniform": 0.580015,
+   "residual": -0.076985,
+   "se2": 0.00410009,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2849,
+   "rate_B": 0.375,
+   "pred_uniform": 0.225507,
+   "residual": 0.149493,
+   "se2": 0.00795833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2876,
+   "rate_B": 0.1375,
+   "pred_uniform": 0.295115,
+   "residual": -0.157615,
+   "se2": 0.00523958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2882,
+   "rate_B": 0.8125,
+   "pred_uniform": 0.746893,
+   "residual": 0.065607,
+   "se2": 0.00715625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2884,
+   "rate_B": 0.84,
+   "pred_uniform": 0.804259,
+   "residual": 0.035741,
+   "se2": 0.00274286,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2912,
+   "rate_B": 0.68,
+   "pred_uniform": 0.676431,
+   "residual": 0.003569,
+   "se2": 0.00754286,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2969,
+   "rate_B": 0.7875,
+   "pred_uniform": 0.717578,
+   "residual": 0.069922,
+   "se2": 0.00815625,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 2982,
+   "rate_B": 0.6125,
+   "pred_uniform": 0.661605,
+   "residual": -0.049105,
+   "se2": 0.0052369,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3016,
+   "rate_B": 0.733333,
+   "pred_uniform": 0.714044,
+   "residual": 0.01929,
+   "se2": 0.00825397,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3022,
+   "rate_B": 0.528409,
+   "pred_uniform": 0.474088,
+   "residual": 0.054321,
+   "se2": 0.00905708,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3055,
+   "rate_B": 0.925,
+   "pred_uniform": 0.784085,
+   "residual": 0.140915,
+   "se2": 0.00095833,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3066,
+   "rate_B": 0.92,
+   "pred_uniform": 0.746823,
+   "residual": 0.173177,
+   "se2": 0.00144762,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3073,
+   "rate_B": 0.971875,
+   "pred_uniform": 0.848263,
+   "residual": 0.123612,
+   "se2": 0.00037435,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3075,
+   "rate_B": 0.85,
+   "pred_uniform": 0.784266,
+   "residual": 0.065734,
+   "se2": 0.00316667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3076,
+   "rate_B": 0.306667,
+   "pred_uniform": 0.404832,
+   "residual": -0.098165,
+   "se2": 0.00680635,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3114,
+   "rate_B": 0.329412,
+   "pred_uniform": 0.28383,
+   "residual": 0.045582,
+   "se2": 0.00615917,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3120,
+   "rate_B": 0.8,
+   "pred_uniform": 0.631805,
+   "residual": 0.168195,
+   "se2": 0.00382353,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3123,
+   "rate_B": 0.882353,
+   "pred_uniform": 0.693411,
+   "residual": 0.188942,
+   "se2": 0.00354671,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3134,
+   "rate_B": 0.85,
+   "pred_uniform": 0.724423,
+   "residual": 0.125577,
+   "se2": 0.00383333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3143,
+   "rate_B": 0.775,
+   "pred_uniform": 0.672086,
+   "residual": 0.102914,
+   "se2": 0.00895833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3159,
+   "rate_B": 0.746667,
+   "pred_uniform": 0.720629,
+   "residual": 0.026038,
+   "se2": 0.00741587,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3258,
+   "rate_B": 0.305882,
+   "pred_uniform": 0.363026,
+   "residual": -0.057144,
+   "se2": 0.00885813,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3260,
+   "rate_B": 0.835294,
+   "pred_uniform": 0.78164,
+   "residual": 0.053654,
+   "se2": 0.00536332,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3278,
+   "rate_B": 0.8,
+   "pred_uniform": 0.760665,
+   "residual": 0.039335,
+   "se2": 0.004,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3285,
+   "rate_B": 0.575,
+   "pred_uniform": 0.554072,
+   "residual": 0.020928,
+   "se2": 0.00795833,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3291,
+   "rate_B": 0.325,
+   "pred_uniform": 0.248762,
+   "residual": 0.076238,
+   "se2": 0.00895833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3322,
+   "rate_B": 0.6625,
+   "pred_uniform": 0.659009,
+   "residual": 0.003491,
+   "se2": 0.00623958,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3366,
+   "rate_B": 0.8,
+   "pred_uniform": 0.597568,
+   "residual": 0.202432,
+   "se2": 0.00333333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3371,
+   "rate_B": 0.3,
+   "pred_uniform": 0.334054,
+   "residual": -0.034054,
+   "se2": 0.00766667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3375,
+   "rate_B": 0.364706,
+   "pred_uniform": 0.429346,
+   "residual": -0.06464,
+   "se2": 0.00771626,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3379,
+   "rate_B": 0.4,
+   "pred_uniform": 0.504256,
+   "residual": -0.104256,
+   "se2": 0.00705882,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3451,
+   "rate_B": 0.6625,
+   "pred_uniform": 0.793523,
+   "residual": -0.131023,
+   "se2": 0.00723958,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3479,
+   "rate_B": 0.5625,
+   "pred_uniform": 0.627812,
+   "residual": -0.065312,
+   "se2": 0.00673958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3487,
+   "rate_B": 0.7375,
+   "pred_uniform": 0.650433,
+   "residual": 0.087067,
+   "se2": 0.00757292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3489,
+   "rate_B": 0.493333,
+   "pred_uniform": 0.584496,
+   "residual": -0.091163,
+   "se2": 0.00871111,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3495,
+   "rate_B": 0.4,
+   "pred_uniform": 0.331104,
+   "residual": 0.068896,
+   "se2": 0.00882353,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3565,
+   "rate_B": 0.65,
+   "pred_uniform": 0.505796,
+   "residual": 0.144204,
+   "se2": 0.00716667,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3569,
+   "rate_B": 0.7625,
+   "pred_uniform": 0.715773,
+   "residual": 0.046727,
+   "se2": 0.00473958,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3573,
+   "rate_B": 0.588235,
+   "pred_uniform": 0.686771,
+   "residual": -0.098535,
+   "se2": 0.00513841,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3620,
+   "rate_B": 0.773333,
+   "pred_uniform": 0.672292,
+   "residual": 0.101042,
+   "se2": 0.00452063,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3627,
+   "rate_B": 0.7625,
+   "pred_uniform": 0.737976,
+   "residual": 0.024524,
+   "se2": 0.00707292,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3630,
+   "rate_B": 0.8125,
+   "pred_uniform": 0.680349,
+   "residual": 0.132151,
+   "se2": 0.00482292,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3643,
+   "rate_B": 0.31634,
+   "pred_uniform": 0.49785,
+   "residual": -0.18151,
+   "se2": 0.00611666,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3648,
+   "rate_B": 0.325,
+   "pred_uniform": 0.499012,
+   "residual": -0.174012,
+   "se2": 0.00729167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3658,
+   "rate_B": 0.3625,
+   "pred_uniform": 0.374059,
+   "residual": -0.011559,
+   "se2": 0.00907292,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3670,
+   "rate_B": 0.675,
+   "pred_uniform": 0.779827,
+   "residual": -0.104827,
+   "se2": 0.005625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3704,
+   "rate_B": 0.670588,
+   "pred_uniform": 0.772085,
+   "residual": -0.101496,
+   "se2": 0.01115917,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3705,
+   "rate_B": 0.622222,
+   "pred_uniform": 0.51738,
+   "residual": 0.104842,
+   "se2": 0.00702977,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3709,
+   "rate_B": 0.529412,
+   "pred_uniform": 0.264627,
+   "residual": 0.264785,
+   "se2": 0.00733564,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3711,
+   "rate_B": 0.223529,
+   "pred_uniform": 0.245008,
+   "residual": -0.021478,
+   "se2": 0.0049654,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3713,
+   "rate_B": 0.7875,
+   "pred_uniform": 0.860376,
+   "residual": -0.072876,
+   "se2": 0.00382292,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3714,
+   "rate_B": 0.625,
+   "pred_uniform": 0.46975,
+   "residual": 0.15525,
+   "se2": 0.005625,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3729,
+   "rate_B": 0.3125,
+   "pred_uniform": 0.454528,
+   "residual": -0.142028,
+   "se2": 0.00732292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3731,
+   "rate_B": 0.8375,
+   "pred_uniform": 0.675292,
+   "residual": 0.162208,
+   "se2": 0.00240625,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3733,
+   "rate_B": 0.6125,
+   "pred_uniform": 0.712079,
+   "residual": -0.099579,
+   "se2": 0.00815625,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3745,
+   "rate_B": 0.15,
+   "pred_uniform": 0.405459,
+   "residual": -0.255459,
+   "se2": 0.00516667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3830,
+   "rate_B": 0.4125,
+   "pred_uniform": 0.558007,
+   "residual": -0.145507,
+   "se2": 0.00948958,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3837,
+   "rate_B": 0.764706,
+   "pred_uniform": 0.742467,
+   "residual": 0.022239,
+   "se2": 0.00624567,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3877,
+   "rate_B": 0.373333,
+   "pred_uniform": 0.429935,
+   "residual": -0.056601,
+   "se2": 0.00871111,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3888,
+   "rate_B": 0.180882,
+   "pred_uniform": 0.379954,
+   "residual": -0.199071,
+   "se2": 0.00501254,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3889,
+   "rate_B": 0.775,
+   "pred_uniform": 0.744064,
+   "residual": 0.030936,
+   "se2": 0.00729167,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3925,
+   "rate_B": 0.555556,
+   "pred_uniform": 0.626573,
+   "residual": -0.071017,
+   "se2": 0.00553086,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3933,
+   "rate_B": 0.258824,
+   "pred_uniform": 0.298805,
+   "residual": -0.039982,
+   "se2": 0.00404844,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3937,
+   "rate_B": 0.894118,
+   "pred_uniform": 0.803126,
+   "residual": 0.090992,
+   "se2": 0.00179931,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3983,
+   "rate_B": 0.6625,
+   "pred_uniform": 0.57582,
+   "residual": 0.08668,
+   "se2": 0.00657292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 3998,
+   "rate_B": 0.580603,
+   "pred_uniform": 0.566242,
+   "residual": 0.014361,
+   "se2": 0.00667508,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4000,
+   "rate_B": 0.357895,
+   "pred_uniform": 0.317718,
+   "residual": 0.040176,
+   "se2": 0.00715297,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4010,
+   "rate_B": 0.44,
+   "pred_uniform": 0.318915,
+   "residual": 0.121085,
+   "se2": 0.01188571,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4016,
+   "rate_B": 0.746667,
+   "pred_uniform": 0.73645,
+   "residual": 0.010217,
+   "se2": 0.00665397,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4019,
+   "rate_B": 0.8625,
+   "pred_uniform": 0.594696,
+   "residual": 0.267804,
+   "se2": 0.00390625,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4025,
+   "rate_B": 0.826667,
+   "pred_uniform": 0.815449,
+   "residual": 0.011217,
+   "se2": 0.0064254,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4044,
+   "rate_B": 0.5875,
+   "pred_uniform": 0.532858,
+   "residual": 0.054642,
+   "se2": 0.00915625,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4092,
+   "rate_B": 0.875,
+   "pred_uniform": 0.858989,
+   "residual": 0.016011,
+   "se2": 0.003625,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4102,
+   "rate_B": 0.625,
+   "pred_uniform": 0.698727,
+   "residual": -0.073727,
+   "se2": 0.006625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4108,
+   "rate_B": 0.475,
+   "pred_uniform": 0.50136,
+   "residual": -0.02636,
+   "se2": 0.01029167,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4110,
+   "rate_B": 0.2125,
+   "pred_uniform": 0.082173,
+   "residual": 0.130327,
+   "se2": 0.00582292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4128,
+   "rate_B": 0.2625,
+   "pred_uniform": 0.187465,
+   "residual": 0.075035,
+   "se2": 0.00490625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4129,
+   "rate_B": 0.7625,
+   "pred_uniform": 0.792757,
+   "residual": -0.030257,
+   "se2": 0.00440625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4135,
+   "rate_B": 0.7625,
+   "pred_uniform": 0.723743,
+   "residual": 0.038757,
+   "se2": 0.00473958,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4143,
+   "rate_B": 0.1875,
+   "pred_uniform": 0.54911,
+   "residual": -0.36161,
+   "se2": 0.00548958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4157,
+   "rate_B": 0.906667,
+   "pred_uniform": 0.803046,
+   "residual": 0.10362,
+   "se2": 0.00223492,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4180,
+   "rate_B": 0.8,
+   "pred_uniform": 0.716867,
+   "residual": 0.083133,
+   "se2": 0.004,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4187,
+   "rate_B": 0.725,
+   "pred_uniform": 0.644386,
+   "residual": 0.080614,
+   "se2": 0.00595833,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4195,
+   "rate_B": 0.45,
+   "pred_uniform": 0.327831,
+   "residual": 0.122169,
+   "se2": 0.0065,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4196,
+   "rate_B": 0.675,
+   "pred_uniform": 0.684915,
+   "residual": -0.009915,
+   "se2": 0.006625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4197,
+   "rate_B": 0.75,
+   "pred_uniform": 0.782414,
+   "residual": -0.032414,
+   "se2": 0.0055,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4198,
+   "rate_B": 0.8,
+   "pred_uniform": 0.85598,
+   "residual": -0.05598,
+   "se2": 0.004,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4215,
+   "rate_B": 0.3625,
+   "pred_uniform": 0.406039,
+   "residual": -0.043539,
+   "se2": 0.01207292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4220,
+   "rate_B": 0.3625,
+   "pred_uniform": 0.321729,
+   "residual": 0.040771,
+   "se2": 0.00940625,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4293,
+   "rate_B": 0.786667,
+   "pred_uniform": 0.686634,
+   "residual": 0.100032,
+   "se2": 0.00589206,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4318,
+   "rate_B": 0.093333,
+   "pred_uniform": 0.185759,
+   "residual": -0.092425,
+   "se2": 0.00299683,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4320,
+   "rate_B": 0.48,
+   "pred_uniform": 0.550853,
+   "residual": -0.070853,
+   "se2": 0.01173333,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4326,
+   "rate_B": 0.591346,
+   "pred_uniform": 0.615605,
+   "residual": -0.024259,
+   "se2": 0.00674156,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4334,
+   "rate_B": 0.813333,
+   "pred_uniform": 0.742404,
+   "residual": 0.07093,
+   "se2": 0.0032254,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4339,
+   "rate_B": 0.598214,
+   "pred_uniform": 0.693587,
+   "residual": -0.095372,
+   "se2": 0.00666986,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4346,
+   "rate_B": 0.2625,
+   "pred_uniform": 0.309236,
+   "residual": -0.046736,
+   "se2": 0.00523958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4351,
+   "rate_B": 0.1375,
+   "pred_uniform": 0.119341,
+   "residual": 0.018159,
+   "se2": 0.00457292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4366,
+   "rate_B": 0.893333,
+   "pred_uniform": 0.783304,
+   "residual": 0.110029,
+   "se2": 0.00223492,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4385,
+   "rate_B": 0.4625,
+   "pred_uniform": 0.362109,
+   "residual": 0.100391,
+   "se2": 0.00790625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4387,
+   "rate_B": 0.426667,
+   "pred_uniform": 0.517058,
+   "residual": -0.090391,
+   "se2": 0.00794921,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4396,
+   "rate_B": 0.1375,
+   "pred_uniform": 0.223177,
+   "residual": -0.085677,
+   "se2": 0.00357292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4455,
+   "rate_B": 0.509677,
+   "pred_uniform": 0.664863,
+   "residual": -0.155185,
+   "se2": 0.00351301,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4459,
+   "rate_B": 0.6875,
+   "pred_uniform": 0.746473,
+   "residual": -0.058973,
+   "se2": 0.00932292,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4471,
+   "rate_B": 0.802083,
+   "pred_uniform": 0.799342,
+   "residual": 0.002741,
+   "se2": 0.00800434,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4477,
+   "rate_B": 0.875,
+   "pred_uniform": 0.785603,
+   "residual": 0.089397,
+   "se2": 0.00329167,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4484,
+   "rate_B": 0.426667,
+   "pred_uniform": 0.488917,
+   "residual": -0.06225,
+   "se2": 0.00756825,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4495,
+   "rate_B": 0.825,
+   "pred_uniform": 0.713519,
+   "residual": 0.111481,
+   "se2": 0.00329167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4502,
+   "rate_B": 0.4125,
+   "pred_uniform": 0.31549,
+   "residual": 0.09701,
+   "se2": 0.01048958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4503,
+   "rate_B": 0.15,
+   "pred_uniform": 0.13526,
+   "residual": 0.01474,
+   "se2": 0.00316667,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4515,
+   "rate_B": 0.3875,
+   "pred_uniform": 0.38969,
+   "residual": -0.00219,
+   "se2": 0.00715625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4526,
+   "rate_B": 0.3625,
+   "pred_uniform": 0.554559,
+   "residual": -0.192059,
+   "se2": 0.00940625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4571,
+   "rate_B": 0.234074,
+   "pred_uniform": 0.355636,
+   "residual": -0.121562,
+   "se2": 0.00738326,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4579,
+   "rate_B": 0.6875,
+   "pred_uniform": 0.648005,
+   "residual": 0.039495,
+   "se2": 0.01032292,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4581,
+   "rate_B": 0.475,
+   "pred_uniform": 0.372436,
+   "residual": 0.102564,
+   "se2": 0.01129167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4590,
+   "rate_B": 0.575,
+   "pred_uniform": 0.77129,
+   "residual": -0.19629,
+   "se2": 0.008625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4593,
+   "rate_B": 0.375,
+   "pred_uniform": 0.302487,
+   "residual": 0.072513,
+   "se2": 0.01129167,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4608,
+   "rate_B": 0.4625,
+   "pred_uniform": 0.568612,
+   "residual": -0.106112,
+   "se2": 0.00957292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4615,
+   "rate_B": 0.6625,
+   "pred_uniform": 0.716482,
+   "residual": -0.053982,
+   "se2": 0.00890625,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4618,
+   "rate_B": 0.1875,
+   "pred_uniform": 0.268963,
+   "residual": -0.081463,
+   "se2": 0.00382292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4649,
+   "rate_B": 0.547368,
+   "pred_uniform": 0.390656,
+   "residual": 0.156713,
+   "se2": 0.00604494,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4670,
+   "rate_B": 0.264474,
+   "pred_uniform": 0.480584,
+   "residual": -0.216111,
+   "se2": 0.0040399,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4682,
+   "rate_B": 0.375,
+   "pred_uniform": 0.277418,
+   "residual": 0.097582,
+   "se2": 0.00895833,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4692,
+   "rate_B": 0.573333,
+   "pred_uniform": 0.537672,
+   "residual": 0.035661,
+   "se2": 0.00680635,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4696,
+   "rate_B": 0.493333,
+   "pred_uniform": 0.592515,
+   "residual": -0.099182,
+   "se2": 0.00909206,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4703,
+   "rate_B": 0.075,
+   "pred_uniform": 0.183446,
+   "residual": -0.108446,
+   "se2": 0.00195833,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4707,
+   "rate_B": 0.529167,
+   "pred_uniform": 0.500205,
+   "residual": 0.028962,
+   "se2": 0.01035069,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4711,
+   "rate_B": 0.1125,
+   "pred_uniform": 0.182059,
+   "residual": -0.069559,
+   "se2": 0.00332292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4741,
+   "rate_B": 0.626667,
+   "pred_uniform": 0.701988,
+   "residual": -0.075321,
+   "se2": 0.00794921,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4742,
+   "rate_B": 0.48,
+   "pred_uniform": 0.668927,
+   "residual": -0.188927,
+   "se2": 0.00830476,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4755,
+   "rate_B": 0.666667,
+   "pred_uniform": 0.652133,
+   "residual": 0.014534,
+   "se2": 0.00901587,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4760,
+   "rate_B": 0.175,
+   "pred_uniform": 0.23451,
+   "residual": -0.05951,
+   "se2": 0.00629167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4761,
+   "rate_B": 0.455682,
+   "pred_uniform": 0.617205,
+   "residual": -0.161523,
+   "se2": 0.00852471,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4779,
+   "rate_B": 0.85,
+   "pred_uniform": 0.753126,
+   "residual": 0.096874,
+   "se2": 0.00316667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4789,
+   "rate_B": 0.6375,
+   "pred_uniform": 0.674213,
+   "residual": -0.036713,
+   "se2": 0.00907292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4792,
+   "rate_B": 0.225,
+   "pred_uniform": 0.497677,
+   "residual": -0.272677,
+   "se2": 0.00729167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4798,
+   "rate_B": 0.7625,
+   "pred_uniform": 0.727958,
+   "residual": 0.034542,
+   "se2": 0.00740625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4799,
+   "rate_B": 0.825,
+   "pred_uniform": 0.668233,
+   "residual": 0.156767,
+   "se2": 0.00495833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4808,
+   "rate_B": 0.8625,
+   "pred_uniform": 0.813815,
+   "residual": 0.048685,
+   "se2": 0.00323958,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4818,
+   "rate_B": 0.706667,
+   "pred_uniform": 0.682556,
+   "residual": 0.024111,
+   "se2": 0.00909206,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4832,
+   "rate_B": 0.760428,
+   "pred_uniform": 0.641769,
+   "residual": 0.118659,
+   "se2": 0.00595099,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4833,
+   "rate_B": 0.529412,
+   "pred_uniform": 0.400755,
+   "residual": 0.128656,
+   "se2": 0.00880623,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4875,
+   "rate_B": 0.186667,
+   "pred_uniform": 0.26205,
+   "residual": -0.075383,
+   "se2": 0.00551111,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4881,
+   "rate_B": 0.8125,
+   "pred_uniform": 0.661143,
+   "residual": 0.151357,
+   "se2": 0.00748958,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4898,
+   "rate_B": 0.517647,
+   "pred_uniform": 0.64233,
+   "residual": -0.124683,
+   "se2": 0.00678201,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4903,
+   "rate_B": 0.529412,
+   "pred_uniform": 0.530663,
+   "residual": -0.001251,
+   "se2": 0.00733564,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4909,
+   "rate_B": 0.8,
+   "pred_uniform": 0.742517,
+   "residual": 0.057483,
+   "se2": 0.00647059,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4910,
+   "rate_B": 0.733333,
+   "pred_uniform": 0.633362,
+   "residual": 0.099971,
+   "se2": 0.00673016,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4925,
+   "rate_B": 0.65,
+   "pred_uniform": 0.776628,
+   "residual": -0.126628,
+   "se2": 0.00583333,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4928,
+   "rate_B": 0.506667,
+   "pred_uniform": 0.454527,
+   "residual": 0.052139,
+   "se2": 0.00985397,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 4932,
+   "rate_B": 0.066667,
+   "pred_uniform": 0.200495,
+   "residual": -0.133829,
+   "se2": 0.00177778,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5002,
+   "rate_B": 0.1875,
+   "pred_uniform": 0.206589,
+   "residual": -0.019089,
+   "se2": 0.00548958,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5003,
+   "rate_B": 0.8,
+   "pred_uniform": 0.731764,
+   "residual": 0.068236,
+   "se2": 0.00666667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5020,
+   "rate_B": 0.1875,
+   "pred_uniform": 0.183399,
+   "residual": 0.004101,
+   "se2": 0.00615625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5021,
+   "rate_B": 0.7125,
+   "pred_uniform": 0.779032,
+   "residual": -0.066532,
+   "se2": 0.00532292,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5022,
+   "rate_B": 0.575,
+   "pred_uniform": 0.720018,
+   "residual": -0.145018,
+   "se2": 0.011625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5042,
+   "rate_B": 0.893333,
+   "pred_uniform": 0.747683,
+   "residual": 0.145651,
+   "se2": 0.00185397,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5101,
+   "rate_B": 0.775,
+   "pred_uniform": 0.784335,
+   "residual": -0.009335,
+   "se2": 0.00729167,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5102,
+   "rate_B": 0.1125,
+   "pred_uniform": 0.147515,
+   "residual": -0.035015,
+   "se2": 0.00265625,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5109,
+   "rate_B": 0.333333,
+   "pred_uniform": 0.385175,
+   "residual": -0.051841,
+   "se2": 0.00863492,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5140,
+   "rate_B": 0.3375,
+   "pred_uniform": 0.402232,
+   "residual": -0.064732,
+   "se2": 0.00690625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5158,
+   "rate_B": 0.757647,
+   "pred_uniform": 0.806304,
+   "residual": -0.048657,
+   "se2": 0.00692542,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5160,
+   "rate_B": 0.72,
+   "pred_uniform": 0.61403,
+   "residual": 0.10597,
+   "se2": 0.0064,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5166,
+   "rate_B": 0.55,
+   "pred_uniform": 0.483109,
+   "residual": 0.066891,
+   "se2": 0.0085,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5176,
+   "rate_B": 0.625,
+   "pred_uniform": 0.698881,
+   "residual": -0.073881,
+   "se2": 0.00795833,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5178,
+   "rate_B": 0.506667,
+   "pred_uniform": 0.658238,
+   "residual": -0.151571,
+   "se2": 0.01290159,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5184,
+   "rate_B": 0.693333,
+   "pred_uniform": 0.535375,
+   "residual": 0.157958,
+   "se2": 0.00604444,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5203,
+   "rate_B": 0.247059,
+   "pred_uniform": 0.450578,
+   "residual": -0.203519,
+   "se2": 0.00750865,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5210,
+   "rate_B": 0.564706,
+   "pred_uniform": 0.574089,
+   "residual": -0.009384,
+   "se2": 0.01036332,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5214,
+   "rate_B": 0.8625,
+   "pred_uniform": 0.878755,
+   "residual": -0.016255,
+   "se2": 0.00323958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5241,
+   "rate_B": 0.675,
+   "pred_uniform": 0.643667,
+   "residual": 0.031333,
+   "se2": 0.007625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5244,
+   "rate_B": 0.6375,
+   "pred_uniform": 0.587705,
+   "residual": 0.049795,
+   "se2": 0.00540625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5249,
+   "rate_B": 0.0375,
+   "pred_uniform": 0.12757,
+   "residual": -0.09007,
+   "se2": 0.00073958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5254,
+   "rate_B": 0.517647,
+   "pred_uniform": 0.464316,
+   "residual": 0.053331,
+   "se2": 0.00737024,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5256,
+   "rate_B": 0.388235,
+   "pred_uniform": 0.336106,
+   "residual": 0.05213,
+   "se2": 0.00602076,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5264,
+   "rate_B": 0.875,
+   "pred_uniform": 0.85088,
+   "residual": 0.02412,
+   "se2": 0.00229167,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5329,
+   "rate_B": 0.588235,
+   "pred_uniform": 0.616023,
+   "residual": -0.027788,
+   "se2": 0.00778547,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5332,
+   "rate_B": 0.573333,
+   "pred_uniform": 0.706317,
+   "residual": -0.132984,
+   "se2": 0.01099683,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5349,
+   "rate_B": 0.986667,
+   "pred_uniform": 0.789338,
+   "residual": 0.197329,
+   "se2": 0.00017778,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5409,
+   "rate_B": 0.725,
+   "pred_uniform": 0.708306,
+   "residual": 0.016694,
+   "se2": 0.00895833,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5416,
+   "rate_B": 0.226667,
+   "pred_uniform": 0.367756,
+   "residual": -0.141089,
+   "se2": 0.00566349,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5456,
+   "rate_B": 0.125,
+   "pred_uniform": 0.10815,
+   "residual": 0.01685,
+   "se2": 0.002625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5470,
+   "rate_B": 0.788889,
+   "pred_uniform": 0.690545,
+   "residual": 0.098344,
+   "se2": 0.00482934,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5474,
+   "rate_B": 0.544444,
+   "pred_uniform": 0.639095,
+   "residual": -0.094651,
+   "se2": 0.0077923,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5486,
+   "rate_B": 0.573333,
+   "pred_uniform": 0.570931,
+   "residual": 0.002402,
+   "se2": 0.00756825,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5499,
+   "rate_B": 0.816667,
+   "pred_uniform": 0.739004,
+   "residual": 0.077662,
+   "se2": 0.00472222,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5505,
+   "rate_B": 0.166667,
+   "pred_uniform": 0.146826,
+   "residual": 0.019841,
+   "se2": 0.00555556,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5525,
+   "rate_B": 0.8375,
+   "pred_uniform": 0.74742,
+   "residual": 0.09008,
+   "se2": 0.00573958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5528,
+   "rate_B": 0.1875,
+   "pred_uniform": 0.28223,
+   "residual": -0.09473,
+   "se2": 0.00315625,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5531,
+   "rate_B": 0.5375,
+   "pred_uniform": 0.542352,
+   "residual": -0.004852,
+   "se2": 0.00957292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5539,
+   "rate_B": 0.1375,
+   "pred_uniform": 0.139563,
+   "residual": -0.002063,
+   "se2": 0.00323958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5562,
+   "rate_B": 0.625,
+   "pred_uniform": 0.66551,
+   "residual": -0.04051,
+   "se2": 0.00895833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5576,
+   "rate_B": 0.625,
+   "pred_uniform": 0.668065,
+   "residual": -0.043065,
+   "se2": 0.009625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5589,
+   "rate_B": 0.306667,
+   "pred_uniform": 0.307145,
+   "residual": -0.000479,
+   "se2": 0.00833016,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5595,
+   "rate_B": 0.85,
+   "pred_uniform": 0.825301,
+   "residual": 0.024699,
+   "se2": 0.00416667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5597,
+   "rate_B": 0.7125,
+   "pred_uniform": 0.789295,
+   "residual": -0.076795,
+   "se2": 0.00465625,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5604,
+   "rate_B": 0.65,
+   "pred_uniform": 0.675183,
+   "residual": -0.025183,
+   "se2": 0.0075,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5630,
+   "rate_B": 0.6,
+   "pred_uniform": 0.711516,
+   "residual": -0.111516,
+   "se2": 0.008,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5658,
+   "rate_B": 0.866667,
+   "pred_uniform": 0.762957,
+   "residual": 0.10371,
+   "se2": 0.00444444,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5693,
+   "rate_B": 0.32,
+   "pred_uniform": 0.347179,
+   "residual": -0.027179,
+   "se2": 0.00982857,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5752,
+   "rate_B": 0.2875,
+   "pred_uniform": 0.149113,
+   "residual": 0.138387,
+   "se2": 0.01098958,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5759,
+   "rate_B": 0.435294,
+   "pred_uniform": 0.450038,
+   "residual": -0.014743,
+   "se2": 0.01124567,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5763,
+   "rate_B": 0.835294,
+   "pred_uniform": 0.73634,
+   "residual": 0.098954,
+   "se2": 0.00448097,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5771,
+   "rate_B": 0.830065,
+   "pred_uniform": 0.766854,
+   "residual": 0.063212,
+   "se2": 0.00367209,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5777,
+   "rate_B": 0.4625,
+   "pred_uniform": 0.646456,
+   "residual": -0.183956,
+   "se2": 0.00890625,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5785,
+   "rate_B": 0.2875,
+   "pred_uniform": 0.404132,
+   "residual": -0.116632,
+   "se2": 0.00765625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5786,
+   "rate_B": 0.8625,
+   "pred_uniform": 0.597947,
+   "residual": 0.264553,
+   "se2": 0.00223958,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5794,
+   "rate_B": 0.7375,
+   "pred_uniform": 0.575657,
+   "residual": 0.161843,
+   "se2": 0.00757292,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5797,
+   "rate_B": 0.8875,
+   "pred_uniform": 0.792395,
+   "residual": 0.095105,
+   "se2": 0.00365625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5802,
+   "rate_B": 0.75,
+   "pred_uniform": 0.681357,
+   "residual": 0.068643,
+   "se2": 0.00716667,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5808,
+   "rate_B": 0.25,
+   "pred_uniform": 0.323569,
+   "residual": -0.073569,
+   "se2": 0.01016667,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5816,
+   "rate_B": 0.4375,
+   "pred_uniform": 0.349272,
+   "residual": 0.088228,
+   "se2": 0.00940625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5827,
+   "rate_B": 0.05,
+   "pred_uniform": 0.173296,
+   "residual": -0.123296,
+   "se2": 0.0005,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5858,
+   "rate_B": 0.5875,
+   "pred_uniform": 0.607151,
+   "residual": -0.019651,
+   "se2": 0.00815625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5862,
+   "rate_B": 0.7125,
+   "pred_uniform": 0.590321,
+   "residual": 0.122179,
+   "se2": 0.00532292,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5874,
+   "rate_B": 0.55,
+   "pred_uniform": 0.532785,
+   "residual": 0.017215,
+   "se2": 0.00983333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5894,
+   "rate_B": 0.45,
+   "pred_uniform": 0.582255,
+   "residual": -0.132255,
+   "se2": 0.00616667,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5944,
+   "rate_B": 0.7875,
+   "pred_uniform": 0.684343,
+   "residual": 0.103157,
+   "se2": 0.00582292,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5958,
+   "rate_B": 0.475,
+   "pred_uniform": 0.643028,
+   "residual": -0.168028,
+   "se2": 0.013625,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5963,
+   "rate_B": 0.453333,
+   "pred_uniform": 0.739484,
+   "residual": -0.28615,
+   "se2": 0.01008254,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 5966,
+   "rate_B": 0.666667,
+   "pred_uniform": 0.601497,
+   "residual": 0.06517,
+   "se2": 0.01206349,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6018,
+   "rate_B": 0.706667,
+   "pred_uniform": 0.746348,
+   "residual": -0.039681,
+   "se2": 0.00566349,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6034,
+   "rate_B": 0.586667,
+   "pred_uniform": 0.716525,
+   "residual": -0.129858,
+   "se2": 0.00627302,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6076,
+   "rate_B": 0.32,
+   "pred_uniform": 0.292992,
+   "residual": 0.027008,
+   "se2": 0.00868571,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6096,
+   "rate_B": 0.826667,
+   "pred_uniform": 0.660923,
+   "residual": 0.165744,
+   "se2": 0.00375873,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6097,
+   "rate_B": 0.76,
+   "pred_uniform": 0.592528,
+   "residual": 0.167472,
+   "se2": 0.00731429,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6099,
+   "rate_B": 0.453333,
+   "pred_uniform": 0.518819,
+   "residual": -0.065485,
+   "se2": 0.01008254,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6129,
+   "rate_B": 0.4875,
+   "pred_uniform": 0.226681,
+   "residual": 0.260819,
+   "se2": 0.00632292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6148,
+   "rate_B": 0.44,
+   "pred_uniform": 0.570661,
+   "residual": -0.130661,
+   "se2": 0.00807619,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6176,
+   "rate_B": 0.906667,
+   "pred_uniform": 0.845934,
+   "residual": 0.060733,
+   "se2": 0.00299683,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6194,
+   "rate_B": 0.5875,
+   "pred_uniform": 0.579731,
+   "residual": 0.007769,
+   "se2": 0.00948958,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6197,
+   "rate_B": 0.5625,
+   "pred_uniform": 0.639147,
+   "residual": -0.076647,
+   "se2": 0.00907292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6202,
+   "rate_B": 0.725,
+   "pred_uniform": 0.577626,
+   "residual": 0.147374,
+   "se2": 0.00895833,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6217,
+   "rate_B": 0.875,
+   "pred_uniform": 0.692634,
+   "residual": 0.182366,
+   "se2": 0.004625,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6228,
+   "rate_B": 0.6,
+   "pred_uniform": 0.384056,
+   "residual": 0.215944,
+   "se2": 0.01104762,
+   "n_outcomes_B": 3
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6238,
+   "rate_B": 0.68,
+   "pred_uniform": 0.632419,
+   "residual": 0.047581,
+   "se2": 0.0064,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6261,
+   "rate_B": 0.732292,
+   "pred_uniform": 0.763865,
+   "residual": -0.031573,
+   "se2": 0.00608442,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6264,
+   "rate_B": 0.68,
+   "pred_uniform": 0.748476,
+   "residual": -0.068476,
+   "se2": 0.00601905,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6265,
+   "rate_B": 0.826667,
+   "pred_uniform": 0.886964,
+   "residual": -0.060297,
+   "se2": 0.00604444,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6309,
+   "rate_B": 0.8,
+   "pred_uniform": 0.737991,
+   "residual": 0.062009,
+   "se2": 0.00419048,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6319,
+   "rate_B": 0.373333,
+   "pred_uniform": 0.322047,
+   "residual": 0.051286,
+   "se2": 0.00833016,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6330,
+   "rate_B": 0.16,
+   "pred_uniform": 0.099035,
+   "residual": 0.060965,
+   "se2": 0.00350476,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6433,
+   "rate_B": 0.24,
+   "pred_uniform": 0.20757,
+   "residual": 0.03243,
+   "se2": 0.00579048,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6448,
+   "rate_B": 0.444167,
+   "pred_uniform": 0.613662,
+   "residual": -0.169496,
+   "se2": 0.00351391,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6494,
+   "rate_B": 0.829167,
+   "pred_uniform": 0.63838,
+   "residual": 0.190786,
+   "se2": 0.00318403,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6568,
+   "rate_B": 0.338889,
+   "pred_uniform": 0.512238,
+   "residual": -0.173349,
+   "se2": 0.00896333,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6581,
+   "rate_B": 0.85,
+   "pred_uniform": 0.867951,
+   "residual": -0.017951,
+   "se2": 0.00383333,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6637,
+   "rate_B": 0.4375,
+   "pred_uniform": 0.594586,
+   "residual": -0.157086,
+   "se2": 0.01140625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6641,
+   "rate_B": 0.6,
+   "pred_uniform": 0.662041,
+   "residual": -0.062041,
+   "se2": 0.01066667,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6656,
+   "rate_B": 0.2875,
+   "pred_uniform": 0.343107,
+   "residual": -0.055607,
+   "se2": 0.00532292,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6658,
+   "rate_B": 0.325,
+   "pred_uniform": 0.34582,
+   "residual": -0.02082,
+   "se2": 0.008625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6669,
+   "rate_B": 0.533333,
+   "pred_uniform": 0.649527,
+   "residual": -0.116194,
+   "se2": 0.00499617,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6678,
+   "rate_B": 0.773333,
+   "pred_uniform": 0.737833,
+   "residual": 0.035501,
+   "se2": 0.00566349,
+   "n_outcomes_B": 9
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6682,
+   "rate_B": 0.546667,
+   "pred_uniform": 0.720237,
+   "residual": -0.17357,
+   "se2": 0.00551111,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6704,
+   "rate_B": 0.1125,
+   "pred_uniform": 0.19692,
+   "residual": -0.08442,
+   "se2": 0.00165625,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6716,
+   "rate_B": 0.858824,
+   "pred_uniform": 0.645716,
+   "residual": 0.213107,
+   "se2": 0.00228374,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "c13k",
+   "problem_id": 6734,
+   "rate_B": 0.6125,
+   "pred_uniform": 0.369909,
+   "residual": 0.242591,
+   "se2": 0.00715625,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 21,
+   "rate_B": 0.3728,
+   "pred_uniform": 0.472413,
+   "residual": -0.099613,
+   "se2": 0.00132823,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 22,
+   "rate_B": 0.8208,
+   "pred_uniform": 0.914322,
+   "residual": -0.093522,
+   "se2": 0.00071135,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 23,
+   "rate_B": 0.1456,
+   "pred_uniform": 0.233826,
+   "residual": -0.088226,
+   "se2": 0.00073484,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 31,
+   "rate_B": 0.232099,
+   "pred_uniform": 0.320328,
+   "residual": -0.08823,
+   "se2": 0.00174638,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 42,
+   "rate_B": 0.604938,
+   "pred_uniform": 0.607196,
+   "residual": -0.002258,
+   "se2": 0.00195031,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 48,
+   "rate_B": 0.390123,
+   "pred_uniform": 0.560176,
+   "residual": -0.170053,
+   "se2": 0.00213458,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 64,
+   "rate_B": 0.3525,
+   "pred_uniform": 0.367469,
+   "residual": -0.014969,
+   "se2": 0.00190182,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 69,
+   "rate_B": 0.3875,
+   "pred_uniform": 0.483573,
+   "residual": -0.096073,
+   "se2": 0.00178916,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 74,
+   "rate_B": 0.1325,
+   "pred_uniform": 0.115099,
+   "residual": 0.017401,
+   "se2": 0.00106258,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 76,
+   "rate_B": 0.6775,
+   "pred_uniform": 0.804854,
+   "residual": -0.127354,
+   "se2": 0.0019303,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 81,
+   "rate_B": 0.1375,
+   "pred_uniform": 0.161128,
+   "residual": -0.023628,
+   "se2": 0.00127334,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 82,
+   "rate_B": 0.5475,
+   "pred_uniform": 0.825405,
+   "residual": -0.277905,
+   "se2": 0.0025284,
+   "n_outcomes_B": 7
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 86,
+   "rate_B": 0.13,
+   "pred_uniform": 0.398946,
+   "residual": -0.268946,
+   "se2": 0.00095063,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 88,
+   "rate_B": 0.68,
+   "pred_uniform": 0.669207,
+   "residual": 0.010793,
+   "se2": 0.00184304,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 93,
+   "rate_B": 0.555,
+   "pred_uniform": 0.487712,
+   "residual": 0.067288,
+   "se2": 0.00207563,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 102,
+   "rate_B": 0.385,
+   "pred_uniform": 0.755032,
+   "residual": -0.370032,
+   "se2": 0.00197184,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 127,
+   "rate_B": 0.2625,
+   "pred_uniform": 0.267078,
+   "residual": -0.004578,
+   "se2": 0.00151384,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 137,
+   "rate_B": 0.73,
+   "pred_uniform": 0.898401,
+   "residual": -0.168401,
+   "se2": 0.00152025,
+   "n_outcomes_B": 5
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 148,
+   "rate_B": 0.73,
+   "pred_uniform": 0.750698,
+   "residual": -0.020698,
+   "se2": 0.00129241,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 154,
+   "rate_B": 0.656667,
+   "pred_uniform": 0.574254,
+   "residual": 0.082413,
+   "se2": 0.00100943,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 169,
+   "rate_B": 0.88,
+   "pred_uniform": 0.782623,
+   "residual": 0.097377,
+   "se2": 0.00043361,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 176,
+   "rate_B": 0.861667,
+   "pred_uniform": 0.855027,
+   "residual": 0.00664,
+   "se2": 0.00066552,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 177,
+   "rate_B": 0.56,
+   "pred_uniform": 0.762776,
+   "residual": -0.202776,
+   "se2": 0.00127507,
+   "n_outcomes_B": 6
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 180,
+   "rate_B": 0.288333,
+   "pred_uniform": 0.493979,
+   "residual": -0.205646,
+   "se2": 0.00090082,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 194,
+   "rate_B": 0.448333,
+   "pred_uniform": 0.661615,
+   "residual": -0.213282,
+   "se2": 0.00121006,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 196,
+   "rate_B": 0.156667,
+   "pred_uniform": 0.201536,
+   "residual": -0.04487,
+   "se2": 0.00057246,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 198,
+   "rate_B": 0.676667,
+   "pred_uniform": 0.706027,
+   "residual": -0.029361,
+   "se2": 0.00109346,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 204,
+   "rate_B": 0.64,
+   "pred_uniform": 0.660765,
+   "residual": -0.020765,
+   "se2": 0.00111261,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 213,
+   "rate_B": 0.93,
+   "pred_uniform": 0.880018,
+   "residual": 0.049982,
+   "se2": 0.00036779,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 227,
+   "rate_B": 0.161667,
+   "pred_uniform": 0.171155,
+   "residual": -0.009488,
+   "se2": 0.00079718,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 229,
+   "rate_B": 0.406667,
+   "pred_uniform": 0.488587,
+   "residual": -0.081921,
+   "se2": 0.00128254,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 234,
+   "rate_B": 0.695,
+   "pred_uniform": 0.675273,
+   "residual": 0.019727,
+   "se2": 0.00112024,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 237,
+   "rate_B": 0.116667,
+   "pred_uniform": 0.2701,
+   "residual": -0.153433,
+   "se2": 0.00049066,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 238,
+   "rate_B": 0.861667,
+   "pred_uniform": 0.765944,
+   "residual": 0.095722,
+   "se2": 0.00055348,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 239,
+   "rate_B": 0.261667,
+   "pred_uniform": 0.520008,
+   "residual": -0.258341,
+   "se2": 0.00115292,
+   "n_outcomes_B": 10
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 243,
+   "rate_B": 0.593333,
+   "pred_uniform": 0.694718,
+   "residual": -0.101384,
+   "se2": 0.0011873,
+   "n_outcomes_B": 4
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 256,
+   "rate_B": 0.926667,
+   "pred_uniform": 0.579747,
+   "residual": 0.34692,
+   "se2": 0.00030775,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 258,
+   "rate_B": 0.498333,
+   "pred_uniform": 0.858055,
+   "residual": -0.359722,
+   "se2": 0.00151258,
+   "n_outcomes_B": 2
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 259,
+   "rate_B": 0.641667,
+   "pred_uniform": 0.653536,
+   "residual": -0.011869,
+   "se2": 0.00126552,
+   "n_outcomes_B": 8
+  },
+  {
+   "dataset": "cpc18",
+   "problem_id": 263,
+   "rate_B": 0.14,
+   "pred_uniform": 0.183743,
+   "residual": -0.043743,
+   "se2": 0.00061401,
+   "n_outcomes_B": 2
+  }
+ ]
+}

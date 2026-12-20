@@ -173,3 +173,19 @@ The models show about −18 pt against their uniform twins (task 15, hosted run)
 - **Human value reached:** on each benchmark, either some **surgical** α (passes the frozen capability checks) gives an attitude whose 95% CI contains the human value, or the human value lies between the point estimates of two adjacent surgical α values. Humans are at +1.1 pt on choices13k and −7.1 pt on CPC18.
 - **Reported as:** "monotonic and reaches the human value on both benchmarks", "monotonic, reaches it on one", "monotonic but cannot reach it surgically", or "not monotonic". C is secondary: it supports the paper's framing but cannot by itself make H3C "supported".
 - **Exploratory extra:** the α at which the model matches humans, per benchmark, interpolated linearly. If the two α values differ, that is a direct measure of how much the two human populations differ in the model's own units.
+
+## Amendment 3 (2026-12-20): clarifications to Amendments 1 and 2, made while writing the analysis code
+
+Made before anything read the 452 human-comparison problems. It corrects one error and fixes details the earlier text left open. The tag `prereg-v2` marks the commit that contains it. `scripts/human_comparison.py`, `scripts/steer_human.py` and `scripts/slurm/job3.sbatch` refuse to run without it.
+
+- **H3C-C, monotonicity (correction).** In job 2's convention, positive α *widens* the gap, so the attitude falls as α rises. Monotonic therefore means Spearman ρ(α, mean attitude) **≤ −0.9**. Amendment 2's "ρ ≥ 0.9" had the sign wrong.
+- **H3C-C, reference answer.** The attitude at each α is P_α(ambiguous) − P_0(uniform twin), measured against the **unsteered** uniform answer, as in job 2's closure. P_α(ambiguous) − P_α(uniform) is reported without a decision attached.
+- **H3C-C, capability checks.** These are computed per benchmark. "Surgical" means the A+B mass on the ambiguous version is ≥ 0.9 and the higher-EV share on the `true` twins (twins with equal EVs excluded) falls by at most 10 points against α = 0.
+- **H3C-A, details.**
+  - The length direction is computed as in `scripts/analyse_activations.py`. It is fitted on the fit-split uniform prompts at the same residual state as the direction (layer + 1).
+  - The partial Spearman residualises the ranks of both variables on the ranks of the controls by OLS.
+  - The permutation test permutes the residualised human ranks.
+- **Amendment 1, parity regressor.** It is trained on the model's `true`-twin answers for all 2,513 choices13k ambiguous problems (5 folds over problems, seed 0), and each of the 452 is predicted by the fold that did not train on it.
+- **Amendment 1, verdict order.** "More averse" and "less averse" (non-overlapping CIs) are checked before "human-like" (the ±3 pt band).
+- **Human CIs** bootstrap over problems and leave out uncertainty in the task 2 baseline model (already stated in task 2).
+- **Exploratory models** use the layer that their own job 2 selected.
