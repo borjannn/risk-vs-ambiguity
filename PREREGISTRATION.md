@@ -111,3 +111,65 @@ The models show about −18 pt against their uniform twins (task 15, hosted run)
 - **Prompt template:** only one is used, and the label bias (Gemma) is handled by averaging the orders.
 - **The word "unknown":** this is what the hedged twin tests (H3D) and only partly.
 - **Behavior-to-neural alignment** (Zhu, Yan & Griffiths) is not run before this freeze. When it is run, it is exploratory.
+
+---
+
+# Amendments
+
+## Amendment 1 (2026-12-20): the human target (task 4), design (a)
+
+**DRAFT, not yet committed.** It counts as registered only once it is committed, and that commit must come before anything reads the 452 human-comparison problems. H3C is still open and is not covered here.
+
+**What had been seen before this amendment.**
+- **Seen:** every mechanistic result (tasks 14–29) and the CPC18 behavioral gaps of all five models: about −20 pt against the uniform twin (Qwen3.8 −21.6, Gemma −19.5, plus the three exploratory models). The CPC18 half of this comparison is therefore **not blind**, and it is labelled that way in the paper.
+- **Not seen:** any model behavior or activation on the 452 choices13k human-comparison problems, in any version.
+
+**Design (a): two benchmarks, each on its own problems, with a parity check.**
+
+1. **Sign convention.** Attitude = P(choose the ambiguous option) − P(the same choice under a uniform prior), in choice-rate points, averaged over orders. Negative means aversion.
+2. **Human attitude.** This is the task 2 estimate with the uniform-prior weight fixed at w = 1, so it matches the model's uniform twin. A gradient-boosted regressor (`scripts/power_analysis.py`, unchanged) is trained on the risky no-feedback problems and predicts each ambiguous problem's rate with B's probabilities set to 1/k. The attitude is the observed human rate minus that prediction. The values are already computed: choices13k (452) **+1.1 pt** [0.1, 2.1] and CPC18 (40) **−7.1 pt** [−11.1, −3.0]. The CIs bootstrap over problems.
+3. **Model attitude (direct).** P(ambiguous) − P(uniform twin) on the same problems: the 452 for choices13k and the 40 games for CPC18. The 95% CI comes from a bootstrap over problems with 2,000 resamples.
+4. **Decision rule** (confirmatory on Qwen3.8; Gemma must show the same sign before the claim is called general):
+   - **"More averse than humans"**: on **both** benchmarks the model's attitude is below the human one and the two 95% CIs do not overlap.
+   - **"Less averse than humans"**: the mirror image, on both benchmarks.
+   - **"Human-like"**: on both benchmarks the 95% CI of (model − human) lies inside ±3 pt.
+   - **Otherwise "mixed"**, reported with both differences and no headline claim.
+5. **Parity check (choices13k only).** This measures the model the way humans are measured. The same regressor, with the same features and hyperparameters, is trained on the model's own choices on the `true` twins, out-of-fold with 5 folds grouped by problem. It then predicts the model's uniform-twin rate on the 452, and the indirect attitude is P(ambiguous) − prediction. **Parity holds** if the 95% CI of (indirect − direct) includes 0 **or** |indirect − direct| ≤ 2 pt. If parity fails, the choices13k comparison is repeated with the indirect measure, and a conclusion stands only if both versions give it. CPC18 gets no parity check because 40 `true` twins are too few to train the regressor, and this is reported as a limitation.
+6. **Literature urn shares** (27% single-urn, 66% two-urn) are cited as context only. They use a different unit, so no test uses them.
+7. **Exploratory models** (Llama-3.1-8B, Qwen3.5-9B base and instruct) are run through the same comparison and reported as exploratory.
+
+## Amendment 2 (2026-12-20): H3C, reformulations A (confirmatory) and C (secondary)
+
+**DRAFT, not yet committed.** Like Amendment 1, it must be committed before anything reads the 452 human-comparison problems. It uses the human measure fixed in Amendment 1.
+
+**What had been seen before this amendment.** Everything listed under Amendment 1. In addition, the steering dose response on the choices13k confirm split: in Qwen, −2 / −1 / −0.5 × the gap closes 87 / 55 / 31% of it, and +0.5 / +1 / +2 widens it by 30 / 58 / 87%. In Gemma the response is weak. So a monotonic response is already known **in distribution**. For C, the new information is the 452 problems and whether the human value can be reached.
+
+**Fixed for both tests.**
+- **Direction and layer:** the job 2 diff-of-means direction, fitted on the fit split (seed 1), at the H3A layer job 2 selected: **35 for Qwen3.8 and 39 for Gemma.** Nothing is refitted on the 452.
+- **Human per-problem residual (choices13k):** the observed no-feedback rate of choosing the ambiguous option minus the Amendment 1 regressor's prediction at w = 1, so a negative value means aversion. This is the per-problem version of the +1.1 pt in Amendment 1.
+- **Confirmatory model:** Qwen3.8. Gemma must show the same sign before the claim is called general. The three exploratory models are reported as exploratory.
+
+### H3C-A (confirmatory): item-level correspondence
+
+**Claim:** the direction tracks *which* problems humans treat as more ambiguous. This is a narrower claim than the original "predicts the size of the effect".
+
+- **Strength per problem:** the projection gap, projection(ambiguous) − projection(uniform twin) onto the direction, averaged over both orders, with the token-length direction projected out first (as in H3A).
+- **Test:** the **partial Spearman** correlation, across the 452 problems, between the projection gap and the human residual, controlling for (i) the number of B's outcomes and (ii) the token-length difference between the ambiguous version and its uniform twin. Both drive prompt form and could drive both variables, so they are controlled for. The p-value comes from a one-sided permutation test (10,000 permutations of the human residual against the problems, applied to the rank residuals after the controls are partialled out).
+- **Predicted sign: negative.** A larger ambiguity signal in the model goes with more human aversion.
+- **Supported if:** partial ρ < 0 with one-sided p < .05 on Qwen3.8, and Gemma's ρ has the same sign.
+- **Power and noise:** the minimum detectable effect is r ≈ 0.19 after correcting for human noise (task 2). The reliability of the human residual (task 2, `reliability_of_human_gap`) is reported, along with the noise-corrected ρ. The decision uses the **uncorrected** ρ.
+- **Reported alongside, without a decision attached:**
+  - (a) the raw Spearman, without the controls;
+  - (b) the same test with the model's own behavioral per-problem gap, P(ambiguous) − P(uniform), in place of the projection gap;
+  - (c) the partial ρ of the projection gap controlling for that behavioral gap as well. (c) asks whether the representation tells us more about humans than the model's choices already do.
+- **"Not supported"** means the direction exists but does not track human item-level ambiguity. That outcome is reported as such.
+
+### H3C-C (secondary): causal dose response toward the human value
+
+**Claim:** the direction controls the *size* of the aversion, and moving along it can bring the model to the human level. This shows control, not natural correspondence, and the paper says so.
+
+- **Run:** a new GPU job. The steering from job 2 (add α × the fit-split gap × the direction at the H3A layer) is applied on (i) the 452 human-comparison problems and (ii) the 40 CPC18 games. The steering directions are α ∈ {−2, −1.5, −1, −0.5, 0, +0.5, +1}, so there are more points on the side that closes the gap. The measures are the attitude (Amendment 1's sign convention) at each α, with a bootstrap 95% CI, and the capability checks from the frozen rules.
+- **Monotonicity:** Spearman ρ between α and the attitude over the 7 points. It counts as monotonic if ρ ≥ 0.9.
+- **Human value reached:** on each benchmark, either some **surgical** α (passes the frozen capability checks) gives an attitude whose 95% CI contains the human value, or the human value lies between the point estimates of two adjacent surgical α values. Humans are at +1.1 pt on choices13k and −7.1 pt on CPC18.
+- **Reported as:** "monotonic and reaches the human value on both benchmarks", "monotonic, reaches it on one", "monotonic but cannot reach it surgically", or "not monotonic". C is secondary: it supports the paper's framing but cannot by itself make H3C "supported".
+- **Exploratory extra:** the α at which the model matches humans, per benchmark, interpolated linearly. If the two α values differ, that is a direct measure of how much the two human populations differ in the model's own units.
