@@ -189,3 +189,11 @@ Made before anything read the 452 human-comparison problems. It corrects one err
 - **Amendment 1, verdict order.** "More averse" and "less averse" (non-overlapping CIs) are checked before "human-like" (the ±3 pt band).
 - **Human CIs** bootstrap over problems and leave out uncertainty in the task 2 baseline model (already stated in task 2).
 - **Exploratory models** use the layer that their own job 2 selected.
+
+## Note (2026-12-23): status of Amendments 1 and 2
+
+The headers of Amendments 1 and 2 still read "DRAFT, not yet committed". Both were committed on 2026-12-20 in `9b74934`; Amendment 3 followed in `23539aa`, which carries the tag `prereg-v2`. All three are therefore registered. No model result on the 452 human-comparison problems had been read when this note was written. The note changes no rule.
+
+**Two readings of the job 3 code, recorded before it ran (2026-12-23).** They come from a code review, and the code at `prereg-v2` is run unchanged.
+- **H3C-C, "two adjacent surgical α values"** means neighbours among the α values that pass the capability checks. If a failed α lies between them, the pair still counts, and the paper says so.
+- **H3C-C, equal-EV twins:** the exact comparison `ev != 0` keeps one choices13k problem whose EV difference is below 1e-6. This can move the higher-EV share by at most 0.23 points. If a drop lies within that distance of the 10-point limit, both versions are reported.
