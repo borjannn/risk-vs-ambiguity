@@ -50,8 +50,17 @@ direction was higher, 0.68 for Qwen and 0.71 for Gemma at the selected layers, b
 of a very large mean difference survives when labels are swapped in only half of the
 problems. The evidence for H3A therefore has to come from the causal test.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_layers}
+\caption{Mean-ablation closure at every fourth layer on the select split (294 problems), with
+bootstrap 95\% CIs. The marked layer was carried forward to the confirm split. The registered
+threshold of $1/3$ (dashed) applies to the confirm split and is drawn for scale.}
+\label{fig:layers}
+\end{figure}
+
 \paragraph{Ablation in Qwen.}
-The layer sweep on the select split showed a clear band around layers 35 to 43, with
+The layer sweep on the select split (Figure~\ref{fig:layers}) showed a clear band around layers 35 to 43, with
 closures between 0.49 and 0.62, and small or negative values elsewhere. At the selected
 layer, 35, mean ablation on the 687 confirm problems closed the gap roughly in proportion to
 its weight: 15\%, 31\%, 46\% and 61\% at $w = 0.25$, 0.5, 0.75 and 1
@@ -95,6 +104,15 @@ Steering, $\alpha = +2$ & $-0.87$ [$-0.95$, $-0.80$]$^{\dagger}$ & $-0.08$ [$-0.
 \end{tabular}
 \end{table}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_dose}
+\caption{Dose response on the confirm split (687 problems), with bootstrap 95\% CIs for the two
+pre-registered models. Ablation closes the gap in proportion to its weight; steering moves it
+in both directions.}
+\label{fig:dose}
+\end{figure}
+
 \paragraph{Transfer to urns.}
 The effect carried over to the Ellsberg items only weakly. Ablation at layer 35 reduced
 Qwen's preference for the known option on unknown items from 0.77 to 0.73; ablating every
@@ -132,9 +150,14 @@ needs a test of its own.
 
 \paragraph{Problem-level link (exploratory).}
 From roughly the middle of the network onwards, problems with a larger projection gap along
-the direction also showed more behavioral avoidance: from residual state 36, the Spearman
+the direction also showed more behavioral avoidance: from residual state 40, the Spearman
 correlation between projection gap and behavioral logit gap was about $-0.5$ in both
-models. In earlier layers the relation was weak or absent.
+models. In earlier layers the relation was weaker, and in the first half of
+the network it was often slightly positive. After
+Benjamini--Hochberg correction over residual states ($q = .05$) the correlation was
+significant at 62 of 64 states in Qwen and 51 of 60 in Gemma, against 62 and 52 without
+correction. With 1{,}961 problems even very small correlations reach significance, so the
+size of the correlation is the informative quantity.
 
 \subsection{Probability readout (H3B)}
 \label{sec:results-h3b}
@@ -142,13 +165,22 @@ models. In earlier layers the relation was weak or absent.
 Where it could be checked, the probe for stated probability worked. Its best held-out $R^2$
 on true versions was 0.77 in both models, and it read the uniform twins, whose answer is 0.5,
 as 0.42 to 0.48 at every layer. On ambiguous prompts its output depended heavily on the
-layer, ranging from 0.26 to 1.15 in Qwen and from $-0.03$ to 1.61 in Gemma, values that
+layer (Figure~\ref{fig:probability}), ranging from 0.26 to 1.15 in Qwen and from $-0.03$ to 1.61 in Gemma, values that
 cannot be probabilities. At the pre-registered layers, chosen by highest $R^2$ among layers
 whose $R^2$ differed by about 0.03, the readout was 0.74 for Qwen and 0.14 for Gemma, and
 H3B is formally not supported. We do not take these values as the probabilities the models
 assume. The probe was trained only on prompts containing numbers, and on ambiguous prompts
 it is extrapolating to inputs that contain none. Our conclusion is that this method cannot
 test H3B.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_probability}
+\caption{Output of the stated-probability probe (H3B) by layer. On uniform twins it stays near the
+correct value of 0.5; on ambiguous versions it drifts with the layer and can leave the range
+of valid probabilities (dashed lines). The shaded band is the registered equivalence region.}
+\label{fig:probability}
+\end{figure}
 
 \subsection{Further models (exploratory)}
 \label{sec:results-extra}

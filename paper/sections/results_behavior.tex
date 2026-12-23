@@ -37,7 +37,16 @@ Bias toward the label B (logits) & $-0.2$ to $-0.3$ & $+3.5$ to $+5.1$ \\
 \end{tabular}
 \end{table}
 
-Vague wording mattered little. Stating the probabilities as ``about 50\%'' rather than
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_behavior}
+\caption{Choices on the analysis set, relative to the uniform twin (bootstrap 95\% CIs). Removing
+the probabilities lowers the choice rate in all five models; making them approximate barely
+matters. The three smaller models are exploratory.}
+\label{fig:behavior}
+\end{figure}
+
+Vague wording mattered little (Figure~\ref{fig:behavior}). Stating the probabilities as ``about 50\%'' rather than
 ``50\%'' shifted choices by $-1.9$ points in Qwen and $+1.0$ points in Gemma, at most a tenth
 of the ambiguity gap. In these gambles, then, an imprecise probability is treated almost
 like a precise one, and the avoidance is tied to the probability being absent.

@@ -63,7 +63,7 @@ Decisions are made on Qwen, and Gemma has to agree in sign.
 | Gemma: ρ(projection gap, behavioral logit gap) | 0.06 | 0.06 | −0.07 | −0.03 | −0.11 | −0.34 | −0.57 | −0.53 | −0.49 | −0.51 |
 
 - **The probes are valid where they're supposed to be.** The logistic probe separates ambiguous from uniform (AUC 1.0), and its shuffled-label control sits at 0.52–0.54. The stated-probability probe has R² ≈ 0.75 at every layer, and reads the uniform twins as 0.47 at every layer.
-- **From the middle of the network on, the direction tracks behavior.** Problems with a larger projection gap get more avoidance (ρ ≈ −0.5 from about state 36 in both models). Exploratory.
+- **From the middle of the network on, the direction tracks behavior.** Problems with a larger projection gap get more avoidance (ρ ≈ −0.5 from about state 40 in both models). Exploratory.
 
 ## Causal tests (confirm split, 686 held-out problems)
 
