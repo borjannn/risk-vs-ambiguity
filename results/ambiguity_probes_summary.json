@@ -1,0 +1,28 @@
+{
+  "sha256": "77af39d5e7c526faab8383428b2e8ef95c0d0dd4e7938427daf913f26985087b",
+  "seed": 5,
+  "prompts": 37942,
+  "selection": {
+    "stated_probability_problems": 10493,
+    "two_outcomes_and_ev_between": 4098,
+    "dropped_same_prompt_as_used": 16,
+    "dropped_duplicates": 19,
+    "available": 4063
+  },
+  "split": {
+    "dev": 100,
+    "fit": 400,
+    "confirm": 600
+  },
+  "prompts_by_split_and_test": {
+    "dev/wording": 1200,
+    "dev/graded": 700,
+    "dev/sides": 212,
+    "dev/matching": 1690,
+    "fit/wording": 4800,
+    "confirm/wording": 7200,
+    "confirm/graded": 4200,
+    "confirm/sides": 1040,
+    "confirm/matching": 16900
+  }
+}
