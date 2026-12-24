@@ -59,7 +59,9 @@ def content_key(row):
     return json.dumps([[[round(o, 6), round(p, 6)] for o, p in row["A"]], sorted(round(o, 6) for o, _ in row["B_true"])])
 
 
-def choose_problems(rows):
+def eligible(rows):
+    """Usable problems in a fixed random order. The first sum(SIZES) are used here, later ones by
+    build_mechanism_probes.py."""
     true = [r for r in rows if r["dataset"] == "c13k" and r["condition"] == "true"]
     used = {content_key(r) for r in true if r["source_amb"]}
     counts, keep = {"stated_probability_problems": 0, "two_outcomes_and_ev_between": 0, "dropped_same_prompt_as_used": 0,
@@ -80,11 +82,15 @@ def choose_problems(rows):
             seen.add(key)
             keep.append(r)
     counts["available"] = len(keep)
-    order = np.random.default_rng(SEED).permutation(len(keep))
+    return [keep[i] for i in np.random.default_rng(SEED).permutation(len(keep))], counts
+
+
+def choose_problems(rows):
+    keep, counts = eligible(rows)
     parts, start = {}, 0
     for name, n in SIZES.items():
         assert start + n <= len(keep), "not enough problems"
-        parts[name] = [keep[i] for i in order[start:start + n]]
+        parts[name] = keep[start:start + n]
         start += n
     return parts, counts
 

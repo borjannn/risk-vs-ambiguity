@@ -1,0 +1,12 @@
+{
+  "sha256": "524171cfae9a6fdb76f24a8d6f8efe31d0909d0b4a7aba0692a842956a42882b",
+  "prompts": 5520,
+  "problems": {
+    "dev": 40,
+    "patch": 300,
+    "sub_fit": 800,
+    "sub_select": 100,
+    "sub_test": 400,
+    "think": 200
+  }
+}
