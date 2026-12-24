@@ -1,0 +1,286 @@
+{
+  "model": "qwen",
+  "confirmatory": true,
+  "meta": {
+    "class": "Qwen3_5ForCausalLM",
+    "n_layers": 64,
+    "d_model": 5120,
+    "revision": null,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ]
+  },
+  "layer": 35,
+  "direction_gap": 12.3187,
+  "problems": {
+    "c13k": 452,
+    "cpc18": 40
+  },
+  "curves": {
+    "c13k": [
+      {
+        "alpha": -2.0,
+        "attitude": -0.0305,
+        "attitude_ci95": [
+          -0.0422,
+          -0.0195
+        ],
+        "attitude_same_alpha": -0.0765,
+        "mass_ambiguous": 0.9942,
+        "true_higher_ev_share": 0.7295,
+        "surgical": true
+      },
+      {
+        "alpha": -1.5,
+        "attitude": -0.0548,
+        "attitude_ci95": [
+          -0.0656,
+          -0.0442
+        ],
+        "attitude_same_alpha": -0.0939,
+        "mass_ambiguous": 0.9929,
+        "true_higher_ev_share": 0.6727,
+        "surgical": true
+      },
+      {
+        "alpha": -1.0,
+        "attitude": -0.0839,
+        "attitude_ci95": [
+          -0.0949,
+          -0.0729
+        ],
+        "attitude_same_alpha": -0.1146,
+        "mass_ambiguous": 0.989,
+        "true_higher_ev_share": 0.6705,
+        "surgical": true
+      },
+      {
+        "alpha": -0.5,
+        "attitude": -0.1258,
+        "attitude_ci95": [
+          -0.1366,
+          -0.1142
+        ],
+        "attitude_same_alpha": -0.1443,
+        "mass_ambiguous": 0.9895,
+        "true_higher_ev_share": 0.6477,
+        "surgical": true
+      },
+      {
+        "alpha": 0.0,
+        "attitude": -0.1781,
+        "attitude_ci95": [
+          -0.1897,
+          -0.167
+        ],
+        "attitude_same_alpha": -0.1781,
+        "mass_ambiguous": 0.987,
+        "true_higher_ev_share": 0.6114,
+        "surgical": true
+      },
+      {
+        "alpha": 0.5,
+        "attitude": -0.2286,
+        "attitude_ci95": [
+          -0.2407,
+          -0.2171
+        ],
+        "attitude_same_alpha": -0.1989,
+        "mass_ambiguous": 0.9705,
+        "true_higher_ev_share": 0.5818,
+        "surgical": true
+      },
+      {
+        "alpha": 1.0,
+        "attitude": -0.2745,
+        "attitude_ci95": [
+          -0.2868,
+          -0.2619
+        ],
+        "attitude_same_alpha": -0.2058,
+        "mass_ambiguous": 0.9365,
+        "true_higher_ev_share": 0.5614,
+        "surgical": true
+      }
+    ],
+    "cpc18": [
+      {
+        "alpha": -2.0,
+        "attitude": -0.0692,
+        "attitude_ci95": [
+          -0.1188,
+          -0.0191
+        ],
+        "attitude_same_alpha": -0.1047,
+        "mass_ambiguous": 0.993,
+        "true_higher_ev_share": 0.5,
+        "surgical": true
+      },
+      {
+        "alpha": -1.5,
+        "attitude": -0.0967,
+        "attitude_ci95": [
+          -0.1452,
+          -0.0487
+        ],
+        "attitude_same_alpha": -0.1252,
+        "mass_ambiguous": 0.9917,
+        "true_higher_ev_share": 0.5278,
+        "surgical": true
+      },
+      {
+        "alpha": -1.0,
+        "attitude": -0.1266,
+        "attitude_ci95": [
+          -0.1759,
+          -0.0787
+        ],
+        "attitude_same_alpha": -0.1504,
+        "mass_ambiguous": 0.9875,
+        "true_higher_ev_share": 0.4722,
+        "surgical": true
+      },
+      {
+        "alpha": -0.5,
+        "attitude": -0.1706,
+        "attitude_ci95": [
+          -0.2143,
+          -0.1246
+        ],
+        "attitude_same_alpha": -0.1843,
+        "mass_ambiguous": 0.9888,
+        "true_higher_ev_share": 0.5,
+        "surgical": true
+      },
+      {
+        "alpha": 0.0,
+        "attitude": -0.2158,
+        "attitude_ci95": [
+          -0.2592,
+          -0.1726
+        ],
+        "attitude_same_alpha": -0.2158,
+        "mass_ambiguous": 0.9865,
+        "true_higher_ev_share": 0.4167,
+        "surgical": true
+      },
+      {
+        "alpha": 0.5,
+        "attitude": -0.2575,
+        "attitude_ci95": [
+          -0.3005,
+          -0.2124
+        ],
+        "attitude_same_alpha": -0.2321,
+        "mass_ambiguous": 0.9691,
+        "true_higher_ev_share": 0.4722,
+        "surgical": true
+      },
+      {
+        "alpha": 1.0,
+        "attitude": -0.2946,
+        "attitude_ci95": [
+          -0.3427,
+          -0.2481
+        ],
+        "attitude_same_alpha": -0.2387,
+        "mass_ambiguous": 0.9316,
+        "true_higher_ev_share": 0.4444,
+        "surgical": true
+      }
+    ]
+  },
+  "assessment": {
+    "c13k": {
+      "human_value": 0.0109,
+      "spearman_alpha_attitude": -1.0,
+      "monotonic": true,
+      "surgical_alphas_with_human_in_ci": [],
+      "adjacent_surgical_alphas_bracketing_human": [],
+      "reaches_human": false,
+      "alpha_match_interpolated_exploratory": null
+    },
+    "cpc18": {
+      "human_value": -0.0714,
+      "spearman_alpha_attitude": -1.0,
+      "monotonic": true,
+      "surgical_alphas_with_human_in_ci": [
+        -2.0,
+        -1.5
+      ],
+      "adjacent_surgical_alphas_bracketing_human": [
+        [
+          -2.0,
+          -1.5
+        ]
+      ],
+      "reaches_human": true,
+      "alpha_match_interpolated_exploratory": -1.96
+    }
+  },
+  "verdict": "monotonic, reaches it on one",
+  "seconds": 860
+}

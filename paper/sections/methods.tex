@@ -95,8 +95,8 @@ mechanistic tests use the \emph{analysis set} of 1{,}961 problems, 1{,}044 of wh
 two-outcome Option B. The 100 \emph{pilot} problems used to design the study are excluded
 from every confirmatory test. The remaining 452 problems, for which human choice rates
 without feedback are available, form the \emph{human-comparison set}. The models have been
-run on them, but the results have not been looked at; they are reserved for the human
-comparison and H3C, which will be specified in a pre-registration amendment.
+run on them, but the results were not looked at until the human comparison and H3C had been
+registered in a dated amendment (Section~\ref{sec:human-methods}).
 
 \subsection{Representations}
 
@@ -160,6 +160,34 @@ layers simultaneously is reported as well. Because Gemma's choice probabilities 
 each $P$ by $\log\bigl(P/(1-P)\bigr)$ and keeping the split, layer and interventions
 unchanged. This analysis was added after the pre-registration and is exploratory.
 
+\subsection{Comparison with humans}
+\label{sec:human-methods}
+
+The human comparison and H3C were left open in the original pre-registration and were
+registered on 20 December 2026 (tag \texttt{prereg-v2}), before any model result on the 452
+human-comparison problems had been read. The CPC18 part is not blind, because the models'
+gaps on those games were already known.
+
+\paragraph{Human target.}
+People saw only the ambiguous version of a problem, so their choice under a uniform prior has
+to be predicted. We trained a gradient-boosted regressor on the risky no-feedback problems and
+applied it with Option B's probabilities set to $1/k$; the human \emph{residual} is the
+observed rate minus this prediction. Models are compared with people on choices13k (452
+problems) and CPC18 (40 games) separately. A model counts as more averse than people only if
+its attitude is more negative on both, with non-overlapping 95\% confidence intervals. As a
+\emph{parity check}, we also measured each model the way people have to be measured, by
+training the same regressor on the model's own choices on true versions. If the two
+measures disagreed, the verdict had to hold under both.
+
+\paragraph{H3C.}
+The confirmatory test asks whether the direction tracks \emph{which} problems people treat as
+more ambiguous. We correlated each problem's projection gap (length direction removed) with
+the human residual, controlling for the number of outcomes and the difference in prompt
+length. A secondary analysis steered the models on both benchmarks with
+$\alpha \in \{-2, -1.5, -1, -0.5, 0, 0.5, 1\}$ and asked whether the avoidance responds
+monotonically and can be brought to the human value, measured against the unsteered uniform
+twin.
+
 \subsection{Pre-registration and statistics}
 
 Hypotheses, measures, splits and decision rules were frozen on 8 December 2026 under the git
@@ -173,7 +201,7 @@ estimate has the same sign.
 \begin{table}[t]
 \centering
 \small
-\caption{Pre-registered decision rules (\texttt{prereg-v1}).}
+\caption{Pre-registered decision rules (\texttt{prereg-v1}, except H3C).}
 \label{tab:rules}
 \begin{tabular}{@{}p{0.11\linewidth}p{0.4\linewidth}p{0.41\linewidth}@{}}
 \toprule
@@ -186,7 +214,9 @@ H3A & (a) Held-out AUC of $d$ with the length direction removed; (b) mean ablati
 H3B & Probe readout on ambiguous prompts &
       Probe valid ($R^2 \ge 0.5$; uniform readout in $[0.45, 0.55]$) and the 90\% CI
       of the mean ambiguous readout inside $[0.45, 0.55]$ (TOST, margin 0.05) \\
-H3C & Not yet registered (human target open) & --- \\
+H3C & Partial Spearman correlation, over the 452 human-comparison problems, between the
+      projection gap and the human residual (\texttt{prereg-v2}) &
+      $\rho < 0$ with one-sided permutation $p < .05$ \\
 H3D & Hedged share at the H3A layer & Hedged share $\le 0.5$ \\
 \bottomrule
 \end{tabular}

@@ -9,8 +9,8 @@
 
 Table~\ref{tab:scorecard} lists the outcome of each pre-registered test. For Qwen, on which
 decisions rest, H3A and H3D were supported and H3B was not. Gemma supported H3D but not
-H3A, which means the causal claim does not generalise across the two models. H3C has not
-been tested.
+H3A, which means the causal claim does not generalise across the two models. H3C, registered
+later and tested on separate problems, was not supported (Section~\ref{sec:results-human}).
 
 \begin{table}[t]
 \centering
@@ -31,7 +31,8 @@ H3A: surgical & Yes & Yes & --- \\
 H3B: readout in $[0.45, 0.55]$ & 0.74 [0.74, 0.75] & 0.14 [0.13, 0.15] & Not supported;
   the probe cannot measure it (Section~\ref{sec:results-h3b}) \\
 \textbf{H3D}: hedged share ($\le 0.5$) & \textbf{0.10} & \textbf{0.18} & Supported in both \\
-H3C & --- & --- & Not yet registered \\
+H3C: partial $\rho$ with human residual ($< 0$) & $-0.02$, $p = .34$ & $+0.03$, $p = .76$ &
+  Not supported \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -182,6 +183,46 @@ of valid probabilities (dashed lines). The shaded band is the registered equival
 \label{fig:probability}
 \end{figure}
 
+\subsection{Comparison with humans}
+\label{sec:results-human}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_human}
+\caption{Attitude to ambiguity: choice rate for the ambiguous option minus the rate expected
+under a uniform prior (bootstrap 95\% CIs; negative is aversion). Left: people and models.
+Middle and right: the models under steering, with the human value dashed.}
+\label{fig:human}
+\end{figure}
+
+\paragraph{Size of the aversion.}
+Both models were more averse to ambiguity than people on both benchmarks
+(Figure~\ref{fig:human}). On choices13k, people showed no aversion beyond a uniform prior
+($+1.1$ points [0.0, 2.1]), against $-17.8$ [$-19.0$, $-16.7$] for Qwen and $-18.4$
+[$-21.1$, $-15.6$] for Gemma. On CPC18, people were averse ($-7.1$ [$-11.2$, $-3.1$]), but
+the models far more so ($-21.6$ [$-26.0$, $-17.3$] and $-19.5$ [$-26.9$, $-12.5$]). The
+parity check failed: measured the way people have to be measured, the models' aversion was
+about 3 points weaker (Qwen $-14.3$, Gemma $-15.1$). As registered, the comparison was
+therefore repeated with this measure, and the verdict was the same.
+
+\paragraph{Correspondence across problems (H3C).}
+The direction did not track which problems people treat as more ambiguous. The registered
+partial correlation was $-0.02$ in Qwen (one-sided $p = .34$) and $+0.03$ in Gemma
+($p = .76$). Qwen's raw correlation ($-0.13$) vanished once prompt form was controlled for.
+The human residual is noisy (reliability 0.50), and the test was powered for correlations of
+about 0.19 after correction for that noise, so a weaker correspondence cannot be excluded.
+The models' behavior was no closer to the human pattern: across problems, Qwen's own ambiguity
+gap correlated weakly and in the opposite direction with the human residual
+($\rho = -0.14$), and Gemma's not at all ($-0.01$).
+
+\paragraph{Steering toward the human value (secondary).}
+In Qwen, avoidance fell steadily as the direction was subtracted, on both benchmarks. At
+$\alpha = -2$ it reached the human value on CPC18 ($-6.9$ [$-11.9$, $-1.9$]) but not on
+choices13k ($-3.1$ [$-4.2$, $-2.0$]). This is measured against the unsteered uniform twins, as
+registered. Steering raises the uniform twins as well, and against equally steered twins a gap
+of $-10.5$ (CPC18) and $-7.7$ points (choices13k) remains. In Gemma the response was not
+monotonic on CPC18, and neither human value was reached.
+
 \subsection{Further models (exploratory)}
 \label{sec:results-extra}
 
@@ -245,9 +286,9 @@ direction carries the whole gap once all layers are included; in the base model 
 Llama, most of the avoidance lies outside it. This rests on a single pair of models.
 
 \paragraph{Caveats.}
-Even without intervention, the Qwen3.5 models put only 87--88\% of their probability on A or
-B, so the pre-registered capability check (mass $\ge 0.9$) cannot be met as written; ablation
-left the mass unchanged, and since none of these closures counts as support, no conclusion
-depends on it. In Llama, zero ablation had no effect ($-0.02$), and closure differed between
+Even without intervention, the Qwen3.5 models put only about 90\% of their probability on A or
+B on ambiguous versions, right at the pre-registered limit (mass $\ge 0.9$). Full ablation
+lowered it to 87\% (Qwen3.5-9B) and 88\% (base), so the check fails; since none of these
+closures counts as support, no conclusion depends on it. In Llama, zero ablation had no effect ($-0.02$), and closure differed between
 scales (0.14 on probabilities, 0.33 on log-odds, and $-0.13$ on log-odds for all-layer
 ablation), which makes its effect the least stable of the three.

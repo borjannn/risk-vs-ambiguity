@@ -1,11 +1,12 @@
 """Paper figures (task 32), as vector PDFs in paper/figures/.
 
-Reads only the committed summaries in results/, which cover the analysis set and CPC18. Never
-reads raw records, so the 452 human-comparison problems cannot enter a figure by accident.
+Reads only the committed summaries in results/, never raw records. The 452 human-comparison
+problems appear in fig_human alone, through job 3's registered output.
 
   fig_behavior      ambiguity gap and hedged gap per model
   fig_layers        mean-ablation closure by layer on the select split, one panel per model
   fig_dose          closure against ablation weight and steering strength on the confirm split
+  fig_human         models vs. people on both benchmarks, and steering toward the human value
   fig_probability   H3B probe readout by layer, uniform vs. ambiguous versions
 
 Usage: uv run --with matplotlib scripts/make_figures.py [--png DIR]   (--png: previews)
@@ -144,12 +145,42 @@ def fig_probability():
     return fig
 
 
+def fig_human():
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.6), layout="constrained", width_ratios=[1.25, 1, 1])
+    bench = {"c13k": "choices13k", "cpc18": "CPC18"}
+    res = {m: load(m, "human_comparison.json")["amendment1"] for m in ("qwen", "gemma")}
+    ax = axes[0]
+    for x, ds in enumerate(bench):
+        for dx, color, marker, name, e in ((-0.2, INK, "s", "People", res["qwen"][ds]["direct"]["human"]),
+                                           (0.0, BLUE, "o", NAMES["qwen"], res["qwen"][ds]["direct"]["model"]),
+                                           (0.2, ORANGE, "D", NAMES["gemma"], res["gemma"][ds]["direct"]["model"])):
+            mean, ci = 100 * e["mean"], [100 * c for c in e["ci95"]]
+            ax.errorbar(x + dx, mean, yerr=errs(mean, ci), fmt=marker, color=color, ms=6, elinewidth=1.4, label=name if x == 0 else None)
+    ax.axhline(0, color=AXIS, lw=1)
+    ax.set(xticks=[0, 1], xticklabels=bench.values(), xlim=(-0.5, 1.5), title="Attitude to ambiguity", ylabel="Percentage points")
+    ax.grid(axis="x", visible=False)
+    for ax, (ds, name) in zip(axes[1:], bench.items()):
+        for m, color, marker in (("qwen", BLUE, "o"), ("gemma", ORANGE, "D")):
+            c = load(m, "steer_human.json")["curves"][ds]
+            y = [100 * e["attitude"] for e in c]
+            err = [[v - 100 * e["attitude_ci95"][0] for v, e in zip(y, c)], [100 * e["attitude_ci95"][1] - v for v, e in zip(y, c)]]
+            ax.errorbar([e["alpha"] for e in c], y, yerr=err, color=color, marker=marker, mec="white", mew=0.8, lw=1.6, elinewidth=1)
+        human = 100 * res["qwen"][ds]["direct"]["human"]["mean"]
+        reference(ax, human)
+        ax.text(0.98, human + 0.5, f"people {human:+.1f}", transform=ax.get_yaxis_transform(), ha="right", va="bottom", color=INK2, fontsize=7)
+        ax.set(title=f"Steering, {name}", xlabel=r"$\alpha$", xticks=[-2, -1, 0, 1])
+    for ax in axes:
+        ax.set_ylim(-36, 6)
+    fig.legend(loc="outside upper center", ncols=3)
+    return fig
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--png", type=Path, help="also write PNG previews to this directory")
     args = ap.parse_args()
     OUT.mkdir(exist_ok=True)
-    for f in (fig_behavior, fig_layers, fig_dose, fig_probability):
+    for f in (fig_behavior, fig_layers, fig_dose, fig_probability, fig_human):
         fig = f()
         fig.savefig(OUT / f"{f.__name__}.pdf", metadata={"CreationDate": None})
         if args.png:
