@@ -1,0 +1,6223 @@
+{
+  "model": "qwen",
+  "exploratory": true,
+  "problems": 1044,
+  "auc_margin": [
+    0.4,
+    0.6
+  ],
+  "per_state": [
+    {
+      "state": 0,
+      "identical": true
+    },
+    {
+      "state": 1,
+      "uniform_spread": 0.0134,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 9.9723,
+        "ci95": [
+          9.9171,
+          10.0253
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.8469,
+        "ci95": [
+          1.8231,
+          1.8711
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.9831,
+          "ci95": [
+            0.944,
+            1.0238
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.9363,
+          "ci95": [
+            0.8839,
+            0.9984
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.8127,
+          "ci95": [
+            0.7829,
+            0.8378
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.9979,
+          "ci95": [
+            0.9491,
+            1.0497
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.4335,
+          ".25-.45": 0.4671,
+          ".55-.75": 0.4639,
+          "p>.75": 0.5035
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -5.0023,
+          -5.1114,
+          -4.8947
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.0394,
+          -0.0781,
+          -0.0033
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.8,
+          0.8,
+          0.8,
+          0.21,
+          0.81
+        ],
+        "r_true_shift_vs_p": 0.538,
+        "auc_ambiguous_vs_uniform": 0.4,
+        "auc_ci95": [
+          0.399,
+          0.3999
+        ],
+        "nearest_stated_p_by_fold": [
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01
+        ],
+        "share_of_ambiguous_shift_inside": 0.1946
+      }
+    },
+    {
+      "state": 2,
+      "uniform_spread": 0.0288,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 4.5895,
+        "ci95": [
+          4.5442,
+          4.6334
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.7187,
+        "ci95": [
+          1.6872,
+          1.7484
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 1.0062,
+          "ci95": [
+            0.9409,
+            1.0793
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.6855,
+          "ci95": [
+            0.6234,
+            0.7529
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4967,
+          "ci95": [
+            0.4806,
+            0.5116
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.8613,
+          "ci95": [
+            0.7903,
+            0.9311
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.4199,
+          ".25-.45": 0.4608,
+          ".55-.75": 0.4878,
+          "p>.75": 0.4609
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -3.585,
+          -3.6436,
+          -3.5401
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.0305,
+          -0.0766,
+          0.0167
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.91,
+          0.92,
+          0.9,
+          0.92,
+          0.91
+        ],
+        "r_true_shift_vs_p": 0.4417,
+        "auc_ambiguous_vs_uniform": 0.4007,
+        "auc_ci95": [
+          0.3995,
+          0.4009
+        ],
+        "nearest_stated_p_by_fold": [
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01
+        ],
+        "share_of_ambiguous_shift_inside": 0.5858
+      }
+    },
+    {
+      "state": 3,
+      "uniform_spread": 0.0468,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 3.1006,
+        "ci95": [
+          3.0685,
+          3.1331
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4124,
+        "ci95": [
+          1.3967,
+          1.4286
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.556,
+          "ci95": [
+            0.5329,
+            0.5832
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4756,
+          "ci95": [
+            0.4511,
+            0.503
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4407,
+          "ci95": [
+            0.4175,
+            0.4659
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5567,
+          "ci95": [
+            0.5315,
+            0.5851
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.4415,
+          ".25-.45": 0.4885,
+          ".55-.75": 0.5203,
+          "p>.75": 0.5293
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -1.0206,
+          -1.0554,
+          -0.9838
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.8757,
+          0.8461,
+          0.9045
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.91,
+          0.91,
+          0.91,
+          0.91,
+          0.91
+        ],
+        "r_true_shift_vs_p": 0.6181,
+        "auc_ambiguous_vs_uniform": 0.4197,
+        "auc_ci95": [
+          0.4163,
+          0.4221
+        ],
+        "nearest_stated_p_by_fold": [
+          0.01,
+          0.01,
+          0.01,
+          0.01,
+          0.01
+        ],
+        "share_of_ambiguous_shift_inside": 0.1974
+      }
+    },
+    {
+      "state": 4,
+      "uniform_spread": 0.0859,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0861,
+        "ci95": [
+          2.0603,
+          2.1103
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.243,
+        "ci95": [
+          1.2259,
+          1.2604
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.4652,
+          "ci95": [
+            0.4465,
+            0.4875
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.3613,
+          "ci95": [
+            0.3444,
+            0.3799
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.3333,
+          "ci95": [
+            0.3227,
+            0.3452
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4391,
+          "ci95": [
+            0.4227,
+            0.4552
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.4463,
+          ".25-.45": 0.4783,
+          ".55-.75": 0.4932,
+          "p>.75": 0.5162
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.4253,
+          -0.4707,
+          -0.3847
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.1414,
+          0.1044,
+          0.1795
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.74,
+          0.73,
+          0.74,
+          0.71,
+          0.76
+        ],
+        "r_true_shift_vs_p": 0.4766,
+        "auc_ambiguous_vs_uniform": 0.4608,
+        "auc_ci95": [
+          0.4556,
+          0.4652
+        ],
+        "nearest_stated_p_by_fold": [
+          0.1,
+          0.12,
+          0.1,
+          0.16,
+          0.91
+        ],
+        "share_of_ambiguous_shift_inside": 0.0448
+      }
+    },
+    {
+      "state": 5,
+      "uniform_spread": 0.1006,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.1698,
+        "ci95": [
+          2.1502,
+          2.1882
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4605,
+        "ci95": [
+          1.4441,
+          1.4778
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.4788,
+          "ci95": [
+            0.4618,
+            0.4949
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.3961,
+          "ci95": [
+            0.3793,
+            0.4135
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.3631,
+          "ci95": [
+            0.3493,
+            0.3756
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4575,
+          "ci95": [
+            0.4427,
+            0.473
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.438,
+          ".25-.45": 0.4534,
+          ".55-.75": 0.4856,
+          "p>.75": 0.5325
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          1.5586,
+          1.5358,
+          1.5816
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.8009,
+          0.7744,
+          0.827
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.74,
+          0.72,
+          0.72,
+          0.71,
+          0.75
+        ],
+        "r_true_shift_vs_p": 0.6766,
+        "auc_ambiguous_vs_uniform": 0.5992,
+        "auc_ci95": [
+          0.5989,
+          0.6003
+        ],
+        "nearest_stated_p_by_fold": [
+          0.79,
+          0.75,
+          0.77,
+          0.74,
+          0.79
+        ],
+        "share_of_ambiguous_shift_inside": 0.0597
+      }
+    },
+    {
+      "state": 6,
+      "uniform_spread": 0.1092,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.5449,
+        "ci95": [
+          2.5241,
+          2.5641
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.5848,
+        "ci95": [
+          1.5664,
+          1.6042
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.488,
+          "ci95": [
+            0.4696,
+            0.5065
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.418,
+          "ci95": [
+            0.3944,
+            0.4446
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.385,
+          "ci95": [
+            0.3598,
+            0.4142
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4695,
+          "ci95": [
+            0.4532,
+            0.4868
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.4465,
+          ".25-.45": 0.4851,
+          ".55-.75": 0.5105,
+          "p>.75": 0.5339
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          2.2581,
+          2.2268,
+          2.2965
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.9433,
+          0.9064,
+          0.9794
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.71,
+          0.69,
+          0.71,
+          0.71,
+          0.73
+        ],
+        "r_true_shift_vs_p": 0.5863,
+        "auc_ambiguous_vs_uniform": 0.5999,
+        "auc_ci95": [
+          0.5999,
+          0.6009
+        ],
+        "nearest_stated_p_by_fold": [
+          0.81,
+          0.76,
+          0.8,
+          0.79,
+          0.82
+        ],
+        "share_of_ambiguous_shift_inside": 0.0958
+      }
+    },
+    {
+      "state": 7,
+      "uniform_spread": 0.127,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.3318,
+        "ci95": [
+          2.3149,
+          2.3485
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.8251,
+        "ci95": [
+          1.8027,
+          1.8478
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.4871,
+          "ci95": [
+            0.4704,
+            0.5045
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4064,
+          "ci95": [
+            0.3839,
+            0.4346
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.3902,
+          "ci95": [
+            0.3636,
+            0.4239
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4908,
+          "ci95": [
+            0.468,
+            0.5169
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.463,
+          ".25-.45": 0.4875,
+          ".55-.75": 0.5095,
+          "p>.75": 0.5373
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          2.304,
+          2.259,
+          2.3478
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          1.3749,
+          1.3368,
+          1.4141
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.87,
+          0.86,
+          0.88,
+          0.87,
+          0.88
+        ],
+        "r_true_shift_vs_p": 0.5309,
+        "auc_ambiguous_vs_uniform": 0.5994,
+        "auc_ci95": [
+          0.5992,
+          0.6005
+        ],
+        "nearest_stated_p_by_fold": [
+          0.94,
+          0.9,
+          0.93,
+          0.92,
+          0.94
+        ],
+        "share_of_ambiguous_shift_inside": 0.1538
+      }
+    },
+    {
+      "state": 8,
+      "uniform_spread": 0.1628,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.147,
+        "ci95": [
+          2.1326,
+          2.1622
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.7691,
+        "ci95": [
+          1.7516,
+          1.7866
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.6252,
+          "ci95": [
+            0.5984,
+            0.6499
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4141,
+          "ci95": [
+            0.3926,
+            0.4362
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4318,
+          "ci95": [
+            0.3929,
+            0.481
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4847,
+          "ci95": [
+            0.461,
+            0.5103
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3966,
+          ".25-.45": 0.4471,
+          ".55-.75": 0.5135,
+          "p>.75": 0.527
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          1.5279,
+          1.5129,
+          1.5461
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.6391,
+          0.6228,
+          0.6583
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.88,
+          0.88,
+          0.88,
+          0.87,
+          0.88
+        ],
+        "r_true_shift_vs_p": 0.752,
+        "auc_ambiguous_vs_uniform": 0.659,
+        "auc_ci95": [
+          0.6548,
+          0.664
+        ],
+        "nearest_stated_p_by_fold": [
+          0.94,
+          0.91,
+          0.92,
+          0.92,
+          0.93
+        ],
+        "share_of_ambiguous_shift_inside": 0.239
+      }
+    },
+    {
+      "state": 9,
+      "uniform_spread": 0.184,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.2252,
+        "ci95": [
+          2.2087,
+          2.2423
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.5877,
+        "ci95": [
+          1.5713,
+          1.6037
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.6732,
+          "ci95": [
+            0.643,
+            0.7041
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4545,
+          "ci95": [
+            0.4222,
+            0.4873
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4592,
+          "ci95": [
+            0.4121,
+            0.5075
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5178,
+          "ci95": [
+            0.4872,
+            0.5505
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.4066,
+          ".25-.45": 0.4208,
+          ".55-.75": 0.4487,
+          "p>.75": 0.5012
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.6971,
+          0.6782,
+          0.7162
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.0165,
+          -0.0235,
+          -0.0094
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.89,
+          0.91,
+          0.9,
+          0.9,
+          0.89
+        ],
+        "r_true_shift_vs_p": 0.8245,
+        "auc_ambiguous_vs_uniform": 0.5848,
+        "auc_ci95": [
+          0.5828,
+          0.5878
+        ],
+        "nearest_stated_p_by_fold": [
+          0.99,
+          0.99,
+          0.99,
+          0.99,
+          0.99
+        ],
+        "share_of_ambiguous_shift_inside": 0.2093
+      }
+    },
+    {
+      "state": 10,
+      "uniform_spread": 0.2237,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.979,
+        "ci95": [
+          1.9607,
+          1.9969
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4065,
+        "ci95": [
+          1.3912,
+          1.4212
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.6962,
+          "ci95": [
+            0.666,
+            0.7291
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5212,
+          "ci95": [
+            0.4895,
+            0.5532
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.449,
+          "ci95": [
+            0.4181,
+            0.4834
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5336,
+          "ci95": [
+            0.4968,
+            0.5683
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.4053,
+          ".25-.45": 0.4119,
+          ".55-.75": 0.4258,
+          "p>.75": 0.4775
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.5817,
+          0.5579,
+          0.6061
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0117,
+          0.0068,
+          0.0168
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.84,
+          0.86,
+          0.84,
+          0.84,
+          0.84
+        ],
+        "r_true_shift_vs_p": 0.7997,
+        "auc_ambiguous_vs_uniform": 0.5693,
+        "auc_ci95": [
+          0.5665,
+          0.5729
+        ],
+        "nearest_stated_p_by_fold": [
+          0.94,
+          0.92,
+          0.92,
+          0.93,
+          0.93
+        ],
+        "share_of_ambiguous_shift_inside": 0.1453
+      }
+    },
+    {
+      "state": 11,
+      "uniform_spread": 0.2539,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.844,
+        "ci95": [
+          1.8282,
+          1.8597
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4493,
+        "ci95": [
+          1.4343,
+          1.4648
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.6962,
+          "ci95": [
+            0.6685,
+            0.7248
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5723,
+          "ci95": [
+            0.5369,
+            0.6089
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5369,
+          "ci95": [
+            0.4833,
+            0.5888
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5958,
+          "ci95": [
+            0.5556,
+            0.6332
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3834,
+          ".25-.45": 0.4178,
+          ".55-.75": 0.457,
+          "p>.75": 0.5207
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.9314,
+          0.9075,
+          0.9513
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.3536,
+          0.3403,
+          0.3673
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.83,
+          0.85,
+          0.83,
+          0.83,
+          0.83
+        ],
+        "r_true_shift_vs_p": 0.7979,
+        "auc_ambiguous_vs_uniform": 0.6335,
+        "auc_ci95": [
+          0.6289,
+          0.6396
+        ],
+        "nearest_stated_p_by_fold": [
+          0.89,
+          0.88,
+          0.88,
+          0.89,
+          0.88
+        ],
+        "share_of_ambiguous_shift_inside": 0.1602
+      }
+    },
+    {
+      "state": 12,
+      "uniform_spread": 0.2749,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.9121,
+        "ci95": [
+          1.8936,
+          1.9314
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4832,
+        "ci95": [
+          1.4697,
+          1.4983
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.6939,
+          "ci95": [
+            0.6687,
+            0.7196
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5261,
+          "ci95": [
+            0.4979,
+            0.5542
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4759,
+          "ci95": [
+            0.4396,
+            0.5141
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5251,
+          "ci95": [
+            0.5001,
+            0.5521
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.4026,
+          ".25-.45": 0.4149,
+          ".55-.75": 0.4347,
+          "p>.75": 0.4858
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.8385,
+          0.8169,
+          0.8635
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.2044,
+          0.1974,
+          0.2126
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.77,
+          0.78,
+          0.78,
+          0.78,
+          0.77
+        ],
+        "r_true_shift_vs_p": 0.8063,
+        "auc_ambiguous_vs_uniform": 0.5887,
+        "auc_ci95": [
+          0.5869,
+          0.5914
+        ],
+        "nearest_stated_p_by_fold": [
+          0.82,
+          0.81,
+          0.82,
+          0.82,
+          0.82
+        ],
+        "share_of_ambiguous_shift_inside": 0.0922
+      }
+    },
+    {
+      "state": 13,
+      "uniform_spread": 0.3153,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.7766,
+        "ci95": [
+          1.7612,
+          1.7919
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.5017,
+        "ci95": [
+          1.4919,
+          1.5119
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7248,
+          "ci95": [
+            0.6996,
+            0.7505
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5328,
+          "ci95": [
+            0.5076,
+            0.5613
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4917,
+          "ci95": [
+            0.4597,
+            0.5287
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5231,
+          "ci95": [
+            0.4995,
+            0.548
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3791,
+          ".25-.45": 0.3866,
+          ".55-.75": 0.4336,
+          "p>.75": 0.4846
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.3602,
+          0.3374,
+          0.3868
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.1699,
+          -0.1818,
+          -0.1579
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.29,
+          0.29,
+          0.29,
+          0.29,
+          0.29
+        ],
+        "r_true_shift_vs_p": 0.7457,
+        "auc_ambiguous_vs_uniform": 0.5701,
+        "auc_ci95": [
+          0.5645,
+          0.5768
+        ],
+        "nearest_stated_p_by_fold": [
+          0.74,
+          0.73,
+          0.74,
+          0.74,
+          0.74
+        ],
+        "share_of_ambiguous_shift_inside": 0.0258
+      }
+    },
+    {
+      "state": 14,
+      "uniform_spread": 0.358,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.7112,
+        "ci95": [
+          1.6953,
+          1.7259
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4982,
+        "ci95": [
+          1.4879,
+          1.508
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7788,
+          "ci95": [
+            0.7507,
+            0.8103
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5435,
+          "ci95": [
+            0.5182,
+            0.5717
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4953,
+          "ci95": [
+            0.4656,
+            0.5301
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.545,
+          "ci95": [
+            0.5198,
+            0.572
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.4091,
+          ".25-.45": 0.4194,
+          ".55-.75": 0.4473,
+          "p>.75": 0.4837
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.3206,
+          0.2976,
+          0.345
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.1182,
+          -0.1298,
+          -0.1072
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.35,
+          0.36,
+          0.35,
+          0.34,
+          0.34
+        ],
+        "r_true_shift_vs_p": 0.7573,
+        "auc_ambiguous_vs_uniform": 0.5445,
+        "auc_ci95": [
+          0.5409,
+          0.5481
+        ],
+        "nearest_stated_p_by_fold": [
+          0.72,
+          0.71,
+          0.72,
+          0.72,
+          0.72
+        ],
+        "share_of_ambiguous_shift_inside": 0.0231
+      }
+    },
+    {
+      "state": 15,
+      "uniform_spread": 0.3844,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.7051,
+        "ci95": [
+          1.6888,
+          1.7219
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4434,
+        "ci95": [
+          1.4349,
+          1.4518
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.8308,
+          "ci95": [
+            0.7992,
+            0.8628
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5797,
+          "ci95": [
+            0.5524,
+            0.6069
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5495,
+          "ci95": [
+            0.5137,
+            0.5855
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5868,
+          "ci95": [
+            0.5574,
+            0.6152
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3723,
+          ".25-.45": 0.3866,
+          ".55-.75": 0.4306,
+          "p>.75": 0.4703
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.4165,
+          0.3928,
+          0.4377
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0675,
+          0.0582,
+          0.0754
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.73,
+          0.73,
+          0.73,
+          0.73,
+          0.73
+        ],
+        "r_true_shift_vs_p": 0.7648,
+        "auc_ambiguous_vs_uniform": 0.5719,
+        "auc_ci95": [
+          0.5671,
+          0.5771
+        ],
+        "nearest_stated_p_by_fold": [
+          0.74,
+          0.73,
+          0.74,
+          0.74,
+          0.74
+        ],
+        "share_of_ambiguous_shift_inside": 0.0412
+      }
+    },
+    {
+      "state": 16,
+      "uniform_spread": 0.41,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.6916,
+        "ci95": [
+          1.6765,
+          1.7076
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.444,
+        "ci95": [
+          1.4359,
+          1.4512
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.8431,
+          "ci95": [
+            0.8117,
+            0.8758
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5738,
+          "ci95": [
+            0.5499,
+            0.6006
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5576,
+          "ci95": [
+            0.5203,
+            0.5921
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5954,
+          "ci95": [
+            0.5655,
+            0.6262
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3839,
+          ".25-.45": 0.3916,
+          ".55-.75": 0.4372,
+          "p>.75": 0.4758
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.4749,
+          0.4468,
+          0.4992
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.1387,
+          0.1298,
+          0.1473
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.7,
+          0.69,
+          0.7,
+          0.7,
+          0.7
+        ],
+        "r_true_shift_vs_p": 0.7701,
+        "auc_ambiguous_vs_uniform": 0.5711,
+        "auc_ci95": [
+          0.5659,
+          0.5759
+        ],
+        "nearest_stated_p_by_fold": [
+          0.72,
+          0.7,
+          0.71,
+          0.71,
+          0.71
+        ],
+        "share_of_ambiguous_shift_inside": 0.0398
+      }
+    },
+    {
+      "state": 17,
+      "uniform_spread": 0.4579,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.7746,
+        "ci95": [
+          1.7572,
+          1.7912
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4647,
+        "ci95": [
+          1.4583,
+          1.4712
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.8718,
+          "ci95": [
+            0.8381,
+            0.9058
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5949,
+          "ci95": [
+            0.5721,
+            0.6169
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.6074,
+          "ci95": [
+            0.5727,
+            0.6404
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.631,
+          "ci95": [
+            0.6008,
+            0.6603
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3974,
+          ".25-.45": 0.4168,
+          ".55-.75": 0.4414,
+          "p>.75": 0.4783
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.3745,
+          0.3511,
+          0.3965
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.1615,
+          0.1536,
+          0.1694
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.7,
+          0.7,
+          0.7,
+          0.71,
+          0.71
+        ],
+        "r_true_shift_vs_p": 0.7989,
+        "auc_ambiguous_vs_uniform": 0.5533,
+        "auc_ci95": [
+          0.5495,
+          0.5573
+        ],
+        "nearest_stated_p_by_fold": [
+          0.67,
+          0.66,
+          0.66,
+          0.67,
+          0.67
+        ],
+        "share_of_ambiguous_shift_inside": 0.0195
+      }
+    },
+    {
+      "state": 18,
+      "uniform_spread": 0.5156,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0415,
+        "ci95": [
+          2.024,
+          2.0581
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.637,
+        "ci95": [
+          1.6286,
+          1.6458
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.9155,
+          "ci95": [
+            0.8826,
+            0.9482
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.6401,
+          "ci95": [
+            0.6141,
+            0.6653
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.7089,
+          "ci95": [
+            0.6641,
+            0.7549
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.6788,
+          "ci95": [
+            0.6478,
+            0.7086
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3561,
+          ".25-.45": 0.3982,
+          ".55-.75": 0.4261,
+          "p>.75": 0.4801
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.3192,
+          0.2982,
+          0.3418
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.3667,
+          0.3593,
+          0.3734
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.72,
+          0.72,
+          0.73,
+          0.73,
+          0.73
+        ],
+        "r_true_shift_vs_p": 0.8197,
+        "auc_ambiguous_vs_uniform": 0.5722,
+        "auc_ci95": [
+          0.5658,
+          0.5784
+        ],
+        "nearest_stated_p_by_fold": [
+          0.72,
+          0.7,
+          0.71,
+          0.71,
+          0.71
+        ],
+        "share_of_ambiguous_shift_inside": 0.0196
+      }
+    },
+    {
+      "state": 19,
+      "uniform_spread": 0.5845,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0853,
+        "ci95": [
+          2.07,
+          2.0994
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.6574,
+        "ci95": [
+          1.6507,
+          1.664
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.8828,
+          "ci95": [
+            0.8501,
+            0.9121
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.6599,
+          "ci95": [
+            0.6348,
+            0.6847
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.7187,
+          "ci95": [
+            0.671,
+            0.7634
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.6845,
+          "ci95": [
+            0.6532,
+            0.7174
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3983,
+          ".25-.45": 0.4198,
+          ".55-.75": 0.4665,
+          "p>.75": 0.5008
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.388,
+          0.367,
+          0.4081
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.5529,
+          0.5428,
+          0.561
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.72,
+          0.71,
+          0.71,
+          0.72,
+          0.72
+        ],
+        "r_true_shift_vs_p": 0.8473,
+        "auc_ambiguous_vs_uniform": 0.5613,
+        "auc_ci95": [
+          0.5575,
+          0.5655
+        ],
+        "nearest_stated_p_by_fold": [
+          0.75,
+          0.74,
+          0.74,
+          0.75,
+          0.75
+        ],
+        "share_of_ambiguous_shift_inside": 0.0294
+      }
+    },
+    {
+      "state": 20,
+      "uniform_spread": 0.6508,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.1106,
+        "ci95": [
+          2.0968,
+          2.1252
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.6711,
+        "ci95": [
+          1.6653,
+          1.677
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.876,
+          "ci95": [
+            0.8458,
+            0.9082
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.6567,
+          "ci95": [
+            0.6317,
+            0.6795
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.7054,
+          "ci95": [
+            0.6568,
+            0.7497
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.6826,
+          "ci95": [
+            0.6518,
+            0.7135
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3623,
+          ".25-.45": 0.401,
+          ".55-.75": 0.4586,
+          "p>.75": 0.503
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.3791,
+          0.3591,
+          0.4016
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.551,
+          0.5434,
+          0.5582
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.7,
+          0.68,
+          0.68,
+          0.69,
+          0.69
+        ],
+        "r_true_shift_vs_p": 0.8513,
+        "auc_ambiguous_vs_uniform": 0.5797,
+        "auc_ci95": [
+          0.5744,
+          0.5851
+        ],
+        "nearest_stated_p_by_fold": [
+          0.72,
+          0.7,
+          0.7,
+          0.71,
+          0.71
+        ],
+        "share_of_ambiguous_shift_inside": 0.0194
+      }
+    },
+    {
+      "state": 21,
+      "uniform_spread": 0.7665,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0968,
+        "ci95": [
+          2.0828,
+          2.1116
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.6581,
+        "ci95": [
+          1.6525,
+          1.6643
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.8643,
+          "ci95": [
+            0.8325,
+            0.8954
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.6574,
+          "ci95": [
+            0.6321,
+            0.6807
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.6894,
+          "ci95": [
+            0.6489,
+            0.7286
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.6873,
+          "ci95": [
+            0.6547,
+            0.7171
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2286,
+          ".25-.45": 0.3278,
+          ".55-.75": 0.4183,
+          "p>.75": 0.5293
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.3125,
+          0.285,
+          0.3382
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.5421,
+          0.5352,
+          0.5493
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.72,
+          0.71,
+          0.72,
+          0.72,
+          0.72
+        ],
+        "r_true_shift_vs_p": 0.8589,
+        "auc_ambiguous_vs_uniform": 0.6271,
+        "auc_ci95": [
+          0.6137,
+          0.6409
+        ],
+        "nearest_stated_p_by_fold": [
+          0.74,
+          0.72,
+          0.72,
+          0.73,
+          0.73
+        ],
+        "share_of_ambiguous_shift_inside": 0.02
+      }
+    },
+    {
+      "state": 22,
+      "uniform_spread": 0.8865,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0538,
+        "ci95": [
+          2.0425,
+          2.0651
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.6084,
+        "ci95": [
+          1.6027,
+          1.6142
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.823,
+          "ci95": [
+            0.7961,
+            0.8513
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.6363,
+          "ci95": [
+            0.6149,
+            0.6572
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.6446,
+          "ci95": [
+            0.6077,
+            0.683
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.628,
+          "ci95": [
+            0.6012,
+            0.6534
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3637,
+          ".25-.45": 0.4074,
+          ".55-.75": 0.449,
+          "p>.75": 0.5001
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.228,
+          0.2005,
+          0.2484
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.5065,
+          0.5,
+          0.5122
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.71,
+          0.71,
+          0.71,
+          0.71,
+          0.71
+        ],
+        "r_true_shift_vs_p": 0.8421,
+        "auc_ambiguous_vs_uniform": 0.5467,
+        "auc_ci95": [
+          0.5406,
+          0.5522
+        ],
+        "nearest_stated_p_by_fold": [
+          0.73,
+          0.71,
+          0.72,
+          0.72,
+          0.73
+        ],
+        "share_of_ambiguous_shift_inside": 0.0137
+      }
+    },
+    {
+      "state": 23,
+      "uniform_spread": 0.9627,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0951,
+        "ci95": [
+          2.086,
+          2.1052
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.6375,
+        "ci95": [
+          1.6321,
+          1.6431
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.8118,
+          "ci95": [
+            0.7843,
+            0.8384
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.654,
+          "ci95": [
+            0.6315,
+            0.6757
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.6533,
+          "ci95": [
+            0.6137,
+            0.6906
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.6186,
+          "ci95": [
+            0.5953,
+            0.643
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3412,
+          ".25-.45": 0.384,
+          ".55-.75": 0.4142,
+          "p>.75": 0.4939
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.0729,
+          0.0545,
+          0.0966
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.5778,
+          0.5717,
+          0.5839
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.73,
+          0.72,
+          0.72,
+          0.72,
+          0.73
+        ],
+        "r_true_shift_vs_p": 0.8241,
+        "auc_ambiguous_vs_uniform": 0.5276,
+        "auc_ci95": [
+          0.5211,
+          0.5348
+        ],
+        "nearest_stated_p_by_fold": [
+          0.75,
+          0.73,
+          0.73,
+          0.74,
+          0.75
+        ],
+        "share_of_ambiguous_shift_inside": 0.0127
+      }
+    },
+    {
+      "state": 24,
+      "uniform_spread": 1.0236,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.9719,
+        "ci95": [
+          1.9634,
+          1.9808
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.5593,
+        "ci95": [
+          1.5534,
+          1.5655
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7756,
+          "ci95": [
+            0.7494,
+            0.8004
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.618,
+          "ci95": [
+            0.598,
+            0.6383
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.6236,
+          "ci95": [
+            0.5859,
+            0.6581
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5937,
+          "ci95": [
+            0.5692,
+            0.6182
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3393,
+          ".25-.45": 0.3668,
+          ".55-.75": 0.4389,
+          "p>.75": 0.4958
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          0.0323,
+          0.0115,
+          0.054
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.5486,
+          0.5427,
+          0.5544
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.71,
+          0.7,
+          0.7,
+          0.7,
+          0.71
+        ],
+        "r_true_shift_vs_p": 0.8329,
+        "auc_ambiguous_vs_uniform": 0.5134,
+        "auc_ci95": [
+          0.5078,
+          0.519
+        ],
+        "nearest_stated_p_by_fold": [
+          0.76,
+          0.75,
+          0.75,
+          0.76,
+          0.76
+        ],
+        "share_of_ambiguous_shift_inside": 0.0159
+      }
+    },
+    {
+      "state": 25,
+      "uniform_spread": 1.1174,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0707,
+        "ci95": [
+          2.0632,
+          2.0791
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.5307,
+        "ci95": [
+          1.5251,
+          1.5366
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7777,
+          "ci95": [
+            0.7516,
+            0.8022
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.6264,
+          "ci95": [
+            0.6054,
+            0.6479
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.6239,
+          "ci95": [
+            0.5847,
+            0.6611
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5992,
+          "ci95": [
+            0.5744,
+            0.6236
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2901,
+          ".25-.45": 0.3114,
+          ".55-.75": 0.4114,
+          "p>.75": 0.4895
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.0263,
+          -0.045,
+          -0.0057
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.444,
+          0.4387,
+          0.4503
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.71,
+          0.7,
+          0.7,
+          0.7,
+          0.71
+        ],
+        "r_true_shift_vs_p": 0.8299,
+        "auc_ambiguous_vs_uniform": 0.5077,
+        "auc_ci95": [
+          0.4997,
+          0.5166
+        ],
+        "nearest_stated_p_by_fold": [
+          0.83,
+          0.82,
+          0.82,
+          0.83,
+          0.83
+        ],
+        "share_of_ambiguous_shift_inside": 0.0385
+      }
+    },
+    {
+      "state": 26,
+      "uniform_spread": 1.1373,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.112,
+        "ci95": [
+          2.103,
+          2.1215
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.5096,
+        "ci95": [
+          1.5037,
+          1.5155
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7833,
+          "ci95": [
+            0.7585,
+            0.8083
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.6124,
+          "ci95": [
+            0.5905,
+            0.6346
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.6072,
+          "ci95": [
+            0.5708,
+            0.6422
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5979,
+          "ci95": [
+            0.5741,
+            0.6227
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3297,
+          ".25-.45": 0.3679,
+          ".55-.75": 0.4466,
+          "p>.75": 0.5001
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2487,
+          -0.2649,
+          -0.2335
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.2757,
+          0.2704,
+          0.2812
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.7,
+          0.69,
+          0.7,
+          0.7,
+          0.7
+        ],
+        "r_true_shift_vs_p": 0.8345,
+        "auc_ambiguous_vs_uniform": 0.4377,
+        "auc_ci95": [
+          0.4323,
+          0.4428
+        ],
+        "nearest_stated_p_by_fold": [
+          0.22,
+          0.23,
+          0.23,
+          0.22,
+          0.22
+        ],
+        "share_of_ambiguous_shift_inside": 0.0319
+      }
+    },
+    {
+      "state": 27,
+      "uniform_spread": 1.1661,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.1375,
+        "ci95": [
+          2.1268,
+          2.1495
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4917,
+        "ci95": [
+          1.4852,
+          1.4987
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7661,
+          "ci95": [
+            0.7414,
+            0.7908
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5983,
+          "ci95": [
+            0.5772,
+            0.6197
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5962,
+          "ci95": [
+            0.5616,
+            0.6319
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.594,
+          "ci95": [
+            0.569,
+            0.6201
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.362,
+          ".25-.45": 0.4062,
+          ".55-.75": 0.4657,
+          "p>.75": 0.5158
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.4627,
+          -0.4733,
+          -0.4512
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.1352,
+          0.1307,
+          0.14
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.68,
+          0.66,
+          0.67,
+          0.67,
+          0.67
+        ],
+        "r_true_shift_vs_p": 0.8492,
+        "auc_ambiguous_vs_uniform": 0.3946,
+        "auc_ci95": [
+          0.3897,
+          0.3983
+        ],
+        "nearest_stated_p_by_fold": [
+          0.22,
+          0.23,
+          0.23,
+          0.22,
+          0.22
+        ],
+        "share_of_ambiguous_shift_inside": 0.0331
+      }
+    },
+    {
+      "state": 28,
+      "uniform_spread": 1.208,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.1806,
+        "ci95": [
+          2.168,
+          2.1942
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.4469,
+        "ci95": [
+          1.4412,
+          1.453
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7624,
+          "ci95": [
+            0.7371,
+            0.7882
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5842,
+          "ci95": [
+            0.5633,
+            0.6055
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5897,
+          "ci95": [
+            0.5545,
+            0.6216
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5828,
+          "ci95": [
+            0.5578,
+            0.6054
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3839,
+          ".25-.45": 0.4156,
+          ".55-.75": 0.4786,
+          "p>.75": 0.5068
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.5603,
+          -0.5713,
+          -0.551
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.1102,
+          0.1043,
+          0.1156
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.69,
+          0.67,
+          0.67,
+          0.67,
+          0.68
+        ],
+        "r_true_shift_vs_p": 0.826,
+        "auc_ambiguous_vs_uniform": 0.4035,
+        "auc_ci95": [
+          0.3998,
+          0.4065
+        ],
+        "nearest_stated_p_by_fold": [
+          0.22,
+          0.23,
+          0.23,
+          0.22,
+          0.22
+        ],
+        "share_of_ambiguous_shift_inside": 0.0332
+      }
+    },
+    {
+      "state": 29,
+      "uniform_spread": 1.2904,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.1433,
+        "ci95": [
+          2.1292,
+          2.1579
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.3889,
+        "ci95": [
+          1.3826,
+          1.3951
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7358,
+          "ci95": [
+            0.7125,
+            0.7602
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5804,
+          "ci95": [
+            0.5585,
+            0.6009
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.6042,
+          "ci95": [
+            0.5712,
+            0.6348
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5812,
+          "ci95": [
+            0.5593,
+            0.6038
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3529,
+          ".25-.45": 0.4067,
+          ".55-.75": 0.4863,
+          "p>.75": 0.519
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.4649,
+          -0.4743,
+          -0.4557
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.047,
+          0.0406,
+          0.053
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.67,
+          0.66,
+          0.66,
+          0.66,
+          0.66
+        ],
+        "r_true_shift_vs_p": 0.8414,
+        "auc_ambiguous_vs_uniform": 0.3932,
+        "auc_ci95": [
+          0.3888,
+          0.3966
+        ],
+        "nearest_stated_p_by_fold": [
+          0.24,
+          0.26,
+          0.25,
+          0.25,
+          0.24
+        ],
+        "share_of_ambiguous_shift_inside": 0.0236
+      }
+    },
+    {
+      "state": 30,
+      "uniform_spread": 1.3549,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0808,
+        "ci95": [
+          2.067,
+          2.0953
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.3384,
+        "ci95": [
+          1.3324,
+          1.3443
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7223,
+          "ci95": [
+            0.6981,
+            0.7466
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5623,
+          "ci95": [
+            0.5431,
+            0.5813
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5865,
+          "ci95": [
+            0.5553,
+            0.6165
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5638,
+          "ci95": [
+            0.5414,
+            0.5869
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3742,
+          ".25-.45": 0.4205,
+          ".55-.75": 0.4939,
+          "p>.75": 0.5217
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.5265,
+          -0.5343,
+          -0.5157
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0238,
+          0.0178,
+          0.0303
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.68,
+          0.67,
+          0.67,
+          0.68,
+          0.67
+        ],
+        "r_true_shift_vs_p": 0.8253,
+        "auc_ambiguous_vs_uniform": 0.3932,
+        "auc_ci95": [
+          0.3891,
+          0.3964
+        ],
+        "nearest_stated_p_by_fold": [
+          0.26,
+          0.28,
+          0.28,
+          0.27,
+          0.26
+        ],
+        "share_of_ambiguous_shift_inside": 0.0249
+      }
+    },
+    {
+      "state": 31,
+      "uniform_spread": 1.4188,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.1402,
+        "ci95": [
+          2.1277,
+          2.1525
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.3314,
+        "ci95": [
+          1.3258,
+          1.3371
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7305,
+          "ci95": [
+            0.705,
+            0.7574
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.566,
+          "ci95": [
+            0.5467,
+            0.5848
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5995,
+          "ci95": [
+            0.5693,
+            0.6294
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5704,
+          "ci95": [
+            0.546,
+            0.5953
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3662,
+          ".25-.45": 0.4055,
+          ".55-.75": 0.495,
+          "p>.75": 0.5283
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.4555,
+          -0.4672,
+          -0.4444
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.0056,
+          -0.0129,
+          0.0017
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.7,
+          0.68,
+          0.68,
+          0.68,
+          0.68
+        ],
+        "r_true_shift_vs_p": 0.8528,
+        "auc_ambiguous_vs_uniform": 0.3936,
+        "auc_ci95": [
+          0.3885,
+          0.3979
+        ],
+        "nearest_stated_p_by_fold": [
+          0.24,
+          0.27,
+          0.26,
+          0.25,
+          0.25
+        ],
+        "share_of_ambiguous_shift_inside": 0.0229
+      }
+    },
+    {
+      "state": 32,
+      "uniform_spread": 1.578,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.1631,
+        "ci95": [
+          2.1527,
+          2.1742
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.3428,
+        "ci95": [
+          1.3383,
+          1.3469
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7363,
+          "ci95": [
+            0.7097,
+            0.7667
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.551,
+          "ci95": [
+            0.5318,
+            0.5718
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5778,
+          "ci95": [
+            0.5455,
+            0.609
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5512,
+          "ci95": [
+            0.527,
+            0.5773
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.3079,
+          ".25-.45": 0.3985,
+          ".55-.75": 0.5029,
+          "p>.75": 0.5309
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.5148,
+          -0.5272,
+          -0.5039
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.131,
+          -0.1395,
+          -0.1228
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.31,
+          0.33,
+          0.32,
+          0.31,
+          0.32
+        ],
+        "r_true_shift_vs_p": 0.8365,
+        "auc_ambiguous_vs_uniform": 0.3499,
+        "auc_ci95": [
+          0.3437,
+          0.3549
+        ],
+        "nearest_stated_p_by_fold": [
+          0.21,
+          0.24,
+          0.23,
+          0.22,
+          0.22
+        ],
+        "share_of_ambiguous_shift_inside": 0.0323
+      }
+    },
+    {
+      "state": 33,
+      "uniform_spread": 1.7211,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.3587,
+        "ci95": [
+          2.3518,
+          2.3658
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 1.2482,
+        "ci95": [
+          1.2444,
+          1.2519
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7778,
+          "ci95": [
+            0.7508,
+            0.8085
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5632,
+          "ci95": [
+            0.5463,
+            0.5806
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5861,
+          "ci95": [
+            0.5543,
+            0.6158
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5831,
+          "ci95": [
+            0.5571,
+            0.6091
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2524,
+          ".25-.45": 0.3642,
+          ".55-.75": 0.5206,
+          "p>.75": 0.5607
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.6467,
+          -0.6573,
+          -0.6351
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.1008,
+          -0.1081,
+          -0.0926
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.31,
+          0.34,
+          0.33,
+          0.32,
+          0.32
+        ],
+        "r_true_shift_vs_p": 0.8625,
+        "auc_ambiguous_vs_uniform": 0.2427,
+        "auc_ci95": [
+          0.2336,
+          0.2501
+        ],
+        "nearest_stated_p_by_fold": [
+          0.12,
+          0.14,
+          0.13,
+          0.13,
+          0.12
+        ],
+        "share_of_ambiguous_shift_inside": 0.0805
+      }
+    },
+    {
+      "state": 34,
+      "uniform_spread": 2.4093,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.744,
+        "ci95": [
+          2.731,
+          2.7585
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.986,
+        "ci95": [
+          0.983,
+          0.989
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7671,
+          "ci95": [
+            0.7364,
+            0.7973
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5974,
+          "ci95": [
+            0.5732,
+            0.6211
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.61,
+          "ci95": [
+            0.5693,
+            0.6458
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5908,
+          "ci95": [
+            0.5586,
+            0.6255
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0855,
+          ".25-.45": 0.194,
+          ".55-.75": 0.5537,
+          "p>.75": 0.6782
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.5632,
+          -0.5734,
+          -0.5515
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0738,
+          0.07,
+          0.0783
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.66,
+          0.66,
+          0.65,
+          0.66,
+          0.65
+        ],
+        "r_true_shift_vs_p": 0.8939,
+        "auc_ambiguous_vs_uniform": 0.0788,
+        "auc_ci95": [
+          0.0704,
+          0.0885
+        ],
+        "nearest_stated_p_by_fold": [
+          0.15,
+          0.16,
+          0.16,
+          0.16,
+          0.16
+        ],
+        "share_of_ambiguous_shift_inside": 0.0505
+      }
+    },
+    {
+      "state": 35,
+      "uniform_spread": 3.2342,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.9572,
+        "ci95": [
+          2.9425,
+          2.9722
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.8186,
+        "ci95": [
+          0.8161,
+          0.8211
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7885,
+          "ci95": [
+            0.7567,
+            0.82
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.6363,
+          "ci95": [
+            0.604,
+            0.6685
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.6271,
+          "ci95": [
+            0.5795,
+            0.676
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.6486,
+          "ci95": [
+            0.6134,
+            0.6892
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0694,
+          ".25-.45": 0.1465,
+          ".55-.75": 0.5334,
+          "p>.75": 0.7097
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.6245,
+          -0.6345,
+          -0.6146
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0609,
+          0.0575,
+          0.0647
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.64,
+          0.64,
+          0.64,
+          0.64,
+          0.63
+        ],
+        "r_true_shift_vs_p": 0.8868,
+        "auc_ambiguous_vs_uniform": 0.0326,
+        "auc_ci95": [
+          0.0278,
+          0.0383
+        ],
+        "nearest_stated_p_by_fold": [
+          0.15,
+          0.16,
+          0.16,
+          0.16,
+          0.16
+        ],
+        "share_of_ambiguous_shift_inside": 0.0489
+      }
+    },
+    {
+      "state": 36,
+      "uniform_spread": 5.4799,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.3677,
+        "ci95": [
+          2.3551,
+          2.3812
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.5925,
+        "ci95": [
+          0.589,
+          0.5963
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.741,
+          "ci95": [
+            0.7092,
+            0.7731
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5719,
+          "ci95": [
+            0.5428,
+            0.601
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5685,
+          "ci95": [
+            0.5235,
+            0.6133
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.6348,
+          "ci95": [
+            0.5988,
+            0.6709
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.1275,
+          ".25-.45": 0.1824,
+          ".55-.75": 0.5719,
+          "p>.75": 0.7306
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.4416,
+          -0.4498,
+          -0.4348
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0669,
+          0.0635,
+          0.0703
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.61,
+          0.61,
+          0.61,
+          0.62,
+          0.61
+        ],
+        "r_true_shift_vs_p": 0.8951,
+        "auc_ambiguous_vs_uniform": 0.1142,
+        "auc_ci95": [
+          0.1018,
+          0.1239
+        ],
+        "nearest_stated_p_by_fold": [
+          0.21,
+          0.21,
+          0.21,
+          0.22,
+          0.22
+        ],
+        "share_of_ambiguous_shift_inside": 0.0388
+      }
+    },
+    {
+      "state": 37,
+      "uniform_spread": 6.1091,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.2895,
+        "ci95": [
+          2.2779,
+          2.3014
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.5368,
+        "ci95": [
+          0.5325,
+          0.5414
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7774,
+          "ci95": [
+            0.7486,
+            0.8085
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5746,
+          "ci95": [
+            0.5458,
+            0.6018
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5833,
+          "ci95": [
+            0.5336,
+            0.6322
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.632,
+          "ci95": [
+            0.5922,
+            0.6696
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0631,
+          ".25-.45": 0.1417,
+          ".55-.75": 0.6706,
+          "p>.75": 0.7626
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.3916,
+          -0.4015,
+          -0.3823
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0488,
+          0.045,
+          0.0527
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.59,
+          0.58,
+          0.58,
+          0.6,
+          0.58
+        ],
+        "r_true_shift_vs_p": 0.8801,
+        "auc_ambiguous_vs_uniform": 0.1025,
+        "auc_ci95": [
+          0.0919,
+          0.1132
+        ],
+        "nearest_stated_p_by_fold": [
+          0.19,
+          0.19,
+          0.19,
+          0.2,
+          0.2
+        ],
+        "share_of_ambiguous_shift_inside": 0.0536
+      }
+    },
+    {
+      "state": 38,
+      "uniform_spread": 6.2881,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.2152,
+        "ci95": [
+          2.2028,
+          2.2266
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.5146,
+        "ci95": [
+          0.5102,
+          0.5192
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7637,
+          "ci95": [
+            0.735,
+            0.7941
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5659,
+          "ci95": [
+            0.5394,
+            0.5936
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5674,
+          "ci95": [
+            0.5219,
+            0.615
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.6192,
+          "ci95": [
+            0.5814,
+            0.6597
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0698,
+          ".25-.45": 0.1511,
+          ".55-.75": 0.6653,
+          "p>.75": 0.7591
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.356,
+          -0.3647,
+          -0.3485
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0478,
+          0.0443,
+          0.0516
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.59,
+          0.58,
+          0.58,
+          0.59,
+          0.58
+        ],
+        "r_true_shift_vs_p": 0.8754,
+        "auc_ambiguous_vs_uniform": 0.1251,
+        "auc_ci95": [
+          0.1131,
+          0.1356
+        ],
+        "nearest_stated_p_by_fold": [
+          0.21,
+          0.21,
+          0.21,
+          0.22,
+          0.22
+        ],
+        "share_of_ambiguous_shift_inside": 0.0451
+      }
+    },
+    {
+      "state": 39,
+      "uniform_spread": 6.0193,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.1595,
+        "ci95": [
+          2.1483,
+          2.1712
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.505,
+        "ci95": [
+          0.5008,
+          0.5092
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7496,
+          "ci95": [
+            0.7192,
+            0.7816
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5628,
+          "ci95": [
+            0.5332,
+            0.5908
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5504,
+          "ci95": [
+            0.5046,
+            0.5961
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.6131,
+          "ci95": [
+            0.5755,
+            0.656
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0726,
+          ".25-.45": 0.152,
+          ".55-.75": 0.6605,
+          "p>.75": 0.7587
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2741,
+          -0.2825,
+          -0.2656
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.053,
+          0.0493,
+          0.0573
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.59,
+          0.58,
+          0.58,
+          0.6,
+          0.58
+        ],
+        "r_true_shift_vs_p": 0.8724,
+        "auc_ambiguous_vs_uniform": 0.179,
+        "auc_ci95": [
+          0.1652,
+          0.192
+        ],
+        "nearest_stated_p_by_fold": [
+          0.22,
+          0.22,
+          0.21,
+          0.23,
+          0.23
+        ],
+        "share_of_ambiguous_shift_inside": 0.0379
+      }
+    },
+    {
+      "state": 40,
+      "uniform_spread": 6.4401,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0927,
+        "ci95": [
+          2.0811,
+          2.1044
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.4869,
+        "ci95": [
+          0.4824,
+          0.4919
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7407,
+          "ci95": [
+            0.709,
+            0.7739
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5471,
+          "ci95": [
+            0.5203,
+            0.5753
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5458,
+          "ci95": [
+            0.4964,
+            0.5934
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5853,
+          "ci95": [
+            0.5482,
+            0.6232
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0638,
+          ".25-.45": 0.1453,
+          ".55-.75": 0.6668,
+          "p>.75": 0.7483
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2805,
+          -0.2917,
+          -0.2692
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0618,
+          0.0582,
+          0.0656
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.6,
+          0.59,
+          0.59,
+          0.6,
+          0.59
+        ],
+        "r_true_shift_vs_p": 0.8626,
+        "auc_ambiguous_vs_uniform": 0.1821,
+        "auc_ci95": [
+          0.1686,
+          0.1963
+        ],
+        "nearest_stated_p_by_fold": [
+          0.2,
+          0.2,
+          0.19,
+          0.2,
+          0.21
+        ],
+        "share_of_ambiguous_shift_inside": 0.0474
+      }
+    },
+    {
+      "state": 41,
+      "uniform_spread": 6.0267,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.1038,
+        "ci95": [
+          2.0924,
+          2.1151
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.4847,
+        "ci95": [
+          0.4799,
+          0.4891
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7367,
+          "ci95": [
+            0.7055,
+            0.7647
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.551,
+          "ci95": [
+            0.5242,
+            0.5809
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5435,
+          "ci95": [
+            0.4897,
+            0.5935
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5745,
+          "ci95": [
+            0.5345,
+            0.6145
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0676,
+          ".25-.45": 0.1463,
+          ".55-.75": 0.6661,
+          "p>.75": 0.7444
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2575,
+          -0.2688,
+          -0.2472
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0745,
+          0.0703,
+          0.0785
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.61,
+          0.61,
+          0.61,
+          0.62,
+          0.61
+        ],
+        "r_true_shift_vs_p": 0.8556,
+        "auc_ambiguous_vs_uniform": 0.2012,
+        "auc_ci95": [
+          0.1863,
+          0.2162
+        ],
+        "nearest_stated_p_by_fold": [
+          0.19,
+          0.19,
+          0.19,
+          0.2,
+          0.2
+        ],
+        "share_of_ambiguous_shift_inside": 0.049
+      }
+    },
+    {
+      "state": 42,
+      "uniform_spread": 6.0367,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0739,
+        "ci95": [
+          2.0618,
+          2.0863
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.4814,
+        "ci95": [
+          0.4773,
+          0.4862
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7267,
+          "ci95": [
+            0.6966,
+            0.7592
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5544,
+          "ci95": [
+            0.5267,
+            0.5817
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5354,
+          "ci95": [
+            0.4857,
+            0.5866
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.564,
+          "ci95": [
+            0.5253,
+            0.6044
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0747,
+          ".25-.45": 0.14,
+          ".55-.75": 0.6553,
+          "p>.75": 0.7405
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2457,
+          -0.257,
+          -0.2331
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0898,
+          0.0856,
+          0.0938
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.63,
+          0.62,
+          0.62,
+          0.63,
+          0.62
+        ],
+        "r_true_shift_vs_p": 0.8425,
+        "auc_ambiguous_vs_uniform": 0.2154,
+        "auc_ci95": [
+          0.2015,
+          0.2305
+        ],
+        "nearest_stated_p_by_fold": [
+          0.2,
+          0.2,
+          0.19,
+          0.21,
+          0.21
+        ],
+        "share_of_ambiguous_shift_inside": 0.0455
+      }
+    },
+    {
+      "state": 43,
+      "uniform_spread": 6.1739,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 2.0619,
+        "ci95": [
+          2.0498,
+          2.0746
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.4859,
+        "ci95": [
+          0.4814,
+          0.4903
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.7226,
+          "ci95": [
+            0.6918,
+            0.7551
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5551,
+          "ci95": [
+            0.5248,
+            0.5873
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.5314,
+          "ci95": [
+            0.477,
+            0.585
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.55,
+          "ci95": [
+            0.5098,
+            0.5875
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0719,
+          ".25-.45": 0.1275,
+          ".55-.75": 0.6582,
+          "p>.75": 0.7374
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2245,
+          -0.2347,
+          -0.2137
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0947,
+          0.0899,
+          0.0991
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.64,
+          0.63,
+          0.63,
+          0.64,
+          0.63
+        ],
+        "r_true_shift_vs_p": 0.8345,
+        "auc_ambiguous_vs_uniform": 0.2296,
+        "auc_ci95": [
+          0.2132,
+          0.2438
+        ],
+        "nearest_stated_p_by_fold": [
+          0.2,
+          0.2,
+          0.2,
+          0.21,
+          0.21
+        ],
+        "share_of_ambiguous_shift_inside": 0.0442
+      }
+    },
+    {
+      "state": 44,
+      "uniform_spread": 7.569,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.9421,
+        "ci95": [
+          1.929,
+          1.9556
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.453,
+        "ci95": [
+          0.4484,
+          0.4576
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.6394,
+          "ci95": [
+            0.6117,
+            0.6705
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.5032,
+          "ci95": [
+            0.4745,
+            0.5331
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4903,
+          "ci95": [
+            0.4381,
+            0.5384
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.496,
+          "ci95": [
+            0.4578,
+            0.5342
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0814,
+          ".25-.45": 0.1331,
+          ".55-.75": 0.6653,
+          "p>.75": 0.7433
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2231,
+          -0.236,
+          -0.2082
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.1064,
+          0.102,
+          0.1114
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.66,
+          0.65,
+          0.65,
+          0.66,
+          0.65
+        ],
+        "r_true_shift_vs_p": 0.8179,
+        "auc_ambiguous_vs_uniform": 0.2466,
+        "auc_ci95": [
+          0.2308,
+          0.2635
+        ],
+        "nearest_stated_p_by_fold": [
+          0.17,
+          0.16,
+          0.16,
+          0.18,
+          0.18
+        ],
+        "share_of_ambiguous_shift_inside": 0.0573
+      }
+    },
+    {
+      "state": 45,
+      "uniform_spread": 8.6477,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.819,
+        "ci95": [
+          1.8042,
+          1.8337
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.4224,
+        "ci95": [
+          0.4179,
+          0.4265
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.6135,
+          "ci95": [
+            0.5865,
+            0.6413
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4734,
+          "ci95": [
+            0.4447,
+            0.5028
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4547,
+          "ci95": [
+            0.409,
+            0.5055
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4674,
+          "ci95": [
+            0.4311,
+            0.5049
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0846,
+          ".25-.45": 0.134,
+          ".55-.75": 0.6477,
+          "p>.75": 0.7292
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.1545,
+          -0.1657,
+          -0.1422
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.1097,
+          0.1051,
+          0.1149
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.66,
+          0.66,
+          0.66,
+          0.67,
+          0.66
+        ],
+        "r_true_shift_vs_p": 0.8173,
+        "auc_ambiguous_vs_uniform": 0.2974,
+        "auc_ci95": [
+          0.2814,
+          0.3135
+        ],
+        "nearest_stated_p_by_fold": [
+          0.2,
+          0.2,
+          0.19,
+          0.21,
+          0.21
+        ],
+        "share_of_ambiguous_shift_inside": 0.0458
+      }
+    },
+    {
+      "state": 46,
+      "uniform_spread": 9.22,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.8035,
+        "ci95": [
+          1.7889,
+          1.818
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.4345,
+        "ci95": [
+          0.4301,
+          0.4389
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.6002,
+          "ci95": [
+            0.5729,
+            0.6293
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4781,
+          "ci95": [
+            0.4485,
+            0.5064
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4431,
+          "ci95": [
+            0.3957,
+            0.4912
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4596,
+          "ci95": [
+            0.4273,
+            0.4981
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.1008,
+          ".25-.45": 0.1449,
+          ".55-.75": 0.6235,
+          "p>.75": 0.7221
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.1639,
+          -0.175,
+          -0.153
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.1284,
+          0.1242,
+          0.1329
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.67,
+          0.67,
+          0.66,
+          0.67,
+          0.66
+        ],
+        "r_true_shift_vs_p": 0.8096,
+        "auc_ambiguous_vs_uniform": 0.2906,
+        "auc_ci95": [
+          0.2762,
+          0.3067
+        ],
+        "nearest_stated_p_by_fold": [
+          0.23,
+          0.22,
+          0.21,
+          0.24,
+          0.24
+        ],
+        "share_of_ambiguous_shift_inside": 0.0342
+      }
+    },
+    {
+      "state": 47,
+      "uniform_spread": 9.9402,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.7969,
+        "ci95": [
+          1.7818,
+          1.8132
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.4383,
+        "ci95": [
+          0.4336,
+          0.4431
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.596,
+          "ci95": [
+            0.5651,
+            0.6277
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4672,
+          "ci95": [
+            0.4372,
+            0.4978
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4355,
+          "ci95": [
+            0.3843,
+            0.4796
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.449,
+          "ci95": [
+            0.4118,
+            0.4823
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.1082,
+          ".25-.45": 0.1587,
+          ".55-.75": 0.6164,
+          "p>.75": 0.7071
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.1542,
+          -0.1658,
+          -0.1427
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.127,
+          0.1222,
+          0.1321
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.66,
+          0.66,
+          0.65,
+          0.66,
+          0.65
+        ],
+        "r_true_shift_vs_p": 0.8008,
+        "auc_ambiguous_vs_uniform": 0.3067,
+        "auc_ci95": [
+          0.2914,
+          0.3218
+        ],
+        "nearest_stated_p_by_fold": [
+          0.26,
+          0.26,
+          0.25,
+          0.28,
+          0.28
+        ],
+        "share_of_ambiguous_shift_inside": 0.0229
+      }
+    },
+    {
+      "state": 48,
+      "uniform_spread": 11.7207,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.6083,
+        "ci95": [
+          1.5935,
+          1.6227
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3949,
+        "ci95": [
+          0.3907,
+          0.399
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.6003,
+          "ci95": [
+            0.5718,
+            0.6318
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4498,
+          "ci95": [
+            0.4166,
+            0.4837
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4129,
+          "ci95": [
+            0.366,
+            0.4545
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4224,
+          "ci95": [
+            0.3904,
+            0.4545
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0825,
+          ".25-.45": 0.1447,
+          ".55-.75": 0.6468,
+          "p>.75": 0.7173
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.1744,
+          -0.1864,
+          -0.1626
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0887,
+          0.0855,
+          0.0923
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.63,
+          0.63,
+          0.61,
+          0.62,
+          0.62
+        ],
+        "r_true_shift_vs_p": 0.8,
+        "auc_ambiguous_vs_uniform": 0.2728,
+        "auc_ci95": [
+          0.2541,
+          0.2903
+        ],
+        "nearest_stated_p_by_fold": [
+          0.28,
+          0.29,
+          0.26,
+          0.29,
+          0.29
+        ],
+        "share_of_ambiguous_shift_inside": 0.0245
+      }
+    },
+    {
+      "state": 49,
+      "uniform_spread": 12.7988,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.617,
+        "ci95": [
+          1.6005,
+          1.633
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3955,
+        "ci95": [
+          0.3913,
+          0.3997
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5847,
+          "ci95": [
+            0.5569,
+            0.6171
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4428,
+          "ci95": [
+            0.4071,
+            0.4751
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4078,
+          "ci95": [
+            0.3583,
+            0.4552
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4236,
+          "ci95": [
+            0.3893,
+            0.459
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0794,
+          ".25-.45": 0.1441,
+          ".55-.75": 0.6427,
+          "p>.75": 0.7193
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2325,
+          -0.245,
+          -0.2213
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0652,
+          0.0615,
+          0.0685
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.6,
+          0.61,
+          0.59,
+          0.59,
+          0.59
+        ],
+        "r_true_shift_vs_p": 0.8015,
+        "auc_ambiguous_vs_uniform": 0.2199,
+        "auc_ci95": [
+          0.2043,
+          0.2358
+        ],
+        "nearest_stated_p_by_fold": [
+          0.27,
+          0.29,
+          0.26,
+          0.28,
+          0.29
+        ],
+        "share_of_ambiguous_shift_inside": 0.0241
+      }
+    },
+    {
+      "state": 50,
+      "uniform_spread": 13.8618,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.6274,
+        "ci95": [
+          1.6091,
+          1.6443
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3907,
+        "ci95": [
+          0.3864,
+          0.3945
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5763,
+          "ci95": [
+            0.5475,
+            0.6049
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4332,
+          "ci95": [
+            0.4016,
+            0.465
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4038,
+          "ci95": [
+            0.3571,
+            0.448
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4277,
+          "ci95": [
+            0.3906,
+            0.4665
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.0833,
+          ".25-.45": 0.1508,
+          ".55-.75": 0.6455,
+          "p>.75": 0.73
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.269,
+          -0.2809,
+          -0.2584
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0426,
+          0.0389,
+          0.0462
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.58,
+          0.59,
+          0.56,
+          0.56,
+          0.57
+        ],
+        "r_true_shift_vs_p": 0.7977,
+        "auc_ambiguous_vs_uniform": 0.1949,
+        "auc_ci95": [
+          0.1784,
+          0.2105
+        ],
+        "nearest_stated_p_by_fold": [
+          0.27,
+          0.29,
+          0.25,
+          0.28,
+          0.29
+        ],
+        "share_of_ambiguous_shift_inside": 0.0257
+      }
+    },
+    {
+      "state": 51,
+      "uniform_spread": 15.3753,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.6747,
+        "ci95": [
+          1.6559,
+          1.6924
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3745,
+        "ci95": [
+          0.3705,
+          0.3786
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5673,
+          "ci95": [
+            0.5391,
+            0.5981
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.432,
+          "ci95": [
+            0.3991,
+            0.4644
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4127,
+          "ci95": [
+            0.3649,
+            0.4581
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4415,
+          "ci95": [
+            0.4049,
+            0.4811
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.1032,
+          ".25-.45": 0.1672,
+          ".55-.75": 0.6446,
+          "p>.75": 0.7283
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2809,
+          -0.2926,
+          -0.2695
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0185,
+          0.0147,
+          0.0223
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.54,
+          0.56,
+          0.52,
+          0.53,
+          0.54
+        ],
+        "r_true_shift_vs_p": 0.7748,
+        "auc_ambiguous_vs_uniform": 0.2028,
+        "auc_ci95": [
+          0.1875,
+          0.2172
+        ],
+        "nearest_stated_p_by_fold": [
+          0.27,
+          0.28,
+          0.25,
+          0.28,
+          0.28
+        ],
+        "share_of_ambiguous_shift_inside": 0.0247
+      }
+    },
+    {
+      "state": 52,
+      "uniform_spread": 17.0565,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.6382,
+        "ci95": [
+          1.6209,
+          1.656
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3524,
+        "ci95": [
+          0.3483,
+          0.3561
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5588,
+          "ci95": [
+            0.5305,
+            0.5886
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4294,
+          "ci95": [
+            0.3918,
+            0.4651
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4143,
+          "ci95": [
+            0.3644,
+            0.4645
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.461,
+          "ci95": [
+            0.4172,
+            0.5061
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.1345,
+          ".25-.45": 0.181,
+          ".55-.75": 0.6616,
+          "p>.75": 0.7398
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2599,
+          -0.2728,
+          -0.2452
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0105,
+          0.0063,
+          0.0141
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.53,
+          0.55,
+          0.51,
+          0.51,
+          0.52
+        ],
+        "r_true_shift_vs_p": 0.7342,
+        "auc_ambiguous_vs_uniform": 0.2367,
+        "auc_ci95": [
+          0.2204,
+          0.2538
+        ],
+        "nearest_stated_p_by_fold": [
+          0.27,
+          0.29,
+          0.26,
+          0.28,
+          0.29
+        ],
+        "share_of_ambiguous_shift_inside": 0.0226
+      }
+    },
+    {
+      "state": 53,
+      "uniform_spread": 18.4937,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.6693,
+        "ci95": [
+          1.6493,
+          1.6886
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3379,
+        "ci95": [
+          0.3343,
+          0.3415
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5377,
+          "ci95": [
+            0.5115,
+            0.5646
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4177,
+          "ci95": [
+            0.3824,
+            0.4513
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.43,
+          "ci95": [
+            0.3733,
+            0.4853
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5016,
+          "ci95": [
+            0.4497,
+            0.5539
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2014,
+          ".25-.45": 0.2003,
+          ".55-.75": 0.6778,
+          "p>.75": 0.7538
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.3019,
+          -0.3214,
+          -0.2859
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0085,
+          0.0034,
+          0.0135
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.53,
+          0.55,
+          0.5,
+          0.5,
+          0.52
+        ],
+        "r_true_shift_vs_p": 0.6661,
+        "auc_ambiguous_vs_uniform": 0.2394,
+        "auc_ci95": [
+          0.2217,
+          0.2573
+        ],
+        "nearest_stated_p_by_fold": [
+          0.29,
+          0.31,
+          0.28,
+          0.3,
+          0.31
+        ],
+        "share_of_ambiguous_shift_inside": 0.0254
+      }
+    },
+    {
+      "state": 54,
+      "uniform_spread": 20.0685,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.696,
+        "ci95": [
+          1.6749,
+          1.7157
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3299,
+        "ci95": [
+          0.3264,
+          0.3333
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5267,
+          "ci95": [
+            0.4994,
+            0.5542
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4022,
+          "ci95": [
+            0.3699,
+            0.4349
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4316,
+          "ci95": [
+            0.3741,
+            0.4915
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.5045,
+          "ci95": [
+            0.4533,
+            0.5576
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2167,
+          ".25-.45": 0.2081,
+          ".55-.75": 0.6849,
+          "p>.75": 0.7526
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.3503,
+          -0.3704,
+          -0.3288
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0009,
+          -0.0044,
+          0.0058
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.51,
+          0.54,
+          0.49,
+          0.48,
+          0.5
+        ],
+        "r_true_shift_vs_p": 0.6526,
+        "auc_ambiguous_vs_uniform": 0.2193,
+        "auc_ci95": [
+          0.2014,
+          0.237
+        ],
+        "nearest_stated_p_by_fold": [
+          0.32,
+          0.33,
+          0.31,
+          0.33,
+          0.33
+        ],
+        "share_of_ambiguous_shift_inside": 0.0314
+      }
+    },
+    {
+      "state": 55,
+      "uniform_spread": 21.66,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.675,
+        "ci95": [
+          1.6554,
+          1.695
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3217,
+        "ci95": [
+          0.3181,
+          0.3251
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5258,
+          "ci95": [
+            0.497,
+            0.556
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4026,
+          "ci95": [
+            0.3671,
+            0.4368
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4125,
+          "ci95": [
+            0.3518,
+            0.4682
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4969,
+          "ci95": [
+            0.443,
+            0.5507
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2194,
+          ".25-.45": 0.2084,
+          ".55-.75": 0.663,
+          "p>.75": 0.7493
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.3066,
+          -0.3276,
+          -0.2905
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0105,
+          0.0055,
+          0.0157
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.53,
+          0.56,
+          0.51,
+          0.5,
+          0.53
+        ],
+        "r_true_shift_vs_p": 0.6533,
+        "auc_ambiguous_vs_uniform": 0.2478,
+        "auc_ci95": [
+          0.2292,
+          0.2629
+        ],
+        "nearest_stated_p_by_fold": [
+          0.33,
+          0.35,
+          0.32,
+          0.34,
+          0.35
+        ],
+        "share_of_ambiguous_shift_inside": 0.0247
+      }
+    },
+    {
+      "state": 56,
+      "uniform_spread": 22.2832,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.6994,
+        "ci95": [
+          1.6787,
+          1.7209
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3213,
+        "ci95": [
+          0.3178,
+          0.325
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5207,
+          "ci95": [
+            0.4909,
+            0.5497
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4045,
+          "ci95": [
+            0.3676,
+            0.4387
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4051,
+          "ci95": [
+            0.3504,
+            0.4617
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4807,
+          "ci95": [
+            0.428,
+            0.532
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2179,
+          ".25-.45": 0.2112,
+          ".55-.75": 0.6536,
+          "p>.75": 0.7406
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.3393,
+          -0.3576,
+          -0.3214
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.0015,
+          -0.007,
+          0.0033
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.5,
+          0.53,
+          0.48,
+          0.48,
+          0.5
+        ],
+        "r_true_shift_vs_p": 0.6451,
+        "auc_ambiguous_vs_uniform": 0.2313,
+        "auc_ci95": [
+          0.2148,
+          0.2469
+        ],
+        "nearest_stated_p_by_fold": [
+          0.33,
+          0.34,
+          0.32,
+          0.33,
+          0.34
+        ],
+        "share_of_ambiguous_shift_inside": 0.0288
+      }
+    },
+    {
+      "state": 57,
+      "uniform_spread": 22.9553,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.7261,
+        "ci95": [
+          1.7066,
+          1.747
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3259,
+        "ci95": [
+          0.3226,
+          0.3291
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5194,
+          "ci95": [
+            0.4916,
+            0.5474
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.403,
+          "ci95": [
+            0.3687,
+            0.44
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4003,
+          "ci95": [
+            0.3463,
+            0.4549
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4763,
+          "ci95": [
+            0.42,
+            0.5266
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.216,
+          ".25-.45": 0.2076,
+          ".55-.75": 0.6459,
+          "p>.75": 0.7395
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.3334,
+          -0.3518,
+          -0.3136
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.0016,
+          -0.0068,
+          0.0032
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.49,
+          0.54,
+          0.48,
+          0.48,
+          0.5
+        ],
+        "r_true_shift_vs_p": 0.6468,
+        "auc_ambiguous_vs_uniform": 0.2331,
+        "auc_ci95": [
+          0.2158,
+          0.2514
+        ],
+        "nearest_stated_p_by_fold": [
+          0.33,
+          0.35,
+          0.32,
+          0.34,
+          0.35
+        ],
+        "share_of_ambiguous_shift_inside": 0.0266
+      }
+    },
+    {
+      "state": 58,
+      "uniform_spread": 23.5065,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.727,
+        "ci95": [
+          1.7057,
+          1.7473
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3275,
+        "ci95": [
+          0.324,
+          0.3311
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5234,
+          "ci95": [
+            0.4962,
+            0.5509
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4021,
+          "ci95": [
+            0.3682,
+            0.4363
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.3981,
+          "ci95": [
+            0.3429,
+            0.4563
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4715,
+          "ci95": [
+            0.4185,
+            0.5267
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2107,
+          ".25-.45": 0.2083,
+          ".55-.75": 0.639,
+          "p>.75": 0.7356
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.3301,
+          -0.3484,
+          -0.3143
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.0026,
+          -0.0076,
+          0.0025
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.49,
+          0.54,
+          0.48,
+          0.48,
+          0.5
+        ],
+        "r_true_shift_vs_p": 0.652,
+        "auc_ambiguous_vs_uniform": 0.2332,
+        "auc_ci95": [
+          0.2168,
+          0.2494
+        ],
+        "nearest_stated_p_by_fold": [
+          0.33,
+          0.35,
+          0.32,
+          0.34,
+          0.35
+        ],
+        "share_of_ambiguous_shift_inside": 0.0254
+      }
+    },
+    {
+      "state": 59,
+      "uniform_spread": 24.3432,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.728,
+        "ci95": [
+          1.7072,
+          1.7487
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3252,
+        "ci95": [
+          0.3215,
+          0.3289
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5236,
+          "ci95": [
+            0.4952,
+            0.5518
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4044,
+          "ci95": [
+            0.3712,
+            0.436
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.3926,
+          "ci95": [
+            0.3421,
+            0.4425
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4669,
+          "ci95": [
+            0.4135,
+            0.5205
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.206,
+          ".25-.45": 0.2057,
+          ".55-.75": 0.6336,
+          "p>.75": 0.7336
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.3166,
+          -0.3364,
+          -0.2977
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.0007,
+          -0.0059,
+          0.0041
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.49,
+          0.55,
+          0.49,
+          0.48,
+          0.5
+        ],
+        "r_true_shift_vs_p": 0.656,
+        "auc_ambiguous_vs_uniform": 0.2413,
+        "auc_ci95": [
+          0.2239,
+          0.2594
+        ],
+        "nearest_stated_p_by_fold": [
+          0.34,
+          0.36,
+          0.33,
+          0.35,
+          0.36
+        ],
+        "share_of_ambiguous_shift_inside": 0.0235
+      }
+    },
+    {
+      "state": 60,
+      "uniform_spread": 25.7312,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.7481,
+        "ci95": [
+          1.7281,
+          1.7692
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3412,
+        "ci95": [
+          0.338,
+          0.3442
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5226,
+          "ci95": [
+            0.4946,
+            0.5518
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4024,
+          "ci95": [
+            0.3664,
+            0.438
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.3892,
+          "ci95": [
+            0.3352,
+            0.4442
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4651,
+          "ci95": [
+            0.4126,
+            0.5176
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2146,
+          ".25-.45": 0.2093,
+          ".55-.75": 0.6375,
+          "p>.75": 0.7276
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.327,
+          -0.3489,
+          -0.3069
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          -0.0052,
+          -0.0101,
+          -0.0
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.47,
+          0.55,
+          0.47,
+          0.47,
+          0.49
+        ],
+        "r_true_shift_vs_p": 0.6397,
+        "auc_ambiguous_vs_uniform": 0.2403,
+        "auc_ci95": [
+          0.2232,
+          0.2585
+        ],
+        "nearest_stated_p_by_fold": [
+          0.33,
+          0.35,
+          0.32,
+          0.34,
+          0.35
+        ],
+        "share_of_ambiguous_shift_inside": 0.0233
+      }
+    },
+    {
+      "state": 61,
+      "uniform_spread": 27.7337,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.7533,
+        "ci95": [
+          1.7317,
+          1.7741
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3526,
+        "ci95": [
+          0.3496,
+          0.3558
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5251,
+          "ci95": [
+            0.5003,
+            0.5535
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4076,
+          "ci95": [
+            0.3741,
+            0.4414
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.394,
+          "ci95": [
+            0.3343,
+            0.4458
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4692,
+          "ci95": [
+            0.4201,
+            0.5248
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2203,
+          ".25-.45": 0.2079,
+          ".55-.75": 0.6272,
+          "p>.75": 0.7258
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2942,
+          -0.3128,
+          -0.2755
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0037,
+          -0.0014,
+          0.0091
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.51,
+          0.58,
+          0.49,
+          0.49,
+          0.52
+        ],
+        "r_true_shift_vs_p": 0.6417,
+        "auc_ambiguous_vs_uniform": 0.2613,
+        "auc_ci95": [
+          0.2439,
+          0.2782
+        ],
+        "nearest_stated_p_by_fold": [
+          0.33,
+          0.35,
+          0.33,
+          0.34,
+          0.35
+        ],
+        "share_of_ambiguous_shift_inside": 0.018
+      }
+    },
+    {
+      "state": 62,
+      "uniform_spread": 29.7897,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.7689,
+        "ci95": [
+          1.7478,
+          1.7888
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3558,
+        "ci95": [
+          0.3529,
+          0.3591
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5327,
+          "ci95": [
+            0.5069,
+            0.562
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4143,
+          "ci95": [
+            0.3819,
+            0.4479
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.3942,
+          "ci95": [
+            0.3448,
+            0.4511
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4609,
+          "ci95": [
+            0.4077,
+            0.5147
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.212,
+          ".25-.45": 0.2097,
+          ".55-.75": 0.6113,
+          "p>.75": 0.7156
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2626,
+          -0.2797,
+          -0.2403
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0004,
+          -0.0053,
+          0.0064
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.49,
+          0.57,
+          0.49,
+          0.48,
+          0.51
+        ],
+        "r_true_shift_vs_p": 0.6417,
+        "auc_ambiguous_vs_uniform": 0.2816,
+        "auc_ci95": [
+          0.2644,
+          0.3027
+        ],
+        "nearest_stated_p_by_fold": [
+          0.35,
+          0.37,
+          0.35,
+          0.36,
+          0.37
+        ],
+        "share_of_ambiguous_shift_inside": 0.0146
+      }
+    },
+    {
+      "state": 63,
+      "uniform_spread": 33.5977,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.8551,
+        "ci95": [
+          1.8348,
+          1.8749
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3813,
+        "ci95": [
+          0.3784,
+          0.3848
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5537,
+          "ci95": [
+            0.528,
+            0.5798
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.432,
+          "ci95": [
+            0.4023,
+            0.4615
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.3977,
+          "ci95": [
+            0.3484,
+            0.4511
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4543,
+          "ci95": [
+            0.4045,
+            0.5069
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.2172,
+          ".25-.45": 0.2112,
+          ".55-.75": 0.5768,
+          "p>.75": 0.695
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.2758,
+          -0.2987,
+          -0.2537
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.0022,
+          -0.0031,
+          0.0076
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.49,
+          0.58,
+          0.49,
+          0.48,
+          0.52
+        ],
+        "r_true_shift_vs_p": 0.6351,
+        "auc_ambiguous_vs_uniform": 0.2857,
+        "auc_ci95": [
+          0.2677,
+          0.3046
+        ],
+        "nearest_stated_p_by_fold": [
+          0.34,
+          0.36,
+          0.34,
+          0.36,
+          0.36
+        ],
+        "share_of_ambiguous_shift_inside": 0.0148
+      }
+    },
+    {
+      "state": 64,
+      "uniform_spread": 11.0203,
+      "ambiguous": {
+        "n": 1044,
+        "distance": 1.9973,
+        "ci95": [
+          1.9773,
+          2.0162
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "hedged": {
+        "n": 1044,
+        "distance": 0.3851,
+        "ci95": [
+          0.3822,
+          0.3881
+        ],
+        "p_sign_flip": 0.001,
+        "p_bh": 0.001
+      },
+      "true_by_stated_p": {
+        "p<.25": {
+          "n": 356,
+          "distance": 0.5405,
+          "ci95": [
+            0.5162,
+            0.5665
+          ]
+        },
+        ".25-.45": {
+          "n": 234,
+          "distance": 0.4319,
+          "ci95": [
+            0.4009,
+            0.4652
+          ]
+        },
+        ".55-.75": {
+          "n": 93,
+          "distance": 0.4019,
+          "ci95": [
+            0.3513,
+            0.4509
+          ]
+        },
+        "p>.75": {
+          "n": 246,
+          "distance": 0.4301,
+          "ci95": [
+            0.3821,
+            0.4761
+          ]
+        }
+      },
+      "probability_subspace": {
+        "auc_true_vs_uniform_by_stated_p": {
+          "p<.25": 0.1984,
+          ".25-.45": 0.1993,
+          ".55-.75": 0.5483,
+          "p>.75": 0.6863
+        },
+        "position_ambiguous_minus_uniform_p_units": [
+          -0.0569,
+          -0.0737,
+          -0.0378
+        ],
+        "position_hedged_minus_uniform_p_units": [
+          0.037,
+          0.0323,
+          0.0424
+        ],
+        "nearest_stated_p_hedged_by_fold": [
+          0.59,
+          0.63,
+          0.58,
+          0.57,
+          0.6
+        ],
+        "r_true_shift_vs_p": 0.6461,
+        "auc_ambiguous_vs_uniform": 0.4373,
+        "auc_ci95": [
+          0.4211,
+          0.4547
+        ],
+        "nearest_stated_p_by_fold": [
+          0.46,
+          0.48,
+          0.46,
+          0.48,
+          0.48
+        ],
+        "share_of_ambiguous_shift_inside": 0.0041
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "model": "qwen",
+  "confirmatory": true,
+  "amendment1": {
+    "c13k": {
+      "problems": 452,
+      "direct": {
+        "model": {
+          "mean": -0.1778,
+          "ci95": [
+            -0.1896,
+            -0.1666
+          ],
+          "sd": 0.1248,
+          "n": 452
+        },
+        "human": {
+          "mean": 0.0109,
+          "ci95": [
+            0.0002,
+            0.021
+          ],
+          "sd": 0.1135,
+          "n": 452
+        },
+        "model_minus_human": {
+          "mean": -0.1888,
+          "ci95": [
+            -0.2035,
+            -0.1727
+          ],
+          "sd": 0.1715,
+          "n": 452
+        },
+        "verdict": "more averse than humans"
+      },
+      "parity": {
+        "regressor_r2_on_true_twins_out_of_fold": 0.643,
+        "indirect_minus_direct": {
+          "mean": 0.0346,
+          "ci95": [
+            0.0227,
+            0.047
+          ],
+          "sd": 0.127,
+          "n": 452
+        },
+        "holds": false,
+        "indirect": {
+          "model": {
+            "mean": -0.1432,
+            "ci95": [
+              -0.1533,
+              -0.1326
+            ],
+            "sd": 0.115,
+            "n": 452
+          },
+          "human": {
+            "mean": 0.0109,
+            "ci95": [
+              -0.0001,
+              0.0214
+            ],
+            "sd": 0.1135,
+            "n": 452
+          },
+          "model_minus_human": {
+            "mean": -0.1542,
+            "ci95": [
+              -0.1675,
+              -0.1404
+            ],
+            "sd": 0.1465,
+            "n": 452
+          },
+          "verdict": "more averse than humans"
+        }
+      },
+      "verdict": "more averse than humans"
+    },
+    "cpc18": {
+      "problems": 40,
+      "direct": {
+        "model": {
+          "mean": -0.2158,
+          "ci95": [
+            -0.2601,
+            -0.1725
+          ],
+          "sd": 0.1445,
+          "n": 40
+        },
+        "human": {
+          "mean": -0.0714,
+          "ci95": [
+            -0.1121,
+            -0.0313
+          ],
+          "sd": 0.1364,
+          "n": 40
+        },
+        "model_minus_human": {
+          "mean": -0.1444,
+          "ci95": [
+            -0.2072,
+            -0.0865
+          ],
+          "sd": 0.203,
+          "n": 40
+        },
+        "verdict": "more averse than humans"
+      },
+      "verdict": "more averse than humans"
+    },
+    "overall": "more averse than humans"
+  },
+  "h3c_a": {
+    "layer": 35,
+    "cos_direction_length": 0.1595,
+    "problems": 452,
+    "primary_partial_spearman": {
+      "rho": -0.018,
+      "p_one_sided_negative": 0.34237,
+      "n": 452
+    },
+    "supported": false,
+    "human_residual_reliability": 0.502,
+    "rho_noise_corrected": -0.0254,
+    "raw_spearman": {
+      "rho": -0.129,
+      "p_one_sided_negative": 0.0028,
+      "n": 452
+    },
+    "behavioral_gap_instead": {
+      "rho": -0.1378,
+      "p_one_sided_negative": 0.0022,
+      "n": 452
+    },
+    "projection_gap_controlling_behavior_too": {
+      "rho": -0.0506,
+      "p_one_sided_negative": 0.14189,
+      "n": 452
+    },
+    "spearman_projection_gap_vs_behavioral_gap": -0.3941
+  }
+}

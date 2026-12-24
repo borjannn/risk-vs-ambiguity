@@ -1,0 +1,34 @@
+{
+  "model": "gemma",
+  "exploratory": true,
+  "layer": 39,
+  "by_frame": {
+    "gain": {
+      "n": 842,
+      "projection_gap": 14.0439,
+      "ci95": [
+        13.8455,
+        14.2412
+      ],
+      "spearman_with_logit_gap": -0.5808
+    },
+    "mixed": {
+      "n": 1021,
+      "projection_gap": 14.5013,
+      "ci95": [
+        14.3493,
+        14.6438
+      ],
+      "spearman_with_logit_gap": -0.4438
+    },
+    "loss": {
+      "n": 98,
+      "projection_gap": 10.8698,
+      "ci95": [
+        10.2412,
+        11.5294
+      ],
+      "spearman_with_logit_gap": -0.4902
+    }
+  }
+}

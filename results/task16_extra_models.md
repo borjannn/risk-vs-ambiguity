@@ -36,7 +36,7 @@ Run on 2026-12-14 on the FINKI A100s with the unchanged job 1 / job 2 pipeline (
 | Steering +0.5 / +1 / +2 | −0.17 / −0.34 / −0.64 | −0.06 / −0.13 / −0.25 | −0.06 / −0.11 / −0.18 |
 | Uniform twins moved by (w = 1) | +0.5 pt | 0.0 pt | +0.4 pt |
 | Higher-EV share on `true`, before → after (w = 1) | 58.4 → 59.0% | 60.4 → 60.6% | 55.2 → 54.4% |
-| A+B mass under ablation (w = 1) | 0.87 (unchanged) | 0.88 (unchanged) | 0.99 |
+| A+B mass on ambiguous versions, before → after ablation (w = 1) | 0.90 → 0.87 | 0.89 → 0.88 | 0.99 |
 | H3D hedged share at the selected layer (≤ 0.5) | 0.12 | 0.11 | 0.11 |
 | ρ(projection gap, logit gap) at the selected layer | −0.38 | −0.23 | −0.63 |
 | Ellsberg, known-option share on unknown urns, before → after | 0.68 → 0.65 | 0.65 → 0.64 | 0.65 → 0.64 |
@@ -45,6 +45,6 @@ Run on 2026-12-14 on the FINKI A100s with the unchanged job 1 / job 2 pipeline (
 - **The direction is still causal and specific in every model.** The dose response is clean, steering moves aversion both ways, the uniform twins barely move, the higher-EV share holds, and hedging barely moves the direction (H3D shares about 0.11).
 - **The best layer sits at the same relative depth:** 19 of 32 (59%) in all three, against 35 of 64 (55%) in Qwen3.8 and 39 of 60 (65%) in Gemma.
 - **Instruction tuning concentrates the aversion in the direction (one pair, suggestive).** The base and instruct Qwen3.5 avoid ambiguity equally, but ablation closes 0.14 → 0.24 at one layer and 0.39 → 1.05 across all layers. In the instruct model, the direction carries all of the gap across layers; in the base model and in Llama, most of it lies elsewhere.
-- **Capability rule caveat:** the Qwen3.5 models' A+B mass is below 0.9 *without* any intervention, so the "mass ≥ 0.9" check can't be met as written. Ablation leaves the mass unchanged. Since none of these closures counts as support anyway, this doesn't change any conclusion.
+- **Capability rule caveat:** the Qwen3.5 models' A+B mass on ambiguous versions is about 0.9 *without* any intervention (0.898 and 0.893), so small drops decide the "mass ≥ 0.9" check. Full ablation lowers it to 0.868 and 0.882, so the check fails; steering with positive α raises it above 0.9. (Corrected 2026-12-23: this note used to say that the check can't be met and that ablation leaves the mass unchanged.) Since none of these closures counts as support anyway, this doesn't change any conclusion.
 - **Llama's zero ablation does nothing (−0.02), while its mean ablation closes 0.14.** Setting the projection to zero is off-distribution for Llama.
 - **Llama's closure on log-odds (0.33) is higher than on probabilities (0.14),** and ablating every layer goes negative on log-odds. Llama's effect is the least consistent across scales.

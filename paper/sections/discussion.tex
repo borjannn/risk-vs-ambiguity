@@ -1,5 +1,4 @@
-% Discussion (task 33). PARTIAL DRAFT: the human comparison and H3C are pending the
-% pre-registration amendment. The parts below rest only on results already in hand.
+% Discussion (task 33).
 
 \section{Discussion}
 \label{sec:discussion}
@@ -50,11 +49,20 @@ given context, independent of the specific wording. Since this idea came from in
 the data, it should be tested on new items.
 
 \paragraph{Comparison with humans.}
-\pending{Write once the human target and H3C are fixed in the amendment and the 452
-human-comparison problems are analysed. Points to cover: the models' $-18$ to $-22$ point
-gaps against choices13k participants (about none) and CPC18 participants (about $-7$
-points); the loss-frame split (Gemma loses its aversion for losses, as many people do, while
-Qwen keeps it); and what this means for using LLMs as stand-ins for human decision makers.}
+On CPC18, people and models both avoid ambiguity, but the resemblance does not go much
+further, and choices13k participants do not avoid it at all. The models' aversion was larger than people's on both
+benchmarks, by 12 to 19 points, and it survived measuring the models in the same indirect way
+as people. Nor did the two agree on where aversion is strongest: neither the direction nor
+the models' own choices followed the human pattern across problems. Sharing the qualitative
+effect is therefore weak evidence that a model shares the process behind it. For work that
+uses LLMs as stand-ins for human decision makers, this is a practical warning: a study that
+withholds probabilities would overstate how much people avoid ambiguity if it relied on these
+models.
+
+Steering shows that the size of Qwen's aversion can be adjusted, even to the human average on
+CPC18. That is control over an average, not human-like choice. The same steering also changed
+choices on problems with stated probabilities, and it did not bring the model to the human
+value on choices13k.
 
 \paragraph{Testing H3B.}
 Our probe could not recover the probability a model assumes when none is given, because it
