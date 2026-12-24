@@ -51,17 +51,18 @@ def test_recovery():
     p50 = rng.uniform(0.3, 0.8, n)
     unk, true = p50 - rng.uniform(0.1, 0.25, n), np.clip(p50 + rng.normal(0, 0.15, n), 0.05, 0.95)
 
-    def simulate(ten=0.6, matched=0.05, others=0.5, stated=0.1, kept=0.95, about=0.2):
+    def simulate(ten=0.6, matched=0.05, others=0.5, stated=0.1, kept=0.95, about=0.2, mass=1.0, stated_mass=1.0, rebuilt_mass=1.0):
         noise = lambda: rng.normal(0, 0.005, n)
         base = {**{t: p50 for _, t in PHRASINGS.values()}, **{k: unk for k in PHRASINGS}, "true": true}
-        rows = [r for c, p in base.items() for r in rows_for("baseline", c, p)]
-        rows += [*rows_for("rebuilt", "unknown", p50 + kept * (unk - p50) + noise()), *rows_for("rebuilt", "p50", p50 + noise())]
+        rows = [r for c, p in base.items() for r in rows_for("baseline", c, p, mass=0.89)]
+        rows += [*rows_for("rebuilt", "unknown", p50 + kept * (unk - p50) + noise(), mass=0.89 * rebuilt_mass), *rows_for("rebuilt", "p50", p50 + noise(), mass=0.89)]
         for k in (*PHRASINGS, "true"):
             share = {"unknown": ten, "true": stated}.get(k, others)
             for run, s in (("full", 1.0), ("direction", 0.4), ("top10", share)):
-                rows += rows_for(run, k, base[k] + s * (p50 - base[k]) + noise())
+                left = {"unknown": mass, "true": stated_mass}.get(k, 1.0) if run == "top10" else 1.0
+                rows += rows_for(run, k, base[k] + s * (p50 - base[k]) + noise(), mass=0.89 * left)
         for run, s in (("all_features", 0.9), ("top1", 0.2), ("top3", 0.4), ("top30", 0.7), *((f"matched{i}", matched) for i in range(5))):
-            rows += rows_for(run, "unknown", unk + s * (p50 - unk) + noise())
+            rows += rows_for(run, "unknown", unk + s * (p50 - unk) + noise(), mass=0.89)
         scores = [{"problem_id": i, "condition": c, "swapped": w, "score": s} for i in range(n) for w in (False, True) for c, s in (("unknown", 2.0), ("about", 2.0 * about))]
         return analyse(rows, scores, {"layer": 19, "variance_explained": 0.8})
 
@@ -76,6 +77,9 @@ def test_recovery():
     assert v(stated=0.6)["E3"] is False, "a general preference must be rejected"
     assert v(about=0.9)["E4"] is False, "also moves for vague numbers"
     assert v(ten=0.0, others=0.0, stated=0.0) == {"E0": True, "E1": False, "E2": False, "E3": False, "E4": True}, "nothing there, nothing claimed"
+    assert v(mass=0.5) == {"E0": True, "E1": False, "E2": False, "E3": False, "E4": True}, "the model no longer answers"
+    assert v(stated_mass=0.5)["E3"] is False and v(stated_mass=0.5)["E1"] is True
+    assert set(v(rebuilt_mass=0.5).values()) == {False, None}, "the reconstruction stops the model from answering"
     assert set(v(kept=0.5).values()) == {False, None}, "read despite a failed reconstruction"
     print("recovery ok: planted effects found, and the cases that must be rejected are")
 

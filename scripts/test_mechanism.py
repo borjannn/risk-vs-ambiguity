@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from analyse_mechanism import patching, subspaces, thinking
+from analyse_mechanism import patching, stated_choice, subspaces, thinking
 from build_ambiguity_probes import OUT as AMBIGUITY
 from build_ambiguity_probes import content_key
 from build_mechanism_probes import OUT, SPLITS
@@ -51,13 +51,13 @@ def test_probes():
 
 # ---------------------------------------------------------------- simulated answers
 
-def rows_for(run, cond, p, **extra):
-    """Both orders of one condition; p is P(original B) per problem."""
+def rows_for(run, cond, p, mass=1.0, **extra):
+    """Both orders of one condition; p is P(original B) per problem, among the two answers."""
     for i, v in enumerate(np.clip(p, 1e-6, 1 - 1e-6)):
         for swapped in (False, True):
             q = 1 - v if swapped else v
             yield {"run": run, "test": "mech", "problem_id": i, "condition": cond, "swapped": swapped,
-                   "lp_a": float(np.log(1 - q)), "lp_b": float(np.log(q)), **extra}
+                   "lp_a": float(np.log(mass * (1 - q))), "lp_b": float(np.log(mass * q)), **extra}
 
 
 def test_recovery():
@@ -91,13 +91,13 @@ def test_recovery():
     choice = {"best": {}, "S1": {"S1|prob|all|3": 0.9}}
     ev = {i: float(true[i] - 0.5) for i in range(n)}
 
-    def sub_rows(s2_twin=0.0, stated=0.1, random=0.0):
+    def sub_rows(s2_twin=0.0, stated=0.1, random=0.0, s1_mass=1.0, s3_mass=1.0):
         rows = [x for c, p in (("unknown", unk), ("p50", p50), ("true", true)) for x in rows_for("baseline", c, p, split="test")]
         for run, share, twin in (("S1", 0.6, 0.0), ("S2", 0.6, s2_twin), ("S3_mean", 0.4, 0.0)):
             for c, p in (("unknown", unk + share * (p50 - unk)), ("p50", p50 + twin), ("true", true)):
-                rows += rows_for(run, c, p + noise(), split="test")
+                rows += rows_for(run, c, p + noise(), split="test", mass=s1_mass if (run, c) == ("S1", "true") else 1.0)
         for run, a, b in (("S3", 0.7, stated), ("S3_random", random, random)):
-            rows += rows_for(f"{run}|unknown", "unknown", unk + a * (p50 - unk) + noise(), split="test")
+            rows += rows_for(f"{run}|unknown", "unknown", unk + a * (p50 - unk) + noise(), split="test", mass=s3_mass)
             rows += rows_for(f"{run}|true", "true", true + b * (p50 - true) + noise(), split="test")
         return rows
 
@@ -107,13 +107,18 @@ def test_recovery():
     assert not subspaces(sub_rows(s2_twin=0.1), choice, ev)["S2"]["supported"], "moves the twins too"
     assert not subspaces(sub_rows(stated=0.7), choice, ev)["S3"]["supported"], "a general choice subspace must be rejected"
     assert not subspaces(sub_rows(random=0.8), choice, ev)["S3"]["supported"], "no better than random"
+    r = subspaces(sub_rows(s1_mass=0.8, s3_mass=0.07), choice, ev)
+    assert not r["S1"]["supported"] and r["S2"]["supported"] and not r["S3"]["supported"], "the model no longer answers"
+    assert r["S3"]["transfer"]["S3|unknown"]["ci95"][0] > 1 / 3 and abs(r["S3"]["mass"]["S3|unknown"] - 0.07) < 1e-3
 
     # T: avoidance vanishes, stays, or cannot be judged.
-    def think_rows(left, cut=0.0):
+    def think_rows(left, cut=0.0, wrong=0.0, silent=0.0):
         rows = [x for c, p in (("unknown", unk), ("p50", p50), ("true", 1 - true)) for x in rows_for("off", c, p)]
         for c, p in (("unknown", p50 + left * (unk - p50)), ("p50", p50), ("true", true)):
-            for x in rows_for("on", c, p + noise(), thought=True, n_tokens=100, trace="Assume equal probability, 50/50."):
-                rows.append({**x, "truncated": bool(rng.random() < cut)})
+            for x in rows_for("on", c, p + noise(), thought=True, n_tokens=100, mass=0.1):
+                read = "B" if x["lp_b"] > x["lp_a"] else "A"
+                said = "" if rng.random() < silent else f" I'll go with {read if rng.random() >= wrong else 'AB'[read == 'A']}."
+                rows.append({**x, "truncated": bool(rng.random() < cut), "trace": "Assume equal probability, 50/50." + said})
         return rows
 
     r = thinking(think_rows(0.0), ev)
@@ -121,6 +126,11 @@ def test_recovery():
     r = thinking(think_rows(1.0), ev)
     assert not r["T1"]["supported"] and not r["T2"]["supported"]
     assert thinking(think_rows(0.0, cut=0.5), ev)["T1"]["supported"] is None, "read despite too many cut-off traces"
+    assert thinking(think_rows(0.0, wrong=0.2), ev)["T1"]["supported"] is None, "read although the text says otherwise"
+    assert thinking(think_rows(0.0, silent=0.8), ev)["T1"]["supported"] is None, "read although the choice cannot be checked"
+    for text, want in (("If p is low, choose A. I'll go with B.", "B"), ("Most prefer A over B. The rational choice is B.", "B"), ("B is clearly the better choice.", "B"),
+                       ("**Option A**", "A"), ("So the answer is **B**.", "B"), ("Going with a safe bet is a good choice.", None), ("I choose A. " + "x" * 400, None)):
+        assert stated_choice(text) == want, (text, stated_choice(text))
     print("recovery ok: planted effects found, and the cases that must be rejected are")
 
 
@@ -150,7 +160,7 @@ def test_hooks():
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     from mech_utils import GROUPS, Net, align, mean_states, render, replace_at
-    from subspace_run import learn, swap
+    from subspace_run import learn, mass, pick, swap
 
     with tempfile.TemporaryDirectory() as tmp:
         make_tiny(tmp)
@@ -194,8 +204,10 @@ def test_hooks():
         # A random model barely separates the twins, so learn on targets that one known direction controls.
         with torch.no_grad():
             net.model.lm_head.weight *= 30
-        answers = {(r["problem_id"], r["condition"], r["swapped"]): r["lp_b"] - r["lp_a"] for r in net.evaluate(fit, "x")}
-        Q, loss = learn(net, fit, states, answers, 3, 1, 300)
+        scaled = net.evaluate(fit, "x")
+        answers = {(r["problem_id"], r["condition"], r["swapped"]): r["lp_b"] - r["lp_a"] for r in scaled}
+        both = {(r["problem_id"], r["condition"], r["swapped"]): (r["lp_a"], r["lp_b"]) for r in scaled}
+        Q, loss = learn(net, fit, states, both, 3, 1, 300)
         assert abs(float(Q.norm()) - 1) < 1e-4
         x = {k: np.array([answers[(p.key[0], c, p.key[2])] for p in unknown]) for k, c in (("own", "unknown"), ("goal", "p50"))}
         moved = {(r["problem_id"], r["swapped"]): r["lp_b"] - r["lp_a"] for r in net.evaluate(unknown, "x", swap(Q, 3, states, "p50", net.device))}
@@ -206,6 +218,10 @@ def test_hooks():
         z = np.array([rnd[(p.key[0], p.key[2])] for p in unknown])
         err = lambda v: float(np.mean((v - x["goal"]) ** 2) / np.mean((x["own"] - x["goal"]) ** 2))
         assert err(y) < 0.5 and err(y) < err(z) / 2, (err(y), err(z), loss)
+        # The pilot's failure: an edit that wins on A against B but stops the model from answering.
+        score, kept = {"breaks": 0.9, "works": 0.5, "weak": 0.1}, {"breaks": 0.07, "works": 0.98, "weak": 0.99}
+        assert pick(score, kept) == "works" and pick(score, dict.fromkeys(score, 0.2)) == "breaks"
+        assert abs(mass([*rows_for("e", "unknown", np.full(3, 0.4), mass=0.2), *rows_for("e", "p50", np.full(3, 0.4))], "e") - 0.2) < 1e-6
         print(f"hooks ok: patching identities hold; learned rank-1 subspace leaves {err(y):.0%} of the twins' difference, a random one {err(z):.0%}")
 
 

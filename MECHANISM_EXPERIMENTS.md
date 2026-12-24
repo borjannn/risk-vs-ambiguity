@@ -1,6 +1,6 @@
 # Where does the avoidance come from, and does thinking change it?
 
-**Status: DRAFT, written 2026-12-24 for review. Only pilots have been submitted, and none of their results had been read on 2026-12-24.** It becomes fixed when both of us agree and the commit is tagged `mechanism-v1`; until then only the pilot (40 problems) runs. It is exploratory and changes nothing in [`PREREGISTRATION.md`](PREREGISTRATION.md). What had been seen when it was written is the same as in [`AMBIGUITY_EXPERIMENTS.md`](AMBIGUITY_EXPERIMENTS.md), and so is what has been seen since (its update).
+**Status: DRAFT, written 2026-12-24 for review. Only pilots have been run, and the rules were changed after reading them (see below).** It becomes fixed when both of us agree and the commit is tagged `mechanism-v1`; until then only the pilot (40 problems) runs. It is exploratory and changes nothing in [`PREREGISTRATION.md`](PREREGISTRATION.md). What had been seen when it was written is the same as in [`AMBIGUITY_EXPERIMENTS.md`](AMBIGUITY_EXPERIMENTS.md), and so is what has been seen since (its update).
 
 | | Question | Script |
 |---|---|---|
@@ -9,6 +9,20 @@
 | **T** | Does the avoidance survive when the model thinks first? | [`scripts/thinking_run.py`](scripts/thinking_run.py) |
 
 All three run on any model. P is decided on Qwen3.8, S on Gemma, and T on both.
+
+## Changes after the pilots (2026-12-24, before the tag)
+
+The pilots of P on Qwen3.8, S on Gemma and T on Qwen3.8 (40 problems each) have been read, verdicts included. These changes followed. Borjan has to agree to them before the tag.
+
+| Change | Reason |
+|---|---|
+| **S1-S3** also need a mean P(A) + P(B) of at least .9 under the edit, in every version it is applied to, as in job 2. Edits that miss this on `sub_select` are not chosen while another one meets it | The learned subspace passed S3 with a transfer of .92 while P(A) + P(B) had fallen to .065 on `unknown`: the model had stopped answering. No rule looked at this |
+| **S3's training** also matches the twin's P(A) + P(B), not only the choice between A and B | Same. The old training goal could not see the problem |
+| **T0** also needs the option read to be the one the model's own text settles on: in at least 95% of the traces that state a choice, and at least half must state one. P(A) + P(B) is reported | After thinking, P(A) + P(B) after "Answer:" averaged only .15, so the reading needed a check. In the pilot 239 of 240 traces state a choice, and all 239 agree with the reading |
+
+- With these rules the Gemma pilot's S3 fails; S1, S2, P and T keep their pilot verdicts. The new training has not been run on Gemma yet.
+- P1 failed in the pilot (.30 restored at layer 35, .5 needed). **Its rule stays as it was.**
+- In the pilot, S is fitted, chosen and tested on the same 40 problems, so its scores are too high. The main run keeps the three apart.
 
 ## Problems
 
@@ -45,12 +59,12 @@ Job 2 fitted one direction on the last token and applied it everywhere at one la
 
 1. **Other tokens:** directions fitted at the end of B's line or at the last token, applied everywhere or only at that token, at job 2's candidate layers. Directions at the probability words are reported too but cannot be chosen, for the reason given under P.
 2. **Several layers:** each layer's own direction, over 3, 5, 9 or 17 layers around the job 2 layer.
-3. **Learned subspace** (distributed alignment search): find the 1 or 8 dimensions at the last token whose exchange between twins best exchanges the answers. Fitted at four layers around the job 2 layer.
+3. **Learned subspace** (distributed alignment search): find the 1 or 8 dimensions at the last token whose exchange between twins best exchanges the answers: the choice between A and B, and the probability of giving either. Fitted at four layers around the job 2 layer.
 
 | ID | Supported if (on `sub_test`) |
 |---|---|
-| **S1, S2** | 95% CI of the closure lies above 1/3 (job 2's bar), the `p50` twins move by at most 5 points, and the higher-EV share on `true` falls by at most 10 points |
-| **S3** | 95% CI of the transfer lies above 1/3 and above that of a random subspace of the same rank, **and** the same subspace carries at most half as much when the odds are *stated* (`true` against `p50`) |
+| **S1, S2** | 95% CI of the closure lies above 1/3 (job 2's bar), the `p50` twins move by at most 5 points, the higher-EV share on `true` falls by at most 10 points, and the model still answers: mean P(A) + P(B) at least .9 in all three versions |
+| **S3** | 95% CI of the transfer lies above 1/3 and above that of a random subspace of the same rank, **and** the same subspace carries at most half as much when the odds are *stated* (`true` against `p50`), **and** the model still answers: mean P(A) + P(B) at least .9 in both |
 
 - *Transfer* is the slope of the answer's shift on the full twin difference, across problems (0 = nothing is carried, 1 = everything).
 - The last condition of S3 matters most. A learned subspace can simply hold "which option I prefer". That would also carry differences between stated odds, and would not be about ambiguity.
@@ -63,7 +77,7 @@ Job 2 fitted one direction on the last token and applied it everywhere at one la
 
 | ID | Prediction | Supported if |
 |---|---|---|
-| **T0** | The method works | At most 20% of prompts hit the token limit |
+| **T0** | The method works | At most 20% of prompts hit the token limit, at least half of the finished traces state a choice, and at least 95% of those agree with the option read. If not, T1-T3 are not read |
 | **T1** | Thinking shrinks the avoidance | 95% CI of (gap with thinking - gap without) above 0 |
 | **T2** | It disappears | 95% CI of the gap with thinking inside ±3 points |
 | **T3** | Thinking improves choices with stated odds | 95% CI of the change in the higher-EV share on `true` above 0 |

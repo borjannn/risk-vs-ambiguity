@@ -19,6 +19,7 @@ PLACES = ("last", "b_end", "prob")
 WIDTHS = (3, 5, 9, 17)
 RANKS = (1, 8)
 STEPS, PILOT_STEPS, BATCH, LR = 400, 40, 8, 0.02
+MIN_MASS = 0.9  # job 2's capability check: mean P(A) + P(B) under the edit
 SWAPS = (("unknown", "p50"), ("true", "p50"))  # (version that is run, version the state comes from)
 
 
@@ -28,6 +29,21 @@ def closure(rows, run):
     ids = sorted({k[2] for k in data})
     m = lambda who, c: np.mean([data[(who, "mech", i, c)]["p"] for i in ids])
     return float((m(run, "unknown") - m("baseline", "unknown")) / (m("baseline", "p50") - m("baseline", "unknown")))
+
+
+def mass(rows, run):
+    """Lowest mean P(A) + P(B) over the versions that `run` was applied to."""
+    by = {}
+    for r in rows:
+        if r["run"] == run:
+            by.setdefault(r["condition"], []).append(np.exp(r["lp_a"]) + np.exp(r["lp_b"]))
+    return float(min(np.mean(v) for v in by.values()))
+
+
+def pick(scores, masses):
+    """The best score among the edits under which the model still answers; if there is none, the
+    best of all, which then fails the rule."""
+    return max([k for k in scores if masses[k] >= MIN_MASS] or scores, key=scores.get)
 
 
 def transfer(rows, run, base, source):
@@ -54,7 +70,9 @@ def swap(Q, layer, states, source, device):
 
 def learn(net, prompts, states, answers, layer, rank, steps, seed=0):
     """Distributed alignment search: orthonormal rows Q such that exchanging the Q part of the last
-    token's state between the twins exchanges their answers (log-odds of B, both directions)."""
+    token's state between the twins exchanges their answers, in both directions: the choice between
+    A and B, and the probability of answering A or B at all. `answers` holds (log P(A), log P(B)).
+    Without the second part, training can push the model to states in which it no longer answers."""
     d = len(next(iter(states.values())))
     torch.manual_seed(seed)
     W = torch.randn(d, rank, device=net.device, dtype=torch.float32, requires_grad=True)
@@ -68,10 +86,13 @@ def learn(net, prompts, states, answers, layer, rank, steps, seed=0):
             batch = todo[order.integers(len(todo))]
             Q = torch.linalg.qr(W)[0].T
             source = other[batch[0].key[1]]
-            target = torch.tensor([answers[(p.key[0], source, p.key[2])] for p in batch], device=net.device, dtype=torch.float32)
+            goal = torch.tensor([answers[(p.key[0], source, p.key[2])] for p in batch], device=net.device, dtype=torch.float32)
             with net.hooks(swap(Q, layer, states, source, net.device)(batch)):
                 lp = net.answers(batch)
-            loss = torch.nn.functional.binary_cross_entropy_with_logits(lp[:, 1] - lp[:, 0], torch.sigmoid(target))
+            choice = torch.nn.functional.binary_cross_entropy_with_logits(lp[:, 1] - lp[:, 0], torch.sigmoid(goal[:, 1] - goal[:, 0]))
+            log_mass, want = torch.logsumexp(lp, dim=1), torch.logsumexp(goal, dim=1).exp()
+            log_rest = torch.log((1 - log_mass.exp()).clamp_min(1e-6))
+            loss = choice - (want * log_mass + (1 - want) * log_rest).mean()
             opt.zero_grad()
             loss.backward()
             for g in opt.param_groups:
@@ -100,7 +121,7 @@ def main():
     flat = {l for l in {k[0] for k in means} for p in PLACES if np.linalg.norm(means[(l, p, "unknown")] - means[(l, p, "p50")]) <= 1e-8}
     candidates = [l for l in candidates if l not in flat]
     log(f"directions fitted on {len(fit)} prompts" + (f"; no direction at layers {sorted(flat)}" if flat else ""))
-    fit_answers = {(r["problem_id"], r["condition"], r["swapped"]): r["lp_b"] - r["lp_a"] for r in net.evaluate(fit, "fit")}
+    fit_answers = {(r["problem_id"], r["condition"], r["swapped"]): (r["lp_a"], r["lp_b"]) for r in net.evaluate(fit, "fit")}
     states.update(mean_states(net, sel, das_layers, keep=das_layers)[1])
     states.update(mean_states(net, test, das_layers, keep=das_layers)[1])
 
@@ -114,17 +135,17 @@ def main():
         return lambda batch: {k: f for e in one for k, f in e(batch).items()}
 
     sel_rows = net.evaluate(sel, "baseline")
-    choice = {"S1": {}, "S2": {}, "S3": {}, "losses": {}}
+    choice = {"S1": {}, "S2": {}, "S3": {}, "mass": {}, "losses": {}}
     for l in candidates:
         for place in PLACES:
             for own in (False, True):
                 name = f"S1|{place}|{'own' if own else 'all'}|{l}"
                 sel_rows += net.evaluate([p for p in sel if p.key[1] != "true"], name, ablate(l, place, own))
-                choice["S1"][name] = round(closure(sel_rows, name), 4)
+                choice["S1"][name], choice["mass"][name] = round(closure(sel_rows, name), 4), round(mass(sel_rows, name), 4)
     for w in WIDTHS:
         name = f"S2|{w}"
         sel_rows += net.evaluate([p for p in sel if p.key[1] != "true"], name, ablate_many(around(w)))
-        choice["S2"][name] = round(closure(sel_rows, name), 4)
+        choice["S2"][name], choice["mass"][name] = round(closure(sel_rows, name), 4), round(mass(sel_rows, name), 4)
     log(f"S1 and S2 chosen from {choice['S1'] | choice['S2']}")
     Qs = {}
     for l in das_layers:
@@ -133,12 +154,12 @@ def main():
             Qs[name], choice["losses"][name] = learn(net, fit, states, fit_answers, l, k, PILOT_STEPS if args.pilot else STEPS)
             sel_rows += net.evaluate([p for p in sel if p.key[1] == "unknown"], name, swap(Qs[name], l, states, "p50", net.device))
             only = [r for r in sel_rows if r["run"] == "baseline" or r["condition"] == "unknown"]
-            choice["S3"][name] = round(transfer(only, name, "unknown", "p50"), 4)
-            log(f"{name}: loss {choice['losses'][name]}, transfer on select {choice['S3'][name]}")
+            choice["S3"][name], choice["mass"][name] = round(transfer(only, name, "unknown", "p50"), 4), round(mass(sel_rows, name), 4)
+            log(f"{name}: loss {choice['losses'][name]}, transfer on select {choice['S3'][name]}, A+B mass {choice['mass'][name]}")
 
     # The probability words cannot be chosen: editing them nearly rewrites the prompt.
-    best = {"S1": max((k for k in choice["S1"] if "|prob|" not in k), key=choice["S1"].get),
-            "S2": max(choice["S2"], key=choice["S2"].get), "S3": max(choice["S3"], key=choice["S3"].get)}
+    best = {"S1": pick({k: v for k, v in choice["S1"].items() if "|prob|" not in k}, choice["mass"]),
+            "S2": pick(choice["S2"], choice["mass"]), "S3": pick(choice["S3"], choice["mass"])}
     choice["best"] = best
     log(f"chosen: {best}")
 

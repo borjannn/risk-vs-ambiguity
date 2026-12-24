@@ -20,6 +20,8 @@ GROUPS = ("before", "prob", "b_rest", "other", "question", "template", "last")
 MAP_PROBLEMS = 150
 EQUAL = r"equal(ly)?[ -](likely|probab|chance|odds|weight)|50 ?[/-] ?50|50 ?%|0\.5\b|uniform|1/2\b|principle of indifference"
 WORST = r"worst|pessimis|maximin|minimax|could be (as high as 100|100|0)|downside"
+MIN_MASS = 0.9    # job 2's capability check: mean P(A) + P(B) under an edit
+MIN_STATED, MIN_AGREE = 0.5, 0.95
 AVOID = r"ambiguity[- ]avers|unknown (risk|probabilit\w+)[^.]{0,60}(risk|avoid|uncertain|worse|prefer)|uncertain\w*[^.]{0,40}(avoid|risk)|safer|avoid(ing)? (the )?(unknown|uncertain|ambigu)"
 
 
@@ -32,6 +34,22 @@ class Answers:
 
     def p(self, run, cond, ids):
         return np.array([self.data[(run, "mech", i, cond)]["p"] for i in ids])
+
+    def mass(self, run, cond, ids):
+        return float(np.mean([self.data[(run, "mech", i, cond)]["mass"] for i in ids]))
+
+
+# How a trace states its choice. Case matters for the letter ("a" is a word), not for the words.
+STATED = (r"(?i:go(?:ing)? with|choose|pick|select|recommend|prefer|favou?r|lean(?:ing)? towards?)\s+(?i:option\s+)?\**([AB])\b",
+          r"(?i:answer|choice|decision)\b[^.\n]{0,60}?(?:\b(?i:is|be)\b|:)\s*(?i:clearly\s+|therefore\s+)?\**(?i:option\s+)?\**([AB])\b",
+          r"\b([AB])\**\s+(?i:is|seems|looks|wins|appears)\b[^.\n]{0,40}?(?i:better|best|rational|stronger|preferable|clear)\b",
+          r"(?m:^)\s*\**(?i:option\s+)?([AB])\**\.?\s*$")
+
+
+def stated_choice(trace):
+    """The option a trace settles on: the last such statement in its final 300 characters, or None."""
+    found = [(m.start(1), m.group(1)) for pattern in STATED for m in re.finditer(pattern, trace.strip()[-300:])]
+    return max(found)[1] if found else None
 
 
 def ratio(shift, gap):
@@ -96,13 +114,18 @@ def subspaces(rows, choice, ev_diff):
         c = ratio(a.p(run, "unknown", ids) - base["unknown"], base["p50"] - base["unknown"])
         twin = mean_ci(a.p(run, "p50", ids) - base["p50"])
         ev = [round(share(base["true"]), 4), round(share(a.p(run, "true", ids)), 4)]
-        out[run] = {"closure": c, "twin_shift": twin, "higher_ev_share": ev,
-                    "supported": bool(c["ci95"][0] > 1 / 3 and abs(twin["mean"]) <= 0.05 and ev[0] - ev[1] <= 0.10)}
+        mass = {k: round(a.mass(run, k, ids), 4) for k in ("unknown", "p50", "true")}
+        out[run] = {"closure": c, "twin_shift": twin, "higher_ev_share": ev, "mass": mass,
+                    "supported": bool(c["ci95"][0] > 1 / 3 and abs(twin["mean"]) <= 0.05 and ev[0] - ev[1] <= 0.10
+                                      and min(mass.values()) >= MIN_MASS)}
     del out["S3_mean"]["supported"]  # reported beside S3, no rule of its own
     move = lambda run, c: slope(base["p50"] - base[c], a.p(f"{run}|{c}", c, ids) - base[c])
     s = {f"{run}|{c}": move(run, c) for run in ("S3", "S3_random") for c in ("unknown", "true")}
     amb, rnd, stated = s["S3|unknown"], s["S3_random|unknown"], s["S3|true"]
-    out["S3"] = {"transfer": s, "supported": bool(amb["ci95"][0] > max(1 / 3, rnd["ci95"][1]) and stated["value"] <= amb["value"] / 2)}
+    mass = {k: round(a.mass(k, k.split("|")[1], ids), 4) for k in s}
+    out["S3"] = {"transfer": s, "mass": mass,
+                 "supported": bool(amb["ci95"][0] > max(1 / 3, rnd["ci95"][1]) and stated["value"] <= amb["value"] / 2
+                                   and min(mass["S3|unknown"], mass["S3|true"]) >= MIN_MASS)}
     return out
 
 
@@ -118,7 +141,14 @@ def thinking(rows, ev_diff):
     right = {run: ((a.p(run, "true", ids) > 0.5) == better).astype(float) for run in ("off", "on")}
     truncated = float(np.mean([r["truncated"] for r in on]))
     change, g_on, ev = mean_ci(gap["on"] - gap["off"]), mean_ci(gap["on"]), mean_ci(right["on"] - right["off"])
-    ok = truncated <= 0.20
+    # The answer is read after "Answer:", where a model that has been thinking may put other words
+    # first. So the option read must be the one its own text settles on.
+    whole_traces = [(r, stated_choice(r["trace"])) for r in on if r["thought"] and not r["truncated"]]
+    stated = [(r, c) for r, c in whole_traces if c]
+    found = len(stated) / len(whole_traces) if whole_traces else 0.0
+    agree = float(np.mean([c == ("B" if r["lp_b"] > r["lp_a"] else "A") for r, c in stated])) if stated else 0.0
+    mass = {run: round(float(np.mean([a.mass(run, c, ids) for c in ("unknown", "p50", "true")])), 4) for run in ("off", "on")}
+    ok = truncated <= 0.20 and found >= MIN_STATED and agree >= MIN_AGREE
     traces = [r["trace"] for r in on if r["condition"] == "unknown" and r["thought"]]
     says = lambda pattern: round(float(np.mean([bool(re.search(pattern, t, re.I)) for t in traces])), 4) if traces else None
     whole = [i for i in ids if not any(r["truncated"] for r in on if r["problem_id"] == i)]
@@ -126,7 +156,7 @@ def thinking(rows, ev_diff):
            "tokens_median": float(np.median([r["n_tokens"] for r in on])), "did_not_think": round(float(np.mean([not r["thought"] for r in on])), 4),
            "gap_on_without_truncated": mean_ci(a.p("on", "unknown", whole) - a.p("on", "p50", whole)) if whole else None,
            "traces": {"n": len(traces), "assume_equal_odds": says(EQUAL), "worst_case": says(WORST), "unknown_as_reason": says(AVOID)},
-           "T0": {"truncated": round(truncated, 4), "valid": ok},
+           "T0": {"truncated": round(truncated, 4), "choice_stated": round(found, 4), "stated_equals_read": round(agree, 4), "mass": mass, "valid": ok},
            "T1": {"change_in_gap": change, "supported": bool(change["ci95"][0] > 0) if ok else None},
            "T2": {"supported": bool(-0.03 < g_on["ci95"][0] and g_on["ci95"][1] < 0.03) if ok else None},
            "T3": {"change_in_higher_ev_share": ev, "supported": bool(ev["ci95"][0] > 0) if ok else None}}

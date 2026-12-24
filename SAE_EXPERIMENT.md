@@ -2,6 +2,8 @@
 
 **Status: DRAFT, written 2026-12-24 for review. Nothing here has been run on a real model.** It becomes fixed when both of us agree and the commit is tagged `sae-v1`; until then only the pilot (40 problems) runs. It is exploratory and changes nothing in [`PREREGISTRATION.md`](PREREGISTRATION.md). What had been seen when it was written is the same as in [`AMBIGUITY_EXPERIMENTS.md`](AMBIGUITY_EXPERIMENTS.md), and so is what has been seen since (its update).
 
+**Change on 2026-12-24, before the tag and before any SAE run:** E0-E3 also require that the model still answers. The Gemma pilot of [`MECHANISM_EXPERIMENTS.md`](MECHANISM_EXPERIMENTS.md) showed that an edit can look successful while P(A) + P(B) falls to almost nothing. The bar here is relative, at least 90% of what the unedited model gives, because Qwen3.5-9B-Base starts at only about .89 and would miss a fixed .9 without any edit. Borjan has to agree to this before the tag.
+
 ## Question
 
 Job 2 found *a* direction that carries part of the avoidance. It does not say what the direction means. A sparse autoencoder (SAE) rewrites the model's state as about 100 active features out of 65,536, many of which can be named. **Which features turn "unknown" into avoidance, and are they about missing information, danger, or something else?**
@@ -44,6 +46,8 @@ Compared with, on the same prompts:
 | **E2** | Is it more than the word "unknown"? | The same 10 features restore at least half as much as for `unknown` in at least 4 of the 5 other phrasings. A phrasing with a gap under 3 points counts as a failure |
 | **E3** | Is it more than "I prefer the other option"? | Exchanged between *stated* odds (true and 50%), they carry at most half as much of the difference |
 | **E4** | Do vague numbers leave them alone? | They change at most half as much for "about 50%" as for "unknown" |
+
+**The model must still answer.** E0-E3 also need P(A) + P(B) under the edit to stay at 90% or more of its value without the edit: for the reconstruction on `unknown` and its 50% twin (E0), and for the 10 features on `unknown` (E1-E3), on each phrasing that counts (E2) and on `true` (E3).
 
 The phrasings are those of `AMBIGUITY_EXPERIMENTS.md`: not disclosed, "?", outcomes only, "chances that are not given", "some probability".
 
