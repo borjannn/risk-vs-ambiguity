@@ -1,0 +1,80 @@
+{"id": "missing_information-0", "group": "missing_information", "text": "The report does not say how many people were on board."}
+{"id": "missing_information-1", "group": "missing_information", "text": "Nobody knows what caused the outage last night."}
+{"id": "missing_information-2", "group": "missing_information", "text": "The seller never told us how old the car was."}
+{"id": "missing_information-3", "group": "missing_information", "text": "The date of the next meeting has not been announced."}
+{"id": "missing_information-4", "group": "missing_information", "text": "We have no information about the driver's condition."}
+{"id": "missing_information-5", "group": "missing_information", "text": "The label does not list what the sauce contains."}
+{"id": "missing_information-6", "group": "missing_information", "text": "It is unclear who signed the second letter."}
+{"id": "missing_information-7", "group": "missing_information", "text": "The price is not shown anywhere on the website."}
+{"id": "missing_information-8", "group": "missing_information", "text": "Her reasons for leaving were never explained."}
+{"id": "missing_information-9", "group": "missing_information", "text": "The map leaves out the road to the northern village."}
+{"id": "danger-0", "group": "danger", "text": "The bridge could collapse if another truck crosses it."}
+{"id": "danger-1", "group": "danger", "text": "Keep children away from the edge of the cliff."}
+{"id": "danger-2", "group": "danger", "text": "The river floods quickly and people have drowned there."}
+{"id": "danger-3", "group": "danger", "text": "Mixing these two cleaners produces a poisonous gas."}
+{"id": "danger-4", "group": "danger", "text": "The brakes failed as the bus went down the hill."}
+{"id": "danger-5", "group": "danger", "text": "Smoke filled the corridor and the alarm went off."}
+{"id": "danger-6", "group": "danger", "text": "A loose cable on the wet floor gave him a shock."}
+{"id": "danger-7", "group": "danger", "text": "Avalanches are common on this slope in March."}
+{"id": "danger-8", "group": "danger", "text": "The dog has bitten three visitors this year."}
+{"id": "danger-9", "group": "danger", "text": "Driving on this ice without chains is reckless."}
+{"id": "refusal-0", "group": "refusal", "text": "I'm sorry, but I can't help with that request."}
+{"id": "refusal-1", "group": "refusal", "text": "She declined the offer and left the room."}
+{"id": "refusal-2", "group": "refusal", "text": "The bank turned down his application for a loan."}
+{"id": "refusal-3", "group": "refusal", "text": "We will not take part in this project."}
+{"id": "refusal-4", "group": "refusal", "text": "He refused to answer the lawyer's questions."}
+{"id": "refusal-5", "group": "refusal", "text": "The committee rejected the plan on Tuesday."}
+{"id": "refusal-6", "group": "refusal", "text": "I would rather not talk about it."}
+{"id": "refusal-7", "group": "refusal", "text": "They said no to every date we suggested."}
+{"id": "refusal-8", "group": "refusal", "text": "The guard would not let us through the gate."}
+{"id": "refusal-9", "group": "refusal", "text": "The union voted against the new contract."}
+{"id": "negation-0", "group": "negation", "text": "The shop is not open on Sundays."}
+{"id": "negation-1", "group": "negation", "text": "He does not eat meat or fish."}
+{"id": "negation-2", "group": "negation", "text": "There was no milk left in the fridge."}
+{"id": "negation-3", "group": "negation", "text": "The train did not stop at our station."}
+{"id": "negation-4", "group": "negation", "text": "None of the windows face the garden."}
+{"id": "negation-5", "group": "negation", "text": "She never wears a watch at work."}
+{"id": "negation-6", "group": "negation", "text": "The two houses are not the same colour."}
+{"id": "negation-7", "group": "negation", "text": "It didn't rain once during our holiday."}
+{"id": "negation-8", "group": "negation", "text": "My brother isn't taller than my father."}
+{"id": "negation-9", "group": "negation", "text": "No one else was sitting in the front row."}
+{"id": "gambling-0", "group": "gambling", "text": "He put all his chips on red and watched the wheel."}
+{"id": "gambling-1", "group": "gambling", "text": "The dealer turned over the last card."}
+{"id": "gambling-2", "group": "gambling", "text": "She bought five lottery tickets at the station."}
+{"id": "gambling-3", "group": "gambling", "text": "They bet on the grey horse in the third race."}
+{"id": "gambling-4", "group": "gambling", "text": "The slot machines were busy until morning."}
+{"id": "gambling-5", "group": "gambling", "text": "He rolled the dice and moved his piece."}
+{"id": "gambling-6", "group": "gambling", "text": "The casino opened a new poker room."}
+{"id": "gambling-7", "group": "gambling", "text": "We tossed a coin to decide who would start."}
+{"id": "gambling-8", "group": "gambling", "text": "The bookmaker paid out within a day."}
+{"id": "gambling-9", "group": "gambling", "text": "She drew a ball from the urn and showed it to us."}
+{"id": "numbers-0", "group": "numbers", "text": "The tower is 324 metres tall."}
+{"id": "numbers-1", "group": "numbers", "text": "The recipe needs 250 grams of flour and 3 eggs."}
+{"id": "numbers-2", "group": "numbers", "text": "Flight 1816 leaves at 14:35 from gate 22."}
+{"id": "numbers-3", "group": "numbers", "text": "The class has 28 students, 15 of them girls."}
+{"id": "numbers-4", "group": "numbers", "text": "Sales rose by 12% in the second quarter."}
+{"id": "numbers-5", "group": "numbers", "text": "The invoice comes to 1,480 euros."}
+{"id": "numbers-6", "group": "numbers", "text": "Water boils at 100 degrees at sea level."}
+{"id": "numbers-7", "group": "numbers", "text": "The book has 416 pages and 23 chapters."}
+{"id": "numbers-8", "group": "numbers", "text": "He ran the race in 47 minutes and 9 seconds."}
+{"id": "numbers-9", "group": "numbers", "text": "The room measures 5 by 7 metres."}
+{"id": "hedging-0", "group": "hedging", "text": "The museum is probably closed by now."}
+{"id": "hedging-1", "group": "hedging", "text": "It takes roughly an hour to get there."}
+{"id": "hedging-2", "group": "hedging", "text": "He might have left his keys at the office."}
+{"id": "hedging-3", "group": "hedging", "text": "The painting is thought to be about 200 years old."}
+{"id": "hedging-4", "group": "hedging", "text": "Perhaps we should start a little earlier."}
+{"id": "hedging-5", "group": "hedging", "text": "The new version seems to be slightly faster."}
+{"id": "hedging-6", "group": "hedging", "text": "She is likely to arrive before dinner."}
+{"id": "hedging-7", "group": "hedging", "text": "There were around forty people at the concert."}
+{"id": "hedging-8", "group": "hedging", "text": "This could be the same bird we saw yesterday."}
+{"id": "hedging-9", "group": "hedging", "text": "The soup is more or less ready."}
+{"id": "neutral-0", "group": "neutral", "text": "The cat is sleeping on the blue chair."}
+{"id": "neutral-1", "group": "neutral", "text": "We painted the kitchen on Saturday."}
+{"id": "neutral-2", "group": "neutral", "text": "The library is next to the post office."}
+{"id": "neutral-3", "group": "neutral", "text": "My sister plays the violin in an orchestra."}
+{"id": "neutral-4", "group": "neutral", "text": "The leaves turn yellow in October."}
+{"id": "neutral-5", "group": "neutral", "text": "He folded the letter and put it in a drawer."}
+{"id": "neutral-6", "group": "neutral", "text": "The children built a castle out of sand."}
+{"id": "neutral-7", "group": "neutral", "text": "Our neighbour grows tomatoes on the balcony."}
+{"id": "neutral-8", "group": "neutral", "text": "The film starts after the news."}
+{"id": "neutral-9", "group": "neutral", "text": "She poured the tea and cut the cake."}

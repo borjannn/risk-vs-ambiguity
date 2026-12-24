@@ -210,8 +210,8 @@ def unit(x):
 
 # ---------------------------------------------------------------- running a script
 
-def start(part, extra=None):
-    """Arguments, tag check, problems and model, the same for all three scripts."""
+def start(part, extra=None, tag=TAG, probes=PROBES, folder="mechanism"):
+    """Arguments, tag check, problems and model, the same for every script."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, choices=sorted(MODELS))
     ap.add_argument("--pilot", action="store_true", help="the 40 dev problems, allowed before the tag")
@@ -225,13 +225,13 @@ def start(part, extra=None):
     if not args.pilot:
         # The cluster image has no git, so job6.sbatch checks the tag on the host and says so.
         ok = os.environ.get("PREREG_CHECKED") == "1" or (shutil.which("git") is not None and subprocess.run(
-            ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", TAG, "HEAD"]).returncode == 0)
-        assert ok, f"the design is not fixed yet: tag {TAG} is not in this checkout's history (use --pilot)"
-    out = Path(args.out) if args.out else output_dir(args.model) / f"mechanism_{'pilot' if args.pilot else 'main'}"
+            ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", tag, "HEAD"]).returncode == 0)
+        assert ok, f"the design is not fixed yet: tag {tag} is not in this checkout's history (use --pilot)"
+    out = Path(args.out) if args.out else output_dir(args.model) / f"{folder}_{'pilot' if args.pilot else 'main'}"
     out.mkdir(parents=True, exist_ok=True)
     job2 = json.loads((ROOT / "results" / "local" / args.model / "causal.json").read_text())
     layer = args.layer if args.layer is not None else int(job2["selected_layer"])
-    stims = read_jsonl(PROBES)
+    stims = read_jsonl(probes)
 
     def problems(split, conds, first=None):
         split = "dev" if args.pilot else split

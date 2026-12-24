@@ -25,6 +25,8 @@ MODELS = {
     "llama": {"hf_id": "meta-llama/Llama-3.1-8B-Instruct", "api_name": None},  # gated: accept the license
     "qwen35": {"hf_id": "Qwen/Qwen3.5-9B", "api_name": None},
     "qwen35base": {"hf_id": "Qwen/Qwen3.5-9B-Base", "api_name": None},
+    # Added 2026-12-24 for SAE_EXPERIMENT.md: same size as Qwen3.8-27B, and has a public SAE.
+    "qwen35big": {"hf_id": "Qwen/Qwen3.5-27B", "api_name": None},
 }
 
 

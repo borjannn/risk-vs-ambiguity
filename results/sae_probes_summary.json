@@ -1,0 +1,10 @@
+{
+  "sha256": "367a1e82fa7d557043dedc3aa6e48d340d00a03524d75713f43a82c7aca0c66c",
+  "prompts": 4880,
+  "problems": {
+    "dev": 40,
+    "sae_fit": 300,
+    "sae_select": 100,
+    "sae_test": 300
+  }
+}
