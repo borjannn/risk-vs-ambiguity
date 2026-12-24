@@ -1,6 +1,6 @@
 # Where does the avoidance come from, and does thinking change it?
 
-**Status: DRAFT, written 2026-12-24 for review. Nothing here has been run on a real model.** It becomes fixed when both of us agree and the commit is tagged `mechanism-v1`; until then only the pilot (40 problems) runs. It is exploratory and changes nothing in [`PREREGISTRATION.md`](PREREGISTRATION.md). What had been seen when it was written is the same as in [`AMBIGUITY_EXPERIMENTS.md`](AMBIGUITY_EXPERIMENTS.md).
+**Status: DRAFT, written 2026-12-24 for review. Only pilots have been submitted, and none of their results had been read on 2026-12-24.** It becomes fixed when both of us agree and the commit is tagged `mechanism-v1`; until then only the pilot (40 problems) runs. It is exploratory and changes nothing in [`PREREGISTRATION.md`](PREREGISTRATION.md). What had been seen when it was written is the same as in [`AMBIGUITY_EXPERIMENTS.md`](AMBIGUITY_EXPERIMENTS.md), and so is what has been seen since (its update).
 
 | | Question | Script |
 |---|---|---|

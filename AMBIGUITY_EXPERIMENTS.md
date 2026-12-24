@@ -1,8 +1,16 @@
 # Is it ambiguity? Wording, matching and graded tests
 
-**Status: DRAFT, written 2026-12-24 for review. Nothing here has been run on a real model.** It becomes fixed when both of us agree and the commit is tagged `ambiguity-v1`; `scripts/slurm/job5.sbatch` refuses to run before that. It changes nothing in [`PREREGISTRATION.md`](PREREGISTRATION.md).
+**Status: DRAFT, written 2026-12-24 for review. Only the dev split has been run (see the update below).** It becomes fixed when both of us agree and the commit is tagged `ambiguity-v1`; `scripts/slurm/job5.sbatch` refuses to run before that. It changes nothing in [`PREREGISTRATION.md`](PREREGISTRATION.md).
 
-**What had been seen when this was written:** every result of tasks 14-29, and an exploratory check of the hosted answers on the 1,961 analysis problems (the gap grows with the spread of B's outcomes, and a pessimistic probability predicts choices better than a flat penalty). Job 3 and job 4 had finished on the cluster, but their results had not been read by the author of this file. Borjan should add what he has seen before the tag.
+**What had been seen when this was written:** every result of tasks 14-29, and an exploratory check of the hosted answers on the 1,961 analysis problems (the gap grows with the spread of B's outcomes, and a pessimistic probability predicts choices better than a flat penalty). Job 3 and job 4 had finished on the cluster, but their results had not been read by the author of this file. Before the tag, Borjan should add what they had seen.
+
+**Update, later on 2026-12-24, before the tag.** No rule, threshold or problem set was changed after any of this was seen:
+
+- **Dev runs** (100 problems) finished on Qwen3.8 and Gemma. The author of this file has seen the answer mass and the pass or fail verdict of every rule, but not the estimates behind them. They are dev results, not findings.
+- **Job 3** (human comparison and H3C) has been read for Qwen3.8 and Gemma, but not for the three smaller models.
+- **Job 4** has been read for Qwen3.8 and Gemma: behavior-aligned direction, rank sweep, loss frames and distance test. The distance test bears on M: near the job 2 layer, the ambiguous versions lie closer to a low stated probability than to 50%, although only 4-8% of their shift lies along the probability axis.
+
+Any change to the rules from here on must be listed here with its reason.
 
 ## Why
 
